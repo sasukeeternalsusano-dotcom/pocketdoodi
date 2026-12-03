@@ -66,7 +66,7 @@ body{position:fixed;inset:0;font-family:var(--body);color:var(--ink);touch-actio
 .b{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;font:900 10.5px var(--body);color:#7a1f47}
 .b span{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;font-size:22px;background:var(--c);box-shadow:inset 0 -5px 0 #0002,inset 0 4px 0 #fff8,0 4px 0 #a33a64}
 .b:active span{transform:translateY(3px);box-shadow:inset 0 -3px 0 #0002,inset 0 3px 0 #fff8,0 1px 0 #a33a64}
-.pills{position:absolute;top:550px;left:0;right:0;display:flex;justify-content:center;gap:7px}
+.pills{position:absolute;top:596px;left:0;right:0;display:flex;justify-content:center;gap:7px}
 .p.off{opacity:.55;text-decoration:line-through}.p{font:900 11px var(--body);color:#7a1f47;background:#ffffff8c;border:0;border-radius:99px;padding:7px 11px;cursor:pointer;box-shadow:0 2px 0 #c9467555}
 #modal{position:fixed;inset:0;background:#3d234088;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
 #modal.on{display:flex}
@@ -89,6 +89,14 @@ body{position:fixed;inset:0;font-family:var(--body);color:var(--ink);touch-actio
 .st .h{letter-spacing:2px;font-size:15px}
 .st .k{color:#8a5a75}
 .cap{font:700 12px var(--body);color:#8a5a75;margin:-4px 0 12px}
+.pills.top{top:550px}.p.hot{background:#fff;color:#c74b78;box-shadow:0 3px 0 #c9467577}.p.pulse{animation:pp 1.1s ease-in-out infinite}@keyframes pp{50%{transform:scale(1.08);box-shadow:0 3px 0 #c9467577,0 0 0 6px #ff8fb155}}
+.moods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.moods button,.kit button{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;border-radius:14px;padding:12px 6px;background:#fff0f5;font:900 13px var(--body);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #f3cfdc}
+.moods button span,.kit button span{font-size:28px;line-height:1}.moods button:active,.kit button:active{transform:translateY(2px);box-shadow:0 1px 0 #f3cfdc}
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.kit button.open{background:#fffbea;box-shadow:0 3px 0 #f2dc9a}
+.rx{background:#eef8f4;border-radius:14px;padding:11px 13px;margin:0 0 12px;font:800 13.5px/1.4 var(--body);color:#2a5a4a}.rx b{display:block;font:400 8px var(--px);color:#22a98a;margin-bottom:6px}
+.card .go.soft{background:#f3e6ec;color:var(--ink);box-shadow:0 4px 0 #d9c0cc;margin-top:8px}
+.breath{position:relative;height:200px;display:flex;align-items:center;justify-content:center}.bub{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bfe4ff 45%,#8fc8ff);box-shadow:0 0 30px #8fc8ff88;transition:transform 4s ease-in-out}
+.bub.in{transform:scale(2.4)}.bub.hold{transform:scale(2.4)}.bub.out{transform:scale(1)}.bt{position:absolute;font:900 17px var(--body);color:#3d2340}
 </style>
 </head>
 <body>
@@ -111,6 +119,7 @@ body{position:fixed;inset:0;font-family:var(--body);color:var(--ink);touch-actio
       <button class="b" data-a="talk" style="--c:#c9b6ff"><span>💬</span>Talk</button>
       <button class="b" data-a="sleep" style="--c:#8fb4ff"><span id="slI">🌙</span><b id="slL" style="font:inherit">Sleep</b></button>
     </div>
+    <div class="pills top"><button class="p hot" id="ciB">💗 Check in</button><button class="p hot" id="ckB">🎁 Cheer up kit</button><button class="p hot" id="ftB">🏕️ Blanket fort</button></div>
     <div class="pills"><button class="p" id="stB">📊 Status</button><button class="p" id="muB">🎵 Music</button><button class="p" id="sdB">🔊 Sounds</button></div>
   </div>
 </div>
@@ -237,7 +246,7 @@ function nextSpecial(){var t=her(),today=dnum(t),best=null;
 
 /* =============== sound =============== */
 var AC=null,unlocked=false,BGM=$("bgm"),MG=null,SFXV=2.4;
-function mvol(){return asleep()?.07:.2}
+function mvol(){return FORT?.08:asleep()?.07:.2}
 function music(){try{if(S.music!==false&&unlocked&&!document.hidden){if(MG)MG.gain.value=mvol();else BGM.volume=mvol();if(BGM.paused){var pr=BGM.play();if(pr&&pr.catch)pr.catch(function(){})}}else if(!BGM.paused)BGM.pause()}catch(e){}}
 document.addEventListener("visibilitychange",function(){music()});
 function unlock(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();
@@ -382,7 +391,7 @@ var HG=null;
 function coupleHug(){var mid=Math.max(22,Math.min(46,(dx+9+hx+8)/2));HG={phase:"walk",t0:performance.now(),mid:mid,until:0,n:0};A=null;sfx("love");
  S.squash++;S.love=clamp(S.love+30);S.fun=clamp(S.fun+8);store()}
 var GENTLE=["Stay right here as long as you want.","You're safe now. Today's nearly over.","I've got you. I'm not going anywhere.","Breathe in... and out. I'm right here.","As many as you need tonight. No limit.","You did your best today. That's enough. You're enough."];
-function hugLine(){if(badDay())return pick(GENTLE);var l=pick(L.couple);return l.replace("{n}",S.squash)}
+function hugLine(){if(soft())return pick(GENTLE);var l=pick(L.couple);return l.replace("{n}",S.squash)}
 var dx=31,tx=31,parts=[],A=null,tick0=performance.now(),blinkAt=0,pokeN=0,pokeT=0,woke=false,
  hx=52,htx=52,star=null,nextStar=performance.now()+6000,candles=true,entering=null,noteT=0;
 var preStart=true,wakeT=0;
@@ -442,7 +451,7 @@ function room(t){var k=sky(him().h),se=season(),i;
 function bed(){R(15,38,50,14,"#a0643c");R(15,36,4,18,"#7a4a2a");R(61,40,4,14,"#7a4a2a");R(18,37,44,5,"#fff");R(19,33,13,7,"#fff");if(has("her"))R(36,33,13,7,"#fff");R(19,39,30,1,"#e8e0ec")}
 function giftReady(){return S.giftDate!==her().date}
 function giftBox(t){var gx=17,gy=48+(Math.floor(t/300)%2?0:-1);R(gx,gy,8,6,"#ff5c93");R(gx-1,gy-2,10,2,"#ff7ea8");R(gx+3,gy-2,2,8,K.gold);R(gx+2,gy-4,1,2,K.gold);R(gx+5,gy-4,1,2,K.gold);if(Math.floor(t/250)%3===0){R(gx-2,gy-5,1,1,"#fff");R(gx+10,gy-1,1,1,"#fff")}}
-function draw(t){
+function draw(t){if(FORT){drawFort(t,room(t));parts.forEach(drawPart);return}
  var k=room(t),wb=wakeBed(),eo=wb&&performance.now()-wakeT>750,sl=asleep()||wb,y=24+(A?0:Math.round(Math.sin(t/260))),hw=has("her"),H=hat();
  if(sl){bed();head(19,21,{eyes:eo?"wide":"sleep",mouth:eo?"o":"flat",hat:H});if(hw)danHead(35,22,{eyes:eo?"norm":"sleep",hat:H==="santa"?"santa":H});R(28,36,34,11,"#ff8fb1");for(var i=30;i<62;i+=5)R(i,39,2,2,"#ffb3c7");R(28,36,34,1,"#ff6f9a");
   if(!eo)[0,1,2].forEach(function(n){var p=((t/900)+n/3)%1;if(p<.95)zz(39+n*3+p*6+(hw?12:0),18-p*14,p)});
@@ -586,7 +595,7 @@ function eat(food){if(S.tummy>92){anim("boop",1200);say(L.full);S.tummy=100;retu
  setTimeout(function(){say(pick(L.food[food]))},700);store()}
 function squash(extra){if(has("her")&&!entering){coupleHug();HG.pre=extra||null;return}S.squash++;S.love=clamp(S.love+30);S.fun=clamp(S.fun+8);store();sfx("love");
  anim("hug",2300,{lock:true});setTimeout(function(){burst(14,dx+9,36)},600);
- var line=badDay()?pick(GENTLE):S.squash%10===0?"Squash number "+S.squash+". I'm keeping count, obviously.":pick(L.squash);say(extra?[].concat(extra,line):line)}
+ var line=soft()?pick(GENTLE):S.squash%10===0?"Squash number "+S.squash+". I'm keeping count, obviously.":pick(L.squash);say(extra?[].concat(extra,line):line)}
 var game=null;
 function play(){if(S.energy<12){anim("groggy",1200);say(L.tired);return}game={r:0,score:0};S.games++;round()}
 function round(){dx=tx=has("her")?22:31;anim("fists",99999);A.res=null;say(game.r===2?"Last one. Which hand? Think carefully...":L.playStart);
@@ -608,6 +617,7 @@ function crown(){S.love=clamp(S.love+10);anim("crown",3200,{lock:true});sfx("lov
 var ACT={feed:feed,squash:function(){squash()},play:play,talk:talk,sleep:sleepT};
 [].forEach.call(document.querySelectorAll(".b"),function(b){b.onclick=function(){unlock();sfx("tap");
  if(HG&&HG.phase==="hug"&&b.dataset.a==="squash"){HG.until+=2600;HG.n++;S.squash++;S.love=clamp(S.love+10);store();sfx("love");burst(12,HG.mid,30);say(pick(L.more));return}
+ if(FORT){var a=b.dataset.a;if(a==="squash"){S.squash++;S.love=clamp(S.love+20);store();sfx("love");burst(14,40,30);say(pick(GENTLE))}else if(a==="feed"){sfx("chomp");say(pick(["Cocoa refill. Extra marshmallows. You deserve them.","Snacks are allowed in the fort. Snacks are encouraged in the fort."]))}else if(a==="sleep"){fortOff()}else say("Fort rules: no chores, no worrying, no leaving. Okay, you can leave. Tap Leave fort.");return}
  if(game||busy())return;hideMenu();
  if(asleep()&&b.dataset.a!=="sleep"){wakeUp();return}
  ACT[b.dataset.a]()}});
@@ -665,10 +675,108 @@ return greet;}
 $("say").style.visibility="visible";$("txt").textContent="Zzz...";
 $("go").onclick=function(){if(!preStart)return;unlock();sfx("alarm");$("start").className="gone";
  preStart=false;woke=true;S.sleep=false;store();wakeT=performance.now();clocks();$("txt").textContent="";
- setTimeout(function(){sfx("win");dx=tx=31;anim("stretch",1300,{lock:true,cb:function(){if(badDay()){bdWake();return}var g=buildGreet();anim("cheer",900);say(g)}})},1500)};
+ setTimeout(function(){sfx("win");dx=tx=31;anim("stretch",1300,{lock:true,cb:function(){if(badDay()){bdWake();return}var g=buildGreet();if(!moodToday()){g=[].concat(g,["Before anything else... how are you feeling today, really? Tap 💗 Check in."]);pulsePill("ciB",true)}anim("cheer",900);say(g)}})},1500)};
 function bdWake(){say(["Hey. I heard. Worst day ever, in your words.","Come here. Squash first, then everything else."]);
  setTimeout(function(){if(!busy()&&!game)squash("I've got you. 💛");else say("I've got you. 💛")},5600);
  setTimeout(function(){say(["Better? A little? Good.","Now open your note up top. ✉️ Today is officially on trial."])},11500)}
+
+/* =============== cheer up: check in, cheer up kit, blanket fort (drafts in Doodi's voice) =============== */
+var MOODS=[
+ {k:"down",e:"😔",n:"Down",em:"🫂",low:1,
+  txt:"Come here. You don't have to explain anything, and you don't have to be okay right now.<br><br>Feeling down doesn't make you any less you. It just means you've been carrying a lot. Put some of it down here, with me.",
+  rx:"Doctor Doodi's orders: one long squash, one snack you actually like, and an early night.",btn:["🤗 Squash me",function(){squash("Come here. 💛")}],line:["I've got you, baby girl.","No pressure to feel better. I'm just going to sit right here with you."]},
+ {k:"empty",e:"🪫",n:"Running on empty",em:"🔋",low:1,
+  txt:"You've been giving everyone everything. The clinic, everyone around you, me. Of course you're running low.<br><br>Tonight you're off duty. No being strong, no being productive. That's my job tonight.",
+  rx:"Rest isn't lazy, it's how you refill. Do one small thing that's just for you, no reason needed. And if it keeps feeling this heavy, it's okay to talk to someone about it too. I'm right here either way.",btn:["🏕️ Build us a fort",function(){fortOn()}],line:["You've done enough. More than enough.","Let me look after you for a bit."]},
+ {k:"stress",e:"😮‍💨",n:"Stressed",em:"🫧",low:1,
+  txt:"Okay. Shoulders down. Unclench your jaw. Yes, you were.<br><br>We're not doing all the things right now. We're doing the next small thing. Just one.",
+  rx:"Breathe with me for one minute. It really does help, I promise.",btn:["🫧 Breathe with me",function(){breathe()}],line:["One thing at a time. I'm right here.","You don't have to fix everything today."]},
+ {k:"rut",e:"🌀",n:"Stuck in a rut",em:"🌱",low:1,
+  txt:"Ruts happen to everyone. Even pizza gets boring. Okay, not pizza, but you get it.<br><br>You're not stuck forever. You're just between chapters, and the next one's going to be good.",
+  rx:"Let's shake things up with one tiny adventure today.",btn:["🎲 Give me an adventure",function(){adventure()}],line:["Between chapters. That's all this is.","Tiny steps still count as moving."]},
+ {k:"okay",e:"🙂",n:"Okay, actually",em:"🙂",
+  txt:"Okay is allowed. Okay is good. I'll happily take okay.<br><br>And if okay turns into not okay later, I'm one tap away.",rx:"",btn:["💬 Thanks, Doodi",function(){anim("boop",1400);say("Okay is my favourite word today. After your name.")}],line:["Okay is good. I'll take okay."]},
+ {k:"good",e:"😊",n:"Good today!",em:"🎉",
+  txt:"Yes! A good day! Tell me everything.<br><br>Actually, come here first. Celebratory squash.",rx:"",btn:["🎉 Celebrate",function(){anim("cheer",2600);sfx("fanfare");burst(18,40,30);say(["THIS is what I like to hear!","Proud of you. Now, the squash."]);setTimeout(function(){if(!busy())squash()},3200)}],line:["A good day! Come here."]}];
+var ADVENTURES=["Take a different route home and spot three things you've never noticed before.","Put on one song and dance like nobody's watching. I'm watching. I approve.","Make a hot chocolate and drink it by the window. No phone for five minutes. Okay, three.","Text someone you love something nice for no reason. Not me. Okay, also me.","Wear the outfit you've been saving for a special day. Today counts.","Try a snack you've never had before and report back to me.","Write down three tiny things that went right today. Tiny counts.","Go outside for ten minutes and look at the sky. Same sky as me."];
+var JOKES=["What do you call a fish wearing a bowtie?<br><br>Sofishticated.","Why did the scarecrow win an award?<br><br>Because he was outstanding in his field.","What do you call a sleeping dinosaur?<br><br>A dino snore.","Why don't eggs tell jokes?<br><br>They'd crack each other up.","What did the ocean say to the beach?<br><br>Nothing. It just waved.","Why did the pizza go to the party?<br><br>Because it heard there'd be pizzazz. I'm sorry. I'm not sorry."];
+var COMPLIMENTS=["You make hard things look easy, even when they aren't.","You're the kind of person people feel safe around. That's rare.","Your laugh could fix a bad day. It fixes mine all the time.","You're stronger than you feel right now. By a lot.","The clinic gets the professional you. I get the real you. I win.","You're beautiful. Especially on the days you don't think you are."];
+var KITCOUPONS=["Good for one evening of zero responsibilities. I'll handle the guilt.","Good for one long phone call where you talk and I just listen.","Good for one pizza, sent to you, on me.","Good for one lie in. No alarms, no guilt.","Good for one rant about anything. I'll take your side. Always.","Good for one hour of me reading to you until you fall asleep."];
+var KITLETTER="Hey you.<br><br>I know things have felt heavy lately. Like you're running on fumes and the days keep blurring into each other.<br><br>You don't have to earn rest. You don't have to be at a hundred percent to be loved. On your slowest, flattest days, you're still my favourite person.<br><br>Be a little gentle with yourself this week. Say no to one thing. Sleep in when you can. Let people help. Let me help, even from here.<br><br>This feeling isn't forever. You're tired, and tired can be fixed.<br><br>I'm proud of you. Always.";
+var KIT=[["joke","😂","A joke"],["comp","💐","A compliment"],["breathe","🫧","Breathe"],["coupon","🎟️","A coupon"],["dance","💃","Dance break"],["letter","💌","A letter"]];
+var FORTLINES=["Shh. Listen to the rain. We don't have to do anything else tonight.","This is a no responsibilities zone. Emails can't find us in here.","Head on my shoulder. That's the only rule.","You've been carrying so much. Put it down for a bit. I'll hold it.","Cocoa's still warm. So are you.","If anyone asks, we're busy. Very busy. Doing absolutely nothing together.","Fort password is still you. Nobody else gets in."];
+function moodToday(){return S.mood&&S.mood.d===her().date?S.mood:null}
+function soft(){var m=moodToday();return badDay()||!!(m&&m.low)}
+function pulsePill(id,on){var b=$(id);if(b)b.classList.toggle("pulse",!!on)}
+/* check in */
+function checkIn(){unlock();sfx("tap");pulsePill("ciB",false);
+ modal('<h3>HOW ARE YOU, REALLY?</h3><p class="cap">No wrong answers. I just want to know.</p><div class="moods">'+MOODS.map(function(m,i){return'<button data-i="'+i+'"><span>'+m.e+'</span>'+m.n+'</button>'}).join("")+'</div>');
+ [].forEach.call(document.querySelectorAll(".moods button"),function(b){b.onclick=function(){moodPick(MOODS[+b.dataset.i])}})}
+function moodPick(m){S.mood={d:her().date,k:m.k,low:m.low?1:0};S.love=clamp(S.love+10);store();sfx(m.low?"night":"love");
+ modal('<h3>'+m.e+' '+m.n.toUpperCase()+'</h3><div class="gift"><div class="ge">'+m.em+'</div></div><div class="paper long">'+m.txt+'</div><div class="sig">Doodi 💛</div>'+(m.rx?'<div class="rx"><b>DOODI\'S PRESCRIPTION</b>'+m.rx+'</div>':'')+'<button class="go" id="mk">'+m.btn[0]+'</button>');
+ $("mk").onclick=function(){closeModal();m.btn[1]()};
+ if(!busy()&&!game){anim(m.low?"boop":"cheer",1600)}say(m.line)}
+function adventure(){var a=pick(ADVENTURES);sfx("win");modal('<h3>🎲 TODAY\'S TINY ADVENTURE</h3><div class="coupon"><b>YOUR MISSION</b><p>'+a+'</p></div><button class="go" id="mk">Mission accepted 🫡</button><button class="go soft" id="mk2">Give me another</button>');
+ $("mk").onclick=function(){closeModal();anim("cheer",1400);say(["Report back to me after. I want details.","Small change, big energy. You've got this."])};$("mk2").onclick=adventure}
+/* breathing */
+var BR=null;
+function breathe(){unlock();clearInterval(BR);modal('<h3>🫧 BREATHE WITH ME</h3><div class="breath"><div class="bub" id="bub"></div><div class="bt" id="bt">Get comfy...</div></div><p class="cap" id="bc" style="text-align:center">5 slow breaths. Follow the bubble.</p><button class="go" id="mk">I feel a bit better 💛</button>');
+ var n=0,ph=-1,steps=[["Breathe in...",4000,"in"],["Hold...",2000,"hold"],["And out...",6000,"out"]],bub=$("bub");
+ function stepIt(){if(!$("bub")){clearInterval(BR);return}ph=(ph+1)%3;if(ph===0){n++;if(n>5){$("bt").textContent="Well done. 💛";$("bc").textContent="That's five. How's that?";bub.className="bub";return}$("bc").textContent="Breath "+n+" of 5"}
+  var s=steps[ph];$("bt").textContent=s[0];bub.style.transitionDuration=s[1]+"ms";bub.className="bub "+s[2];if(ph===0)tone(392,.5,0,"sine",.03);if(ph===2)tone(330,.6,0,"sine",.03);BR=setTimeout(stepIt,s[1])}
+ BR=setTimeout(stepIt,1200);$("mk").onclick=function(){clearTimeout(BR);closeModal();anim("boop",1400);sfx("love");say(["Good. Shoulders down. Jaw unclenched. Much better.","Come back and breathe with me whenever you need to."])}}
+/* cheer up kit */
+function kitDay(){var d=her().date;if(!S.kit||S.kit.d!==d)S.kit={d:d,o:{}};return S.kit}
+function cheerKit(){unlock();sfx("fanfare");var k=kitDay(),done=Object.keys(k.o).length;
+ modal('<h3>🎁 CHEER UP KIT · '+done+' OF 6</h3><p class="cap">Open them in any order. One a day, or all at once. Your call.</p><div class="kit">'+KIT.map(function(it,i){return'<button class="'+(k.o[it[0]]?"open":"")+'" data-i="'+i+'"><span>'+(k.o[it[0]]?it[1]:"🎁")+'</span>'+it[2]+'</button>'}).join("")+'</div><div id="kitOut"></div><button class="go soft" id="mk">Close the kit</button>');
+ $("mk").onclick=closeModal;
+ [].forEach.call(document.querySelectorAll(".kit button"),function(b){b.onclick=function(){kitOpen(KIT[+b.dataset.i],b)}})}
+function kitOpen(it,b){var k=kitDay(),first=!k.o[it[0]];k.o[it[0]]=1;store();b.classList.add("open");b.querySelector("span").textContent=it[1];sfx("love");var o=$("kitOut"),id=it[0];
+ if(id==="joke")o.innerHTML='<div class="coupon"><b>A JOKE, AS REQUESTED</b><p>'+pick(JOKES)+'</p></div>';
+ else if(id==="comp")o.innerHTML='<div class="coupon" style="border-color:#ffd34d;background:#fffbea"><b>A TRUE FACT ABOUT YOU</b><p>'+pick(COMPLIMENTS)+'</p></div>';
+ else if(id==="coupon"){var c=pick(KITCOUPONS);S.kitCoupons=S.kitCoupons||[];if(S.kitCoupons.indexOf(c)<0)S.kitCoupons.push(c);store();o.innerHTML='<div class="coupon"><b>🎟️ COUPON · NO EXPIRY</b><p>'+c+'</p></div><p class="cap">Screenshot it and send it to me. I\'ll honour it.</p>'}
+ else if(id==="letter")o.innerHTML='<div class="paper long">'+KITLETTER+'</div><div class="sig">Doodi 💛</div>';
+ else if(id==="breathe"){breathe();return}
+ else if(id==="dance"){closeModal();danceBreak();return}
+ o.scrollIntoView({behavior:"smooth",block:"nearest"});
+ $("card").querySelector("h3").textContent="🎁 CHEER UP KIT · "+Object.keys(k.o).length+" OF 6";
+ if(Object.keys(k.o).length===6&&!k.done){k.done=1;store();setTimeout(function(){o.innerHTML+='<div class="rx" style="text-align:center"><b>KIT COMPLETE 🎉</b>You opened every single thing. Bonus squash, on the house.</div>'},600)}}
+function danceBreak(){if(asleep())wakeUp();S.fun=clamp(S.fun+20);store();sfx("fanfare");anim("cheer",8000,{lock:true});var iv=setInterval(function(){burst(4,20+Math.random()*40,30)},500);setTimeout(function(){clearInterval(iv)},8000);
+ say(["DANCE BREAK! Phone down, arms up. Go!","Okay you can't see me but I'm doing the worm.","Look at us. Terrible dancers. Perfect couple."])}
+/* blanket fort */
+var FORT=null,RAIN=null;
+function fortBtn(){unlock();if(FORT)fortOff();else fortOn()}
+function fortOn(){if(FORT)return;if(asleep()){S.sleep=false;woke=true}hideMenu();game=null;A=null;HG=null;FORT={t0:performance.now(),nextLine:performance.now()+14000};$("ftB").textContent="🏕️ Leave fort";sfx("love");
+ rainOn();music();say(["Fort mode activated.","Blankets, fairy lights, cocoa and rain on the window. Get in.","Nobody gets in without the password. The password is you."]);clocks()}
+function fortOff(){FORT=null;rainOff();$("ftB").textContent="🏕️ Blanket fort";music();anim("stretch",1300);say(pick(["Okay. The fort stays up. Come back anytime.","Leaving the fort is illegal, but I'll allow it. This once."]))}
+function rainOn(){if(!AC||!S.snd||RAIN)return;try{var len=AC.sampleRate*2,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+ var src=AC.createBufferSource();src.buffer=buf;src.loop=true;var f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=1100;var g=AC.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.06,AC.currentTime+1.5);
+ src.connect(f);f.connect(g);g.connect(AC.destination);src.start();RAIN={src:src,g:g}}catch(e){RAIN=null}}
+function rainOff(){if(!RAIN)return;try{var r=RAIN;r.g.gain.linearRampToValueAtTime(0,AC.currentTime+.8);setTimeout(function(){try{r.src.stop()}catch(e){}},900)}catch(e){}RAIN=null}
+function tri(cx,top,base,hw,c,yo){for(var y=top;y<=base;y++){var w=Math.round(hw*(y-top)/(base-top));R(cx-w,y+yo,w*2+1,1,c)}}
+function drawFort(t,k){var p=Math.min(1,(t-FORT.t0)/1600),e=1-Math.pow(1-p,3),yo=Math.round(-56*(1-e)),hw=has("her");
+ /* rain on the window */
+ for(var i=0;i<9;i++){var rx=7+(i*7)%16,ry=7+((t/45+i*11)%14);R(rx,ry,1,2,"#cfe8ff")}
+ /* inside of the tent */
+ tri(40,5,55,36,"#8a5a3a",yo);tri(40,9,55,30,"#a8724a",yo);
+ for(var s=0;s<5;s++)R(14+s*12,46+yo,9,9,["#ff8fb1","#ffd34d","#9ad0ff","#c9b6ff","#7fe0c8"][s]);
+ /* us, snuggled */
+ var o=outfit(),bl=Math.floor(t/3000)%7===0&&(t%3000)<140,f={eyes:bl?"blink":"happy",mouth:talking&&Math.floor(t/120)%2?"open":"smile",blush:true,hat:hat()};
+ if(hw){body(22,24,"down",false,o);head(22,24,f);danoya(38,26,{eyes:bl?"blink":"happy",mouth:"smile",hat:hat()},"down")}else{body(31,24,"down",false,o);head(31,24,f)}
+ /* the blanket over our laps */
+ R(16,44,48,11,"#ff8fb1");R(16,44,48,1,"#ffb3c7");for(var q=18;q<64;q+=6){R(q,47,2,2,"#ffe0ea");R(q+3,51,2,2,"#ffe0ea")}
+ /* cocoa */
+ [[27,49],[48,49]].forEach(function(m,j){R(m[0],m[1],5,5,"#fff6ee");R(m[0]+5,m[1]+1,1,3,"#fff6ee");R(m[0]+1,m[1]+1,3,1,"#6a3a20");if(Math.floor(t/400+j)%2)R(m[0]+2,m[1]-3,1,2,"#ffffff99");else R(m[0]+1,m[1]-4,1,2,"#ffffff99")});
+ /* tent flaps, tied open */
+ for(var y=5;y<=55;y++){var w=Math.round(36*(y-5)/50),inner=Math.round(w*.62);R(40-w,y+yo,w-inner,1,"#f4c66a");R(41+inner,y+yo,w-inner,1,"#f4c66a")}
+ for(y=12;y<=55;y+=4){var w2=Math.round(36*(y-5)/50);R(40-w2+1,y+yo,2,1,"#e0a84a");R(40+w2-2,y+yo,2,1,"#e0a84a")}
+ R(9,34+yo,4,2,"#c74b78");R(67,34+yo,4,2,"#c74b78");
+ /* fairy lights along the edges */
+ if(p>.6)for(var L2=0;L2<14;L2++){var lp=L2/13,lx=Math.round(40-34*lp),ly=Math.round(6+48*lp)+yo,c=["#ffd34d","#ff8fb1","#9ad0ff","#7fe0c8"][L2%4],on=Math.floor(t/350+L2)%3>0;R(lx,ly,1,1,on?c:"#6a4a3a");R(80-lx,ly,1,1,on?c:"#6a4a3a")}
+ X.fillStyle="rgba(255,190,110,"+(k.day?.12:.2)+")";X.fillRect(0,0,80,60);if(!k.day){X.fillStyle="rgba(40,30,90,.12)";X.fillRect(0,0,80,60)}
+ if(t>FORT.nextLine&&!talking&&!Q.length){FORT.nextLine=t+26000;say(pick(FORTLINES))}}
+$("ciB").onclick=checkIn;$("ckB").onclick=cheerKit;$("ftB").onclick=fortBtn;
+
 requestAnimationFrame(loop);
 })();
 </script>
