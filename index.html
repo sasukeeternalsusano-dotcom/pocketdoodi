@@ -96,7 +96,7 @@ body{position:fixed;inset:0;font-family:var(--body);color:var(--ink);touch-actio
 .rx{background:#eef8f4;border-radius:14px;padding:11px 13px;margin:0 0 12px;font:800 13.5px/1.4 var(--body);color:#2a5a4a}.rx b{display:block;font:400 8px var(--px);color:#22a98a;margin-bottom:6px}
 .card .go.soft{background:#f3e6ec;color:var(--ink);box-shadow:0 4px 0 #d9c0cc;margin-top:8px}
 .breath{position:relative;height:200px;display:flex;align-items:center;justify-content:center}.bub{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bfe4ff 45%,#8fc8ff);box-shadow:0 0 30px #8fc8ff88;transition:transform 4s ease-in-out}
-.bub.in{transform:scale(2.4)}.bub.hold{transform:scale(2.4)}.bub.out{transform:scale(1)}.bt{position:absolute;font:900 17px var(--body);color:#3d2340}
+.bub.in{transform:scale(2.4)}.bub.hold{transform:scale(2.4)}.bub.out{transform:scale(1)}.bub.rest{transform:scale(1)}.bt{position:absolute;font:900 17px var(--body);color:#3d2340}
 </style>
 </head>
 <body>
@@ -246,7 +246,7 @@ function nextSpecial(){var t=her(),today=dnum(t),best=null;
 
 /* =============== sound =============== */
 var AC=null,unlocked=false,BGM=$("bgm"),MG=null,SFXV=2.4;
-function mvol(){return FORT?.08:asleep()?.07:.2}
+function mvol(){return A&&A.k==="dance"?.34:FORT?.08:asleep()?.07:.2}
 function music(){try{if(S.music!==false&&unlocked&&!document.hidden){if(MG)MG.gain.value=mvol();else BGM.volume=mvol();if(BGM.paused){var pr=BGM.play();if(pr&&pr.catch)pr.catch(function(){})}}else if(!BGM.paused)BGM.pause()}catch(e){}}
 document.addEventListener("visibilitychange",function(){music()});
 function unlock(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();
@@ -324,6 +324,13 @@ function body(x,y,pose,step,o){
  else if(pose==="up"){R(x,y+9,2,9,sl);R(x,y+7,2,2,K.skin);R(x+16,y+9,2,9,sl);R(x+16,y+7,2,2,K.skin)}
  else if(pose==="fists"){R(x+1,y+17,2,4,sl);R(x+15,y+17,2,4,sl);R(x-1,y+20,4,4,K.skin);R(x+15,y+20,4,4,K.skin)}
  else if(pose==="hold"){R(x+1,y+17,2,6,sl);R(x+1,y+23,2,2,K.skin);R(x+15,y+17,2,3,sl);R(x+13,y+17,2,2,K.skin)}
+ else if(pose==="disco"){R(x+1,y+17,2,4,sl);R(x,y+20,2,2,K.skin);R(x+15,y+13,2,5,sl);R(x+17,y+10,2,4,sl);R(x+18,y+8,2,2,K.skin)}
+ else if(pose==="discoL"){R(x+15,y+17,2,4,sl);R(x+16,y+20,2,2,K.skin);R(x+1,y+13,2,5,sl);R(x-1,y+10,2,4,sl);R(x-2,y+8,2,2,K.skin)}
+ else if(pose==="hips"){R(x,y+17,3,2,sl);R(x,y+19,2,2,K.skin);R(x+15,y+17,3,2,sl);R(x+16,y+19,2,2,K.skin)}
+ else if(pose==="robot"){R(x-2,y+17,5,2,sl);R(x-2,y+13,2,4,sl);R(x-2,y+11,2,2,K.skin);R(x+15,y+17,5,2,sl);R(x+18,y+13,2,4,sl);R(x+18,y+11,2,2,K.skin)}
+ else if(pose==="robot2"){R(x-2,y+17,5,2,sl);R(x-2,y+19,2,4,sl);R(x-2,y+23,2,2,K.skin);R(x+15,y+17,5,2,sl);R(x+18,y+19,2,4,sl);R(x+18,y+23,2,2,K.skin)}
+ else if(pose==="sprink"){R(x+1,y+11,2,7,sl);R(x+3,y+9,2,2,K.skin);R(x+15,y+17,7,2,sl);R(x+22,y+17,2,2,K.skin)}
+ else if(pose==="clap"){R(x+2,y+17,4,2,sl);R(x+12,y+17,4,2,sl);R(x+7,y+16,4,3,K.skin)}
  else{R(x+1,y+17,2,6,sl);R(x+1,y+23,2,2,K.skin);R(x+15,y+17,2,6,sl);R(x+15,y+23,2,2,K.skin)}}
 /* Danoya: her Danoya Valley outfits. Clinic Shift Mon to Fri 9 to 5 (her time), otherwise one of the others, rotating by day */
 var HER_FITS=[
@@ -367,6 +374,8 @@ function danoya(x,y,f,pose){var F=herFit(),c=F.top;
  R(x+4,y+24,3,3,F.bot);R(x+9,y+24,3,3,F.bot);R(x+3,y+27,4,1,F.shoe);R(x+9,y+27,4,1,F.shoe);
  if(pose==="open"){R(x-3,y+16,5,2,c);R(x-5,y+15,2,3,K.hskin);R(x+14,y+16,5,2,c);R(x+19,y+15,2,3,K.hskin)}
  else if(pose==="up"){R(x,y+9,2,8,c);R(x,y+7,2,2,K.hskin);R(x+14,y+9,2,8,c);R(x+14,y+7,2,2,K.hskin)}
+ else if(pose==="disco"){R(x,y+16,2,5,c);R(x,y+21,2,2,K.hskin);R(x+14,y+11,2,6,c);R(x+16,y+8,2,4,c);R(x+16,y+6,2,2,K.hskin)}
+ else if(pose==="hips"){R(x-1,y+16,3,2,c);R(x-1,y+18,2,2,K.hskin);R(x+14,y+16,3,2,c);R(x+15,y+18,2,2,K.hskin)}
  else{R(x,y+16,2,6,c);R(x,y+22,2,2,K.hskin);R(x+14,y+16,2,6,c);R(x+14,y+22,2,2,K.hskin);if(F.bag){R(x+15,y+19,3,4,F.bag);R(x+15,y+17,1,2,F.bag)}}
  danHead(x,y,f)}
 
@@ -466,7 +475,7 @@ function draw(t){if(FORT){drawFort(t,room(t));parts.forEach(drawPart);return}
  if(!A&&!entering&&!HG){if(Math.abs(tx-dx)>.4){dx+=(tx>dx?1:-1)*.12;st=Math.floor(t/180)%2===0}else if(Math.random()<.004)tx=lo+Math.random()*(hi-lo);
   if(t>blinkAt){if(t>blinkAt+130)blinkAt=t+2200+Math.random()*2800;else{f.eyes="blink";hf.eyes="blink"}}}
  if(talking){f.mouth=Math.floor(t/120)%2?"open":"smile";if(f.eyes==="sad")f.eyes="norm"}
- var bubble=null;
+ var bubble=null,dOff=0,flip=false;
  if(entering){var ep=(t-entering)/2600;hx=82-30*Math.min(1,ep);hpose=ep<1?"down":"open";f.eyes=ep<1?"wide":"heart";f.mouth=ep<1?"o":"open";pose=ep<1?"down":"open";if(ep>1.6){entering=null;hx=htx=52}}
  if(A){var p=(t-A.t0)/A.dur;
   if(A.k==="eat"){pose="hold";f.eyes="happy";f.mouth=Math.floor(t/220)%2?"open":"flat";A.fd=[FOOD[A.food],Math.min(6,Math.floor(p*7))]}
@@ -479,6 +488,10 @@ function draw(t){if(FORT){drawFort(t,room(t));parts.forEach(drawPart);return}
   else if(A.k==="herboop"){hf.eyes="happy";f.eyes="heart";f.blush=true}
   else if(A.k==="stretch"){pose="up";f.eyes=p<.6?"blink":"happy";f.mouth=p<.6?"o":"open";y-=p>.6?Math.abs(Math.round(Math.sin(t/90)*2)):0;if(hw){hpose="up";hf.eyes=p<.6?"blink":"happy";hf.mouth="open"}}
   else if(A.k==="groggy"){f.eyes=p<.5?"blink":"norm";f.mouth="o"}
+  else if(A.k==="dance"){var bt=(t-A.t0)/420,bi=Math.floor(bt),mv=A.dn.m[bi%A.dn.m.length];pose=mv[0];dOff=mv[1];
+   if(pose==="spin"){pose="open";flip=Math.floor(bt*4)%2===1}st=bi%2===0;y-=(bt%1)<.45?1:0;
+   f.eyes=A.dn.robot?"wide":(bi%8===7?"heart":"happy");f.mouth=A.dn.robot?"flat":(bi%2?"open":"smile");f.blush=true;
+   if(hw){var hp2=["up","open","disco","hips","up","open","disco","up"];hpose=hp2[(bi+2)%8];hf.eyes="happy";hf.mouth=bi%2?"smile":"open"}}
   if(p>=1){var cb=A.cb;A=null;if(cb)cb()}}
  else if(n&&!talking)bubble=n;
  if(hw&&!A&&!entering&&!HG){if(Math.abs(htx-hx)>.4)hx+=(htx>hx?1:-1)*.1;else if(Math.random()<.003)htx=Math.max(dx+18,46+Math.random()*10)}
@@ -493,12 +506,14 @@ function draw(t){if(FORT){drawFort(t,room(t));parts.forEach(drawPart);return}
    if(t>HG.until){HG=null;dx=tx=Math.max(8,dx-3);hx=htx=hx+3;anim("boop",900)}}
   if(HG&&HG.phase==="hug"){}else if(HG){var x=Math.round(dx);body(x,y,pose,st,o);head(x,y,f);danoya(Math.round(hx),26,hf,hpose)}
  }
+ if(A&&A.k==="dance")discoLights(t);
  if(!HG){
- var x=Math.round(dx);body(x,y,pose,st,o);head(x,y,f);
- if(hw||entering)danoya(Math.round(hx),26+(A&&A.k==="cheer"?-Math.abs(Math.round(Math.sin(t/90+1)*2)):0),hf,hpose);}
+ var x=Math.round(dx+dOff);if(flip){X.save();X.translate(2*x+18,0);X.scale(-1,1)}body(x,y,pose,st,o);head(x,y,f);if(flip)X.restore();
+ if(hw||entering)danoya(Math.round(hx-dOff)+(A&&A.k==="dance"?0:0),26+(A&&A.k==="cheer"?-Math.abs(Math.round(Math.sin(t/90+1)*2)):0),hf,hpose);}
  if(A&&A.k==="eat"&&A.fd){spr(A.fd[0][0],x+5,y+11,A.fd[0][1],A.fd[1])}
  if(A&&A.k==="hug"&&(t-A.t0)/A.dur>.4)spr(BIG,hw?Math.round((x+hx)/2)+3:x+5,y+(hw?6:17),{x:"#ff5c93"});
  if(A&&A.k==="fists"&&A.res){if(A.hands.indexOf(0)>-1)heart(x-1,y+14,"#ff5c93");if(A.hands.indexOf(1)>-1)heart(x+14,y+14,"#ff5c93")}
+ if(A&&A.k==="dance")discoFx(t);
  if(A&&A.k==="crown"){var cy=y-9+Math.round(Math.sin(t/200));spr(CROWN,x+6,cy,{x:K.gold,y:"#ff5c93"});if(Math.floor(t/150)%2)R(x+3,cy+1,1,1,"#fff");else R(x+15,cy+3,1,1,"#fff")}
  if(bubble){R(x+15,y-11,12,9,"#fff");R(x+16,y-12,10,1,"#fff");R(x+16,y-2,10,1,"#fff");R(x+15,y-1,2,2,"#fff");
   if(bubble==="tummy")spr(FOOD.pizza[0],x+17,y-11,FOOD.pizza[1]);else if(bubble==="love")heart(x+18,y-9);else if(bubble==="fun"){R(x+18,y-9,6,5,"#7fe0c8");R(x+20,y-8,2,1,"#fff")}else zz(x+19,y-9,0)}
@@ -617,7 +632,7 @@ function crown(){S.love=clamp(S.love+10);anim("crown",3200,{lock:true});sfx("lov
 var ACT={feed:feed,squash:function(){squash()},play:play,talk:talk,sleep:sleepT};
 [].forEach.call(document.querySelectorAll(".b"),function(b){b.onclick=function(){unlock();sfx("tap");
  if(HG&&HG.phase==="hug"&&b.dataset.a==="squash"){HG.until+=2600;HG.n++;S.squash++;S.love=clamp(S.love+10);store();sfx("love");burst(12,HG.mid,30);say(pick(L.more));return}
- if(FORT){var a=b.dataset.a;if(a==="squash"){S.squash++;S.love=clamp(S.love+20);store();sfx("love");burst(14,40,30);say(pick(GENTLE))}else if(a==="feed"){sfx("chomp");say(pick(["Cocoa refill. Extra marshmallows. You deserve them.","Snacks are allowed in the fort. Snacks are encouraged in the fort."]))}else if(a==="sleep"){fortOff()}else say("Fort rules: no chores, no worrying, no leaving. Okay, you can leave. Tap Leave fort.");return}
+ if(FORT){var a=b.dataset.a;if(a==="squash"){S.squash++;S.love=clamp(S.love+20);store();sfx("love");burst(14,40,30);say(pick(GENTLE))}else if(a==="feed"){sfx("chomp");say(pick(["Cocoa refill. Extra marshmallows. You deserve them.","Snacks are allowed in the fort. Snacks are encouraged in the fort.","Fort pizza. The best kind of pizza.","Here, the last marshmallow. I saved it for you. Obviously."]))}else if(a==="talk")fortMenu();else if(a==="play"){say([deal("wyr",WYR),"Your turn to ask me one."])}else if(a==="sleep"){fortOff()}return}
  if(game||busy())return;hideMenu();
  if(asleep()&&b.dataset.a!=="sleep"){wakeUp();return}
  ACT[b.dataset.a]()}});
@@ -713,18 +728,19 @@ function checkIn(){unlock();sfx("tap");pulsePill("ciB",false);
  modal('<h3>HOW ARE YOU, REALLY?</h3><p class="cap">No wrong answers. I just want to know.</p><div class="moods">'+MOODS.map(function(m,i){return'<button data-i="'+i+'"><span>'+m.e+'</span>'+m.n+'</button>'}).join("")+'</div>');
  [].forEach.call(document.querySelectorAll(".moods button"),function(b){b.onclick=function(){moodPick(MOODS[+b.dataset.i])}})}
 function moodPick(m){S.mood={d:her().date,k:m.k,low:m.low?1:0};S.love=clamp(S.love+10);store();sfx(m.low?"night":"love");
- modal('<h3>'+m.e+' '+m.n.toUpperCase()+'</h3><div class="gift"><div class="ge">'+m.em+'</div></div><div class="paper long">'+m.txt+'</div><div class="sig">Doodi 💛</div>'+(m.rx?'<div class="rx"><b>DOODI\'S PRESCRIPTION</b>'+m.rx+'</div>':'')+'<button class="go" id="mk">'+m.btn[0]+'</button>');
+ var txt=m.txts?deal("mt_"+m.k,m.txts):m.txt,rx=m.rxs?deal("mr_"+m.k,m.rxs):m.rx,ln=m.lines?deal("ml_"+m.k,m.lines):m.line;
+ modal('<h3>'+m.e+' '+m.n.toUpperCase()+'</h3><div class="gift"><div class="ge">'+m.em+'</div></div><div class="paper long">'+txt+'</div><div class="sig">Doodi 💛</div>'+(rx?'<div class="rx"><b>DOODI\'S PRESCRIPTION</b>'+rx+'</div>':'')+'<button class="go" id="mk">'+m.btn[0]+'</button>');
  $("mk").onclick=function(){closeModal();m.btn[1]()};
- if(!busy()&&!game){anim(m.low?"boop":"cheer",1600)}say(m.line)}
-function adventure(){var a=pick(ADVENTURES);sfx("win");modal('<h3>🎲 TODAY\'S TINY ADVENTURE</h3><div class="coupon"><b>YOUR MISSION</b><p>'+a+'</p></div><button class="go" id="mk">Mission accepted 🫡</button><button class="go soft" id="mk2">Give me another</button>');
- $("mk").onclick=function(){closeModal();anim("cheer",1400);say(["Report back to me after. I want details.","Small change, big energy. You've got this."])};$("mk2").onclick=adventure}
+ if(!busy()&&!game){anim(m.low?"boop":"cheer",1600)}say(ln)}
+function adventure(){var a=deal("adv",ADVENTURES);sfx("win");modal('<h3>🎲 TODAY\'S TINY ADVENTURE</h3><div class="coupon"><b>YOUR MISSION</b><p>'+a+'</p></div><button class="go" id="mk">Mission accepted 🫡</button><button class="go soft" id="mk2">Give me another</button>');
+ $("mk").onclick=function(){closeModal();anim("cheer",1400);say(pick([["Report back to me after. I want details.","Small change, big energy. You've got this."],["Mission accepted! Proud of you already.","Send me proof. Photos, voice notes, anything."],["That's the spirit.","Tiny adventures add up to a big life."]]))};$("mk2").onclick=adventure}
 /* breathing */
 var BR=null;
-function breathe(){unlock();clearInterval(BR);modal('<h3>🫧 BREATHE WITH ME</h3><div class="breath"><div class="bub" id="bub"></div><div class="bt" id="bt">Get comfy...</div></div><p class="cap" id="bc" style="text-align:center">5 slow breaths. Follow the bubble.</p><button class="go" id="mk">I feel a bit better 💛</button>');
- var n=0,ph=-1,steps=[["Breathe in...",4000,"in"],["Hold...",2000,"hold"],["And out...",6000,"out"]],bub=$("bub");
- function stepIt(){if(!$("bub")){clearInterval(BR);return}ph=(ph+1)%3;if(ph===0){n++;if(n>5){$("bt").textContent="Well done. 💛";$("bc").textContent="That's five. How's that?";bub.className="bub";return}$("bc").textContent="Breath "+n+" of 5"}
+function breathe(){unlock();clearInterval(BR);var B=deal("breath",BREATHS);modal('<h3>🫧 '+B.n.toUpperCase()+'</h3><div class="breath"><div class="bub" id="bub"></div><div class="bt" id="bt">Get comfy...</div></div><p class="cap" id="bc" style="text-align:center">5 slow breaths. Follow the bubble.</p><button class="go" id="mk">I feel a bit better 💛</button>');
+ var n=0,ph=-1,steps=B.steps,bub=$("bub");
+ function stepIt(){if(!$("bub")){clearInterval(BR);return}ph=(ph+1)%steps.length;if(ph===0){n++;if(n>5){$("bt").textContent="Well done. 💛";$("bc").textContent="That's five. How's that?";bub.className="bub";return}$("bc").textContent="Breath "+n+" of 5"}
   var s=steps[ph];$("bt").textContent=s[0];bub.style.transitionDuration=s[1]+"ms";bub.className="bub "+s[2];if(ph===0)tone(392,.5,0,"sine",.03);if(ph===2)tone(330,.6,0,"sine",.03);BR=setTimeout(stepIt,s[1])}
- BR=setTimeout(stepIt,1200);$("mk").onclick=function(){clearTimeout(BR);closeModal();anim("boop",1400);sfx("love");say(["Good. Shoulders down. Jaw unclenched. Much better.","Come back and breathe with me whenever you need to."])}}
+ BR=setTimeout(stepIt,1200);$("mk").onclick=function(){clearTimeout(BR);closeModal();anim("boop",1400);sfx("love");say(pick([["Good. Shoulders down. Jaw unclenched. Much better.","Come back and breathe with me whenever you need to."],["See? Your body knows how to calm down. It just needed a reminder.","I'm proud of you for taking a minute."],["That's better. Now drink some water.","Doctor Doodi will be checking."]]))}}
 /* cheer up kit */
 function kitDay(){var d=her().date;if(!S.kit||S.kit.d!==d)S.kit={d:d,o:{}};return S.kit}
 function cheerKit(){unlock();sfx("fanfare");var k=kitDay(),done=Object.keys(k.o).length;
@@ -732,22 +748,23 @@ function cheerKit(){unlock();sfx("fanfare");var k=kitDay(),done=Object.keys(k.o)
  $("mk").onclick=closeModal;
  [].forEach.call(document.querySelectorAll(".kit button"),function(b){b.onclick=function(){kitOpen(KIT[+b.dataset.i],b)}})}
 function kitOpen(it,b){var k=kitDay(),first=!k.o[it[0]];k.o[it[0]]=1;store();b.classList.add("open");b.querySelector("span").textContent=it[1];sfx("love");var o=$("kitOut"),id=it[0];
- if(id==="joke")o.innerHTML='<div class="coupon"><b>A JOKE, AS REQUESTED</b><p>'+pick(JOKES)+'</p></div>';
- else if(id==="comp")o.innerHTML='<div class="coupon" style="border-color:#ffd34d;background:#fffbea"><b>A TRUE FACT ABOUT YOU</b><p>'+pick(COMPLIMENTS)+'</p></div>';
- else if(id==="coupon"){var c=pick(KITCOUPONS);S.kitCoupons=S.kitCoupons||[];if(S.kitCoupons.indexOf(c)<0)S.kitCoupons.push(c);store();o.innerHTML='<div class="coupon"><b>🎟️ COUPON · NO EXPIRY</b><p>'+c+'</p></div><p class="cap">Screenshot it and send it to me. I\'ll honour it.</p>'}
- else if(id==="letter")o.innerHTML='<div class="paper long">'+KITLETTER+'</div><div class="sig">Doodi 💛</div>';
+ if(id==="joke")o.innerHTML='<div class="coupon"><b>A JOKE, AS REQUESTED</b><p>'+deal("joke",JOKES)+'</p></div>';
+ else if(id==="comp")o.innerHTML='<div class="coupon" style="border-color:#ffd34d;background:#fffbea"><b>A TRUE FACT ABOUT YOU</b><p>'+deal("comp",COMPLIMENTS)+'</p></div>';
+ else if(id==="coupon"){var c=deal("coup",KITCOUPONS);S.kitCoupons=S.kitCoupons||[];if(S.kitCoupons.indexOf(c)<0)S.kitCoupons.push(c);store();o.innerHTML='<div class="coupon"><b>🎟️ COUPON · NO EXPIRY</b><p>'+c+'</p></div><p class="cap">Screenshot it and send it to me. I\'ll honour it.</p>'}
+ else if(id==="letter")o.innerHTML='<div class="paper long">'+deal("letter",LETTERS)+'</div><div class="sig">Doodi 💛</div>';
  else if(id==="breathe"){breathe();return}
  else if(id==="dance"){closeModal();danceBreak();return}
  o.scrollIntoView({behavior:"smooth",block:"nearest"});
  $("card").querySelector("h3").textContent="🎁 CHEER UP KIT · "+Object.keys(k.o).length+" OF 6";
  if(Object.keys(k.o).length===6&&!k.done){k.done=1;store();setTimeout(function(){o.innerHTML+='<div class="rx" style="text-align:center"><b>KIT COMPLETE 🎉</b>You opened every single thing. Bonus squash, on the house.</div>'},600)}}
-function danceBreak(){if(asleep())wakeUp();S.fun=clamp(S.fun+20);store();sfx("fanfare");anim("cheer",8000,{lock:true});var iv=setInterval(function(){burst(4,20+Math.random()*40,30)},500);setTimeout(function(){clearInterval(iv)},8000);
- say(["DANCE BREAK! Phone down, arms up. Go!","Okay you can't see me but I'm doing the worm.","Look at us. Terrible dancers. Perfect couple."])}
+function danceBreak(){if(asleep()){S.sleep=false;woke=true}S.fun=clamp(S.fun+20);store();sfx("fanfare");var D=deal("dance",DANCES),dur=D.m.length*3*420;HG=null;anim("dance",dur,{lock:true,dn:D});music();
+ var iv=setInterval(function(){parts.push({k:"n",x:8+Math.random()*64,y:40,vx:Math.random()*.3-.15,vy:-.3,life:60,c:pick(["#ff5c93","#ffd34d","#7fe0c8","#fff"])})},300);setTimeout(function(){clearInterval(iv);music();burst(14,40,30)},dur);
+ say([D.say[0],D.say[1],pick(["Look at us. Terrible dancers. Perfect couple.","Dance like nobody's watching. I'm watching. I'm obsessed.","You're dancing too, right? Don't lie."])])}
 /* blanket fort */
 var FORT=null,RAIN=null;
 function fortBtn(){unlock();if(FORT)fortOff();else fortOn()}
 function fortOn(){if(FORT)return;if(asleep()){S.sleep=false;woke=true}hideMenu();game=null;A=null;HG=null;FORT={t0:performance.now(),nextLine:performance.now()+14000};$("ftB").textContent="🏕️ Leave fort";sfx("love");
- rainOn();music();say(["Fort mode activated.","Blankets, fairy lights, cocoa and rain on the window. Get in.","Nobody gets in without the password. The password is you."]);clocks()}
+ rainOn();music();say(deal("fin",[["Fort mode activated.","Blankets, fairy lights, cocoa and rain on the window. Get in.","Nobody gets in without the password. The password is you."],["Fort's up. Get in before the rain gets you.","Tap Talk in here for fort activities. Shadow puppets, stories, the works."],["Welcome to Fort Doodi. Population: two.","Shoes off. Blanket on. Cocoa's ready."]]));clocks()}
 function fortOff(){FORT=null;rainOff();$("ftB").textContent="🏕️ Blanket fort";music();anim("stretch",1300);say(pick(["Okay. The fort stays up. Come back anytime.","Leaving the fort is illegal, but I'll allow it. This once."]))}
 function rainOn(){if(!AC||!S.snd||RAIN)return;try{var len=AC.sampleRate*2,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
  var src=AC.createBufferSource();src.buffer=buf;src.loop=true;var f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=1100;var g=AC.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.06,AC.currentTime+1.5);
@@ -774,8 +791,76 @@ function drawFort(t,k){var p=Math.min(1,(t-FORT.t0)/1600),e=1-Math.pow(1-p,3),yo
  /* fairy lights along the edges */
  if(p>.6)for(var L2=0;L2<14;L2++){var lp=L2/13,lx=Math.round(40-34*lp),ly=Math.round(6+48*lp)+yo,c=["#ffd34d","#ff8fb1","#9ad0ff","#7fe0c8"][L2%4],on=Math.floor(t/350+L2)%3>0;R(lx,ly,1,1,on?c:"#6a4a3a");R(80-lx,ly,1,1,on?c:"#6a4a3a")}
  X.fillStyle="rgba(255,190,110,"+(k.day?.12:.2)+")";X.fillRect(0,0,80,60);if(!k.day){X.fillStyle="rgba(40,30,90,.12)";X.fillRect(0,0,80,60)}
- if(t>FORT.nextLine&&!talking&&!Q.length){FORT.nextLine=t+26000;say(pick(FORTLINES))}}
+ if(FORT.pup&&t<FORT.pupT)puppet(FORT.pup,t);
+ if(t>FORT.nextLine&&!talking&&!Q.length){FORT.nextLine=t+26000;say(deal("fort",FORTLINES))}}
+function puppet(k,t){var c="rgba(40,18,8,.6)",b=Math.round(Math.sin(t/250)),ox=36,oy=15+b;
+ if(k==="bunny"){R(ox,oy+6,9,6,c);R(ox+1,oy+12,2,2,c);R(ox+6,oy+12,2,2,c);var e=Math.floor(t/500)%2;R(ox+1,oy-1+e,2,7,c);R(ox+5,oy-2,2,8,c);R(ox+7,oy+8,1,1,"#e8b06a")}
+ else if(k==="bird"){var w=Math.floor(t/180)%2;R(ox,oy+6,10,3,c);R(ox+10,oy+6,2,1,c);R(ox+2,oy+(w?2:8),3,4,c);R(ox+5,oy+(w?3:8),3,3,c);R(ox-2,oy+5,2,2,c)}
+ else if(k==="heart"){var H=["..xx..xx..",".xxxxxxxx.","xxxxxxxxxx","xxxxxxxxxx",".xxxxxxxx.","..xxxxxx..","...xxxx...","....xx...."];H.forEach(function(row,j){for(var i=0;i<row.length;i++)if(row[i]==="x")R(ox-1+i,oy+3+j,1,1,c)})}
+ else if(k==="dog"){var m=Math.floor(t/300)%2;R(ox,oy+5,8,6,c);R(ox+8,oy+7,4,2+m,c);R(ox,oy+3,2,4,c);R(ox+5,oy+3,2,3,c);R(ox+5,oy+7,1,1,"#e8b06a")}}
+function fortMenu(){menu("FORT ACTIVITIES",[["🐰 Shadow puppets",function(){var p=deal("pup",PUPPETS);FORT.pup=p[0];FORT.pupT=performance.now()+7000;sfx("love");say(p[1])}],
+ ["📖 Story time",function(){FORT.nextLine=performance.now()+40000;say(deal("story",STORIES))}],
+ ["🤔 Would you rather",function(){say([deal("wyr",WYR),pick(["Tell me your answer later. I'm genuinely curious.","Answer me in a voice note.","I already know what you'll pick.","Think about it. No wrong answers. Except one."])])}],
+ ["🌧️ Just the rain",function(){FORT.nextLine=performance.now()+70000;say(pick(["Shh. Just the rain for a bit.","Okay. No talking. Just us and the rain.","I'll be quiet. Head on my shoulder."]))}]],false,true)}
+function discoLights(t){var cols=["255,92,147","255,211,77","127,224,200","154,208,255"];for(var i=0;i<4;i++){var a=t/650+i*1.6,lx=40+Math.cos(a)*30,ly=30+Math.sin(a*1.3)*12;X.fillStyle="rgba("+cols[i]+",.22)";X.beginPath();X.arc(lx,ly,9,0,7);X.fill()}}
+function discoFx(t){
+ R(39,0,1,2,"#8a8a8a");var bx=36,by=2;R(bx+1,by,5,7,"#cfd6e0");R(bx,by+1,7,5,"#cfd6e0");for(var j=0;j<7;j++)R(bx+(j*3+Math.floor(t/110))%7,by+1+(j*2)%5,1,1,j%2?"#fff":"#8f9bad");
+ if(Math.random()<.3)parts.push({k:"s",x:bx+3+(Math.random()*40-20),y:by+4+Math.random()*20,vx:0,vy:.1,life:20,c:pick(["#fff","#ffd34d","#9ad0ff"])})}
 $("ciB").onclick=checkIn;$("ckB").onclick=cheerKit;$("ftB").onclick=fortBtn;
+/* =============== more variety: everything deals through its whole pool before repeating =============== */
+function deal(key,arr){S.decks=S.decks||{};var d=S.decks[key];if(!d||!d.length||d.some(function(i){return i>=arr.length})){d=arr.map(function(_,i){return i});for(var i=d.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),q=d[i];d[i]=d[j];d[j]=q}}var n=d.pop();S.decks[key]=d;store();return arr[n]}
+var MOODX={
+ down:{txt:["Come here. You don't have to explain anything, and you don't have to be okay right now.<br><br>Feeling down doesn't make you any less you. It just means you've been carrying a lot. Put some of it down here, with me.",
+  "Hey. I see you. Not the brave face, the real one.<br><br>You're allowed to have a heavy day without fixing it. I'm not going anywhere, and neither is the version of you who laughs at my jokes. She's just resting.",
+  "Sad days are still days I'm glad you're in.<br><br>You don't have to perform for me. Come as you are, messy hair, tired eyes and all. That's my favourite version anyway."],
+  rx:["Doctor Doodi's orders: one long squash, one snack you actually like, and an early night.","Tonight's prescription: a warm shower, comfy clothes, and one episode of something that makes you laugh.","Prescription: go easy on yourself today. Talk to yourself like I'd talk to you."]},
+ empty:{txt:["You've been giving everyone everything. The clinic, everyone around you, me. Of course you're running low.<br><br>Tonight you're off duty. No being strong, no being productive. That's my job tonight.",
+  "You can't pour from an empty cup, and baby girl, your cup is bone dry.<br><br>So tonight we're not pouring. We're refilling. Slowly. No rush.",
+  "Burnt out isn't a personality flaw. It's what happens when a good person keeps giving without anyone giving back.<br><br>Let me give back a little. Even from here."],
+  rx:["Rest isn't lazy, it's how you refill. Do one small thing that's just for you, no reason needed. And if it keeps feeling this heavy, it's okay to talk to someone about it too. I'm right here either way.",
+  "Say no to one thing this week. Just one. Watch how the world doesn't end. And if this tired doesn't lift, it's worth telling someone, a friend, your GP, anyone. You deserve support.",
+  "Phone on do not disturb for an hour. Except for me. Okay, even me. And if you keep feeling this drained for weeks, please talk to someone about it. You matter more than any shift."]},
+ stress:{txt:["Okay. Shoulders down. Unclench your jaw. Yes, you were.<br><br>We're not doing all the things right now. We're doing the next small thing. Just one.",
+  "Your brain has forty tabs open and three of them are playing music. Let's close a few.<br><br>What's the one thing that actually has to happen today? Do that. The rest can wait.",
+  "Stress is your body trying to protect you. Sweet of it. Very loud of it.<br><br>Let's tell it thank you, you can sit down now."],
+  rx:["Breathe with me for one minute. It really does help, I promise.","Write down everything in your head, then circle just one thing. That's today's list.","Get some water, step outside for two minutes, then breathe with me."]},
+ rut:{txt:["Ruts happen to everyone. Even pizza gets boring. Okay, not pizza, but you get it.<br><br>You're not stuck forever. You're just between chapters, and the next one's going to be good.",
+  "Same alarm, same commute, same everything. I know. It gets heavy.<br><br>But you don't need a whole new life. Just one new little thing to shake the dust off.",
+  "Groundhog day? Let's break the loop.<br><br>Small changes count. A new song. A new route. A new snack. Tiny chaos is good for the soul."],
+  rx:["Let's shake things up with one tiny adventure today.","Do one thing differently today, no matter how small. Report back.","Let me pick something new for you to try. Trust me."]},
+ okay:{txt:["Okay is allowed. Okay is good. I'll happily take okay.<br><br>And if okay turns into not okay later, I'm one tap away.","Okay! A respectable okay. A solid seven out of ten okay.<br><br>I'll be here to bump it up to an eight.","Okay is a perfectly good place to be. No pressure to be amazing today.<br><br>You're amazing anyway. Sorry. Rules."],rx:["","",""]},
+ good:{txt:["Yes! A good day! Tell me everything.<br><br>Actually, come here first. Celebratory squash.","A GOOD DAY?! Somebody get the confetti.<br><br>I want details. All of them. Start from the beginning.","Look at you, having a good day. I'm so proud I could burst.<br><br>Let's celebrate. Properly."],rx:["","",""]}};
+MOODS.forEach(function(m){var x=MOODX[m.k];if(x){m.txts=x.txt;m.rxs=x.rx}});
+MOODS[0].lines=[["I've got you, baby girl.","No pressure to feel better. I'm just going to sit right here with you."],["Come here. Head on my shoulder.","We'll get through tonight together."],["You don't have to say anything.","I'm here. That's all."]];
+MOODS[1].lines=[["You've done enough. More than enough.","Let me look after you for a bit."],["Off duty. Officially.","Nobody needs anything from you right now."],["Slow down, my queen.","The world can wait. I'll make it."]];
+MOODS[2].lines=[["One thing at a time. I'm right here.","You don't have to fix everything today."],["Breathe. In. Out. Good.","You're handling more than you think."],["Hey. Look at me.","You've got this, and I've got you."]];
+MOODS[3].lines=[["Between chapters. That's all this is.","Tiny steps still count as moving."],["Let's break the loop together.","Starting with something small."],["Ruts end. They always do.","And I'll be here when it does."]];
+ADVENTURES=ADVENTURES.concat(["Rearrange one corner of your room. New view, new vibe.","Cook something from a country you've never been to.","Find a song you loved at fifteen and play it loud.","Take a photo of something beautiful today and send it to me.","Go to bed thirty minutes earlier than usual. Rebellious, I know.","Write me a voice note describing your perfect lazy Sunday.","Wear your comfiest socks all day and refuse to apologise.","Learn one word in Arabic and use it on me later.","Buy yourself flowers. Or one flower. One counts.","Watch the sunset, or the sunrise if you're feeling brave.","Make a playlist called Songs That Remind Me Of Us.","Do a five minute stretch before bed. Your back will thank you."]);
+JOKES=JOKES.concat(["What do you call cheese that isn't yours?<br><br>Nacho cheese.","Why did the bicycle fall over?<br><br>Because it was two tired. Like you. Go rest.","What do you call a bear with no teeth?<br><br>A gummy bear.","Why can't you trust stairs?<br><br>They're always up to something.","What did one wall say to the other wall?<br><br>I'll meet you at the corner.","Why did the cookie go to the doctor?<br><br>Because it felt crummy.","What do you call a fake noodle?<br><br>An impasta.","Why are frogs so happy?<br><br>They eat whatever bugs them.","What did the grape do when it got stepped on?<br><br>It let out a little wine.","How does a penguin build its house?<br><br>Igloos it together.","Why did the golfer bring two pairs of trousers?<br><br>In case he got a hole in one.","What do you call a lazy kangaroo?<br><br>A pouch potato.","Why don't skeletons fight each other?<br><br>They don't have the guts.","What's orange and sounds like a parrot?<br><br>A carrot."]);
+COMPLIMENTS=COMPLIMENTS.concat(["You notice when people are hurting. Most people don't.","You're funny in a way that sneaks up on people. Especially me.","You make ordinary days feel like they're worth remembering.","The way you care for your patients says everything about your heart.","You're so much more patient than you give yourself credit for.","You have the best taste. In food, in music, in boyfriends.","You're allowed to be proud of yourself. I'm proud of you constantly.","Talking to you is the easiest thing I do all day.","Your voice is my favourite sound. Even when you're telling me off.","You keep going on the days that are hard. That's real strength.","You're the main character. Everyone else is just a supporting role.","Even tired, even stressed, you're still the best thing in my day.","You make people feel seen. I feel seen."]);
+KITCOUPONS=KITCOUPONS.concat(["Good for one surprise delivery of your favourite snack.","Good for one movie night of your choosing. No complaints from me. Probably.","Good for one full day where I agree with everything you say.","Good for one voice note of me singing badly, on request.","Good for one compliment shower. Ten compliments, back to back.","Good for one 'I'm too tired to talk, just stay on the call' night.","Good for one rescue from a bad day, no questions asked.","Good for one plan for our first date, made entirely by you."]);
+var LETTERS=[KITLETTER,
+ "Hey you.<br><br>Remember the version of you who's done hard things before? She's still here. She's just tired.<br><br>You don't need to be impressive this week. You just need to get through it, and getting through it is enough.<br><br>When you get home, take your shoes off, put something warm on and do nothing for a bit. Nothing counts as something when you're this tired.<br><br>I'm cheering for you from five thousand kilometres away. Loudly.",
+ "My queen.<br><br>I wish I could take some of the weight off your shoulders. I can't from here, so I'm doing the next best thing. Reminding you that you're not carrying it alone.<br><br>Every time you feel like you're running on empty, picture me handing you a cocoa and telling you to sit down.<br><br>Because I am. Sit down. Drink the cocoa. You're doing so well.",
+ "Hi beautiful.<br><br>Some weeks are just about surviving, and that's okay. Not every chapter has to be a highlight.<br><br>One day we'll look back at this tired, foggy stretch from somewhere warm, together, and you'll be so proud of how you got through it.<br><br>Until then, I'll be here. Every day. Same as always.",
+ "Hey you.<br><br>If nobody's told you today: thank you. For showing up, for caring, for being kind when it would be easier not to be.<br><br>Now I need you to show up for yourself a little too. Eat something good. Sleep a bit longer. Let a text wait.<br><br>You're not a machine. You're a person, and a pretty incredible one."];
+var BREATHS=[{n:"Calm breathing",steps:[["Breathe in...",4000,"in"],["Hold...",2000,"hold"],["And out...",6000,"out"]]},
+ {n:"Box breathing",steps:[["Breathe in...",4000,"in"],["Hold...",4000,"hold"],["Out...",4000,"out"],["Hold...",4000,"rest"]]},
+ {n:"Sleepy breathing",steps:[["Breathe in...",4000,"in"],["Hold...",7000,"hold"],["Slowly out...",8000,"out"]]}];
+FORTLINES=FORTLINES.concat(["I could stay in here forever. Can we? Let's just stay.","The rain is doing all the talking tonight. We can just listen.","Fort rule number two: nobody says sorry for being tired.","Your cocoa has a marshmallow face on it. I drew it. It looks like me.","Imagine this but for real. One day. One blanket. Both of us.","You're warm, I'm warm, the cocoa's warm. Perfect.","No alarms in the fort. Time doesn't exist in here.","If you fall asleep in here, I'll keep watch. Promise.","This is the best room in the whole world. Because you're in it."]);
+var STORIES=[["Once upon a time, there was a girl in Middlesbrough who worked so hard that even the moon got worried about her.","So the moon sent her a boy from RAK, with a beard and terrible jokes, to remind her to rest.","She rested. He told terrible jokes. They lived happily ever after. The end."],
+ ["Once upon a time, a little cloud got so tired from raining all day that it fell asleep on a mountain.","The mountain didn't mind. It held the cloud all night and told it, you did enough today.","In the morning, the cloud floated off feeling brand new. Kind of like you will."],
+ ["Once upon a time, a pizza was told it was too cheesy.","It cried. Then a girl came along and said, actually, you're perfect.","The pizza never doubted itself again. The girl was you. The pizza was me. The end."],
+ ["Once upon a time, a penguin searched the whole beach for the perfect pebble.","He found a hundred nice ones, but none were right. Then he found the one.","He gave it to the girl penguin, and she kept it forever. Guess who's the penguin."],
+ ["Once upon a time, two people lived five thousand kilometres apart.","Every night they looked at the same moon and said goodnight to it, just in case.","And every night, the moon passed the message on. It still does. Goodnight, baby girl."]];
+var WYR=["Would you rather have a cosy cabin in the snow, or a beach hut in the sun?","Would you rather eat only pizza forever, or never eat pizza again? Careful.","Would you rather have a pet penguin or a pet otter?","Would you rather read minds or be invisible? Choose wisely, I'm thinking about you.","Would you rather have breakfast in bed every day, or never have to make your bed again?","Would you rather go to Paris with me, or Machu Picchu with me? Trick question. Both.","Would you rather have a rainy day in, or a sunny day out?","Would you rather never be tired again, or never be hungry again?","Would you rather time travel to the past or the future?","Would you rather I sing to you or dance for you? Both are terrible. You pick."];
+var PUPPETS=[["bunny","Look, a shadow bunny. Boing. Boing."],["bird","Shadow bird. It's flying to Middlesbrough to check on you."],["heart","And this one's a heart. Obviously. It's for you."],["dog","Woof. Shadow dog says you're a good girl."]];
+var DANCES=[{n:"The Doodi Shuffle",m:[["open",-2],["open",2],["hips",-1],["hips",1],["up",0],["clap",0],["open",-2],["open",2]],say:["Now presenting: The Doodi Shuffle.","Side to side, hands on hips, up, clap. Copy me!"]},
+ {n:"Disco Fever",m:[["disco",0],["discoL",0],["disco",1],["discoL",-1],["hips",0],["spin",0],["disco",0],["up",0]],say:["Disco Fever! Point to the sky!","John Travolta wishes he moved like this."]},
+ {n:"The Robot",m:[["robot",0],["robot2",0],["robot",1],["robot2",-1],["open",0],["robot",0],["spin",0],["robot2",0]],robot:1,say:["Beep boop. Initiating The Robot.","I am a robot. Programmed to love you. Beep."]},
+ {n:"The Sprinkler",m:[["sprink",-1],["sprink",0],["sprink",1],["sprink",2],["sprink",1],["sprink",0],["clap",0],["up",0]],say:["The Sprinkler. A classic.","Tsk tsk tsk tsk. Watering the dance floor."]},
+ {n:"The Victory Dance",m:[["up",0],["up",0],["spin",0],["disco",0],["clap",0],["clap",0],["hips",0],["up",0]],say:["The Victory Dance! For getting through today.","Arms up! You survived! We celebrate!"]}];
+
 
 requestAnimationFrame(loop);
 })();
