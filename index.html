@@ -89,7 +89,7 @@ body{position:fixed;inset:0;font-family:var(--body);color:var(--ink);touch-actio
 .st .h{letter-spacing:2px;font-size:15px}
 .st .k{color:#8a5a75}
 .cap{font:700 12px var(--body);color:#8a5a75;margin:-4px 0 12px}
-.pills.top{top:550px}.p.hot{background:#fff;color:#c74b78;box-shadow:0 3px 0 #c9467577}.p.pulse{animation:pp 1.1s ease-in-out infinite}@keyframes pp{50%{transform:scale(1.08);box-shadow:0 3px 0 #c9467577,0 0 0 6px #ff8fb155}}
+.pills.top{top:550px}.b.glow span{animation:gl 1s ease-in-out infinite}@keyframes gl{50%{transform:scale(1.12);box-shadow:inset 0 -5px 0 #0002,inset 0 4px 0 #fff8,0 4px 0 #a33a64,0 0 0 7px #c9b6ff99}}.p.hot{background:#fff;color:#c74b78;box-shadow:0 3px 0 #c9467577}.p.pulse{animation:pp 1.1s ease-in-out infinite}@keyframes pp{50%{transform:scale(1.08);box-shadow:0 3px 0 #c9467577,0 0 0 6px #ff8fb155}}
 .moods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.moods button,.kit button{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;border-radius:14px;padding:12px 6px;background:#fff0f5;font:900 13px var(--body);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #f3cfdc}
 .moods button span,.kit button span{font-size:28px;line-height:1}.moods button:active,.kit button:active{transform:translateY(2px);box-shadow:0 1px 0 #f3cfdc}
 .kit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.kit button.open{background:#fffbea;box-shadow:0 3px 0 #f2dc9a}
@@ -632,7 +632,7 @@ function crown(){S.love=clamp(S.love+10);anim("crown",3200,{lock:true});sfx("lov
 var ACT={feed:feed,squash:function(){squash()},play:play,talk:talk,sleep:sleepT};
 [].forEach.call(document.querySelectorAll(".b"),function(b){b.onclick=function(){unlock();sfx("tap");
  if(HG&&HG.phase==="hug"&&b.dataset.a==="squash"){HG.until+=2600;HG.n++;S.squash++;S.love=clamp(S.love+10);store();sfx("love");burst(12,HG.mid,30);say(pick(L.more));return}
- if(FORT){var a=b.dataset.a;if(a==="squash"){S.squash++;S.love=clamp(S.love+20);store();sfx("love");burst(14,40,30);say(pick(GENTLE))}else if(a==="feed"){sfx("chomp");say(pick(["Cocoa refill. Extra marshmallows. You deserve them.","Snacks are allowed in the fort. Snacks are encouraged in the fort.","Fort pizza. The best kind of pizza.","Here, the last marshmallow. I saved it for you. Obviously."]))}else if(a==="talk")fortMenu();else if(a==="play"){say([deal("wyr",WYR),"Your turn to ask me one."])}else if(a==="sleep"){fortOff()}return}
+ if(FORT){var a=b.dataset.a;if(a==="squash"){S.squash++;S.love=clamp(S.love+20);store();sfx("love");burst(14,40,30);say(pick(GENTLE))}else if(a==="feed"){sfx("chomp");say(pick(["Cocoa refill. Extra marshmallows. You deserve them.","Snacks are allowed in the fort. Snacks are encouraged in the fort.","Fort pizza. The best kind of pizza.","Here, the last marshmallow. I saved it for you. Obviously."]))}else if(a==="talk"){b.classList.remove("glow");fortMenu()}else if(a==="play"){say([deal("wyr",WYR),"Your turn to ask me one."])}else if(a==="sleep"){fortOff()}return}
  if(game||busy())return;hideMenu();
  if(asleep()&&b.dataset.a!=="sleep"){wakeUp();return}
  ACT[b.dataset.a]()}});
@@ -764,8 +764,9 @@ function danceBreak(){if(asleep()){S.sleep=false;woke=true}S.fun=clamp(S.fun+20)
 var FORT=null,RAIN=null;
 function fortBtn(){unlock();if(FORT)fortOff();else fortOn()}
 function fortOn(){if(FORT)return;if(asleep()){S.sleep=false;woke=true}hideMenu();game=null;A=null;HG=null;FORT={t0:performance.now(),nextLine:performance.now()+14000};$("ftB").textContent="🏕️ Leave fort";sfx("love");
- rainOn();music();say(deal("fin",[["Fort mode activated.","Blankets, fairy lights, cocoa and rain on the window. Get in.","Nobody gets in without the password. The password is you."],["Fort's up. Get in before the rain gets you.","Tap Talk in here for fort activities. Shadow puppets, stories, the works."],["Welcome to Fort Doodi. Population: two.","Shoes off. Blanket on. Cocoa's ready."]]));clocks()}
-function fortOff(){FORT=null;rainOff();$("ftB").textContent="🏕️ Blanket fort";music();anim("stretch",1300);say(pick(["Okay. The fort stays up. Come back anytime.","Leaving the fort is illegal, but I'll allow it. This once."]))}
+ rainOn();music();say(deal("fin",[["Fort mode activated.","Blankets, fairy lights, cocoa and rain on the window. Get in."],["Fort's up. Get in before the rain gets you.","Nobody gets in without the password. The password is you."],["Welcome to Fort Doodi. Population: two.","Shoes off. Blanket on. Cocoa's ready."]]).concat(["Tap 💬 Talk to do stuff together in here. Shadow puppets, stories, would you rather, all of it."]));
+ var tb=document.querySelector('.b[data-a="talk"]');if(tb)tb.classList.add("glow");clocks()}
+function fortOff(){FORT=null;rainOff();var tb=document.querySelector('.b[data-a="talk"]');if(tb)tb.classList.remove("glow");$("ftB").textContent="🏕️ Blanket fort";music();anim("stretch",1300);say(pick(["Okay. The fort stays up. Come back anytime.","Leaving the fort is illegal, but I'll allow it. This once."]))}
 function rainOn(){if(!AC||!S.snd||RAIN)return;try{var len=AC.sampleRate*2,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
  var src=AC.createBufferSource();src.buffer=buf;src.loop=true;var f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=1100;var g=AC.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.06,AC.currentTime+1.5);
  src.connect(f);f.connect(g);g.connect(AC.destination);src.start();RAIN={src:src,g:g}}catch(e){RAIN=null}}
@@ -779,7 +780,8 @@ function drawFort(t,k){var p=Math.min(1,(t-FORT.t0)/1600),e=1-Math.pow(1-p,3),yo
  for(var s=0;s<5;s++)R(14+s*12,46+yo,9,9,["#ff8fb1","#ffd34d","#9ad0ff","#c9b6ff","#7fe0c8"][s]);
  /* us, snuggled */
  var o=outfit(),bl=Math.floor(t/3000)%7===0&&(t%3000)<140,f={eyes:bl?"blink":"happy",mouth:talking&&Math.floor(t/120)%2?"open":"smile",blush:true,hat:hat()};
- if(hw){body(22,24,"down",false,o);head(22,24,f);danoya(38,26,{eyes:bl?"blink":"happy",mouth:"smile",hat:hat()},"down")}else{body(31,24,"down",false,o);head(31,24,f)}
+ var sh=FORT.show&&FORT.show.p,hp=sh?"up":"down";if(sh){f.eyes="happy";f.mouth="smile"}
+ if(hw){body(22,24,hp,false,o);head(22,24,f);danoya(38,26,{eyes:sh?"wide":bl?"blink":"happy",mouth:sh?"o":"smile",hat:hat()},"down")}else{body(31,24,hp,false,o);head(31,24,f)}
  /* the blanket over our laps */
  R(16,44,48,11,"#ff8fb1");R(16,44,48,1,"#ffb3c7");for(var q=18;q<64;q+=6){R(q,47,2,2,"#ffe0ea");R(q+3,51,2,2,"#ffe0ea")}
  /* cocoa */
@@ -791,14 +793,48 @@ function drawFort(t,k){var p=Math.min(1,(t-FORT.t0)/1600),e=1-Math.pow(1-p,3),yo
  /* fairy lights along the edges */
  if(p>.6)for(var L2=0;L2<14;L2++){var lp=L2/13,lx=Math.round(40-34*lp),ly=Math.round(6+48*lp)+yo,c=["#ffd34d","#ff8fb1","#9ad0ff","#7fe0c8"][L2%4],on=Math.floor(t/350+L2)%3>0;R(lx,ly,1,1,on?c:"#6a4a3a");R(80-lx,ly,1,1,on?c:"#6a4a3a")}
  X.fillStyle="rgba(255,190,110,"+(k.day?.12:.2)+")";X.fillRect(0,0,80,60);if(!k.day){X.fillStyle="rgba(40,30,90,.12)";X.fillRect(0,0,80,60)}
- if(FORT.pup&&t<FORT.pupT)puppet(FORT.pup,t);
+ if(FORT.show){pupDraw(t);pupLamp(t)}
  if(t>FORT.nextLine&&!talking&&!Q.length){FORT.nextLine=t+26000;say(deal("fort",FORTLINES))}}
-function puppet(k,t){var c="rgba(40,18,8,.6)",b=Math.round(Math.sin(t/250)),ox=36,oy=15+b;
- if(k==="bunny"){R(ox,oy+6,9,6,c);R(ox+1,oy+12,2,2,c);R(ox+6,oy+12,2,2,c);var e=Math.floor(t/500)%2;R(ox+1,oy-1+e,2,7,c);R(ox+5,oy-2,2,8,c);R(ox+7,oy+8,1,1,"#e8b06a")}
- else if(k==="bird"){var w=Math.floor(t/180)%2;R(ox,oy+6,10,3,c);R(ox+10,oy+6,2,1,c);R(ox+2,oy+(w?2:8),3,4,c);R(ox+5,oy+(w?3:8),3,3,c);R(ox-2,oy+5,2,2,c)}
- else if(k==="heart"){var H=["..xx..xx..",".xxxxxxxx.","xxxxxxxxxx","xxxxxxxxxx",".xxxxxxxx.","..xxxxxx..","...xxxx...","....xx...."];H.forEach(function(row,j){for(var i=0;i<row.length;i++)if(row[i]==="x")R(ox-1+i,oy+3+j,1,1,c)})}
- else if(k==="dog"){var m=Math.floor(t/300)%2;R(ox,oy+5,8,6,c);R(ox+8,oy+7,4,2+m,c);R(ox,oy+3,2,4,c);R(ox+5,oy+3,2,3,c);R(ox+5,oy+7,1,1,"#e8b06a")}}
-function fortMenu(){menu("FORT ACTIVITIES",[["🐰 Shadow puppets",function(){var p=deal("pup",PUPPETS);FORT.pup=p[0];FORT.pupT=performance.now()+7000;sfx("love");say(p[1])}],
+/* shadow puppet show: a lamp lights a circle on the tent wall, Doodi makes the shadows */
+var PSPR={
+ bunny:[["....xx..xx......","....xx..xx......","....xx..xx......","....xx..xx......","....xxxxxx......","...xxxxxxxx.....","..xxxxxxxxxx....","..xxxx.xxxxx....","..xxxxxxxxxxx...","...xxxxxxxxxx...","....xxxxxxxx....","....xx....xx....","....xx....xx...."],
+        ["....xx.........","....xx...xx.....","....xx..xx......","....xx.xx.......","....xxxxxx......","...xxxxxxxx.....","..xxxxxxxxxx....","..xxxx.xxxxx....","..xxxxxxxxxxx...","...xxxxxxxxxx...","....xxxxxxxx....","....xx....xx....","....xx....xx...."]],
+ bird:[["x...........x...",".x.........x....","..xx.....xx.....","...xx...xx......","....xxxxx.......","...xxxxxxxxx....","..xxxxxxxxxxxx..","..xxxxxxxxx.xxx.","xxx..xxxx......."],
+       ["................","................","................","....xxxxx..xx...","...xxxxxxxxxxx..","..xxxxxxxxxxxxxx","xxx.xxxxxxx.....","...xx...xx......","..xx.....xx....."]],
+ dog:[["..xx............",".xxxx...........",".xxxx...........","..xxxxxxxx......","..xxx.xxxxxxx...","..xxxxxxxxxxxxx.","..xxxxxxxxxxxxxx","..xxxxxxxxxxxx..","..xxxxxxxxxxx...","..xxxxxxxxxxx...","..xxxxxxxxx.....","...xxxxx........"],
+      ["..xx............",".xxxx...........",".xxxx...........","..xxxxxxxx......","..xxx.xxxxxxx...","..xxxxxxxxxxxxx.","..xxxxxxxxxxxxxx","..xxxxxxxxxxxx..","..xxxxxx........","..xxxxxxxxxxx...","..xxxxxxxxx.....","...xxxxx........"]],
+ heart:[["..xxx...xxx..",".xxxxx.xxxxx.","xxxxxxxxxxxxx","xxxxxxxxxxxxx","xxxxxxxxxxxxx",".xxxxxxxxxxx.","..xxxxxxxxx..","...xxxxxxx...","....xxxxx....",".....xxx.....","......x......"],
+        [".............","..xx.....xx..",".xxxx...xxxx.",".xxxxx.xxxxx.",".xxxxxxxxxxx.","..xxxxxxxxx..","...xxxxxxx...","....xxxxx....",".....xxx.....","......x......","............."]],
+ snail:[[".........x..x...","..........xx....","...xxxx...xx....","..xxxxxx..xx....",".xxx..xxx.xx....",".xx.xx.xx.xx....",".xxx..xxxxxx....","..xxxxxxxxxxxxx.","xxxxxxxxxxxxxxxx"],
+        ["..........x.x...","..........xx....","...xxxx...xx....","..xxxxxx..xx....",".xxx..xxx.xx....",".xx.xx.xx.xx....",".xxx..xxxxxx....","..xxxxxxxxxxxxx.","xxxxxxxxxxxxxxxx"]],
+ butterfly:[["xxx.......xxx","xxxx.....xxxx","xxxxx.x.xxxxx",".xxxxxxxxxxx.","..xxxxxxxxx..","...xxxxxxx...","..xxxx.xxxx..",".xxxx...xxxx.",".xxx.....xxx."],
+            ["....x...x....","...xx...xx...","...xxx.xxx...","....xxxxx....","....xxxxx....","....xxxxx....","...xxx.xxx...","...xx...xx...","............."]]};
+var PUPS=[{k:"bunny",n:"a bunny",say:["First up, a bunny. Boing. Boing.","Look at those ears. Very realistic. I'm a professional."],mv:"hop"},
+ {k:"bird",n:"a bird",say:["A little bird. It's flying to Middlesbrough to check on you.","Tweet tweet. That means I love you in bird."],mv:"fly"},
+ {k:"dog",n:"a dog",say:["Woof! Shadow dog says you're a very good girl.","He wants a belly rub. So do I. Unrelated."],mv:"bark"},
+ {k:"heart",n:"a heart",say:["And this one's a heart. Obviously. It's for you.","It beats faster when you're around. Like mine."],mv:"beat"},
+ {k:"snail",n:"a snail",say:["A snail. Slow and steady. Like our long distance. We get there.","He's not slow, he's taking the scenic route."],mv:"slide"},
+ {k:"butterfly",n:"a butterfly",say:["A butterfly. Fluttery. Like my stomach when you text me.","Pretty, delicate, and flies straight to you."],mv:"flutter"}];
+function pupSound(mv){if(mv==="hop"){tone(400,.08);tone(700,.1,.08)}else if(mv==="fly"){[2000,2400,2100,2600].forEach(function(f,i){tone(f,.05,i*.07,"sine",.03)})}else if(mv==="bark"){tone(300,.1,0,"square",.05);tone(260,.12,.16,"square",.05)}
+ else if(mv==="beat"){tone(110,.12,0,"sine",.08);tone(110,.12,.22,"sine",.08)}else if(mv==="slide"){tone(300,.5,0,"sine",.03)}else{[1568,1976,2349].forEach(function(f,i){tone(f,.08,i*.06,"triangle",.03)})}}
+function puppetShow(){var list=[deal("pup2",PUPS),deal("pup2",PUPS),deal("pup2",PUPS)];FORT.show={list:list,i:-1,t0:performance.now()};FORT.nextLine=performance.now()+60000;sfx("tap");say(["Okay. Lights down. Lamp on.","Ladies and gentlemen... the Doodi Shadow Theatre."]);setTimeout(nextPup,2600)}
+function nextPup(){var s=FORT&&FORT.show;if(!s)return;s.i++;if(s.i>=s.list.length){sfx("fanfare");burst(14,40,26);say(pick([["Ta da! 👏","Thank you, thank you. I'll be here all night. Literally, we're in a fort."],["And scene! 🎭","Tickets are free for you. Forever."],["That's the show! 👏","Tap Talk for an encore. I've got more."]]));FORT.show=null;return}
+ var p=s.list[s.i];s.p=p;s.pt=performance.now();pupSound(p.mv);say(p.say);setTimeout(function(){if(FORT&&FORT.show===s)pupSound(p.mv)},1700);setTimeout(nextPup,4600)}
+function pupDraw(t){var s=FORT.show;
+ /* dim the tent and switch on the lamp */
+ X.fillStyle="rgba(20,10,30,.38)";X.fillRect(0,0,80,60);
+ var cx=40,cy=18,r=11.5;X.save();X.beginPath();X.moveTo(40,5);X.lineTo(4,55);X.lineTo(76,55);X.closePath();X.clip();
+ var g=X.createRadialGradient(cx,cy,2,cx,cy,r+3);g.addColorStop(0,"rgba(255,238,190,.95)");g.addColorStop(.8,"rgba(255,214,140,.75)");g.addColorStop(1,"rgba(255,200,120,0)");X.fillStyle=g;X.beginPath();X.arc(cx,cy,r+3,0,7);X.fill();
+ X.beginPath();X.arc(cx,cy,r,0,7);X.clip();
+ if(s.p){var p=s.p,el=(t-s.pt)/1000,fr=PSPR[p.k][Math.floor(t/(p.mv==="beat"?300:p.mv==="slide"?600:220))%2],w=fr[0].length,h=fr.length,ox=cx-Math.floor(w/2),oy=cy-Math.floor(h/2),fade=Math.min(1,el*3,(4.4-el)*3);
+  if(p.mv==="hop")oy-=Math.round(Math.abs(Math.sin(t/220))*3);
+  if(p.mv==="fly"){ox+=Math.round(Math.sin(el*1.6)*5);oy+=Math.round(Math.sin(el*4)*1.5)}
+  if(p.mv==="slide")ox=Math.round(cx-w/2-6+el*3);
+  if(p.mv==="flutter"){ox+=Math.round(Math.sin(el*2)*4);oy+=Math.round(Math.cos(el*3)*2)}
+  X.globalAlpha=Math.max(0,fade);for(var j=0;j<h;j++)for(var i=0;i<w;i++)if(fr[j][i]==="x")R(ox+i,oy+j,1,1,"#3a2214");X.globalAlpha=1}
+ X.restore()}
+function pupLamp(t){R(53,47,5,3,"#3d2340");R(54,44,3,3,"#ffd34d");if(Math.floor(t/400)%2)R(55,43,1,1,"#fff6c8");X.fillStyle="rgba(255,220,140,.12)";X.beginPath();X.moveTo(55,44);X.lineTo(28,8);X.lineTo(52,8);X.closePath();X.fill()}
+function fortMenu(){menu("FORT ACTIVITIES",[["🐰 Shadow puppet show",function(){if(FORT.show)return;puppetShow()}],
  ["📖 Story time",function(){FORT.nextLine=performance.now()+40000;say(deal("story",STORIES))}],
  ["🤔 Would you rather",function(){say([deal("wyr",WYR),pick(["Tell me your answer later. I'm genuinely curious.","Answer me in a voice note.","I already know what you'll pick.","Think about it. No wrong answers. Except one."])])}],
  ["🌧️ Just the rain",function(){FORT.nextLine=performance.now()+70000;say(pick(["Shh. Just the rain for a bit.","Okay. No talking. Just us and the rain.","I'll be quiet. Head on my shoulder."]))}]],false,true)}
