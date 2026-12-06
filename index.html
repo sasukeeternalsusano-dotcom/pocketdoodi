@@ -350,7 +350,7 @@ var CLINIC={n:"Clinic Shift",scarf:"#8a7f73",sh:"#6f655a",top:"#17171c",mid:"#17
 var BROWNKNIT={n:"Brown Knit",scarf:"#c4a27a",sh:"#a8865e",top:"#5a3a2e",mid:"#5a3a2e",bot:"#15151a",shoe:"#2a2a2a",knit:"#6a4838"};
 var DRESS={n:"Date night dress",scarf:"#e7bfb8",sh:"#d3a49c",top:"#8a1f3a",mid:"#a8284a",bot:"#a8284a",shoe:"#c9a64a",gold:"#e0b53a"};
 function dateWear(){return EV&&(EV.st==="date"||EV.st==="dance")}
-function herFit(){if(dateWear())return DRESS;if(her().date==="2026-12-04")return BROWNKNIT;var t=her(),work=t.wd!=="Sat"&&t.wd!=="Sun"&&t.h>=9&&t.h<17&&["12-25","12-26","01-01","02-26"].indexOf(t.md)<0;
+function herFit(){if(dateWear())return DRESS;if(EV&&EV.kind==="home"){var nm=EV.st==="movie"?"Pink Snuddie":"Cozy Cocoa";for(var hi=0;hi<HER_FITS.length;hi++)if(HER_FITS[hi].n===nm)return HER_FITS[hi]}if(her().date==="2026-12-04")return BROWNKNIT;var t=her(),work=t.wd!=="Sat"&&t.wd!=="Sun"&&t.h>=9&&t.h<17&&["12-25","12-26","01-01","02-26"].indexOf(t.md)<0;
  return work?CLINIC:HER_FITS[((dnum(t)%HER_FITS.length)+HER_FITS.length)%HER_FITS.length]}
 function danHead(x,y,f){var F=herFit(),sc=F.scarf,sd=F.sh;
  R(x+2,y,12,1,sc);R(x+1,y+1,14,1,sc);R(x,y+2,16,11,sc);R(x+1,y+13,14,2,sd);
@@ -567,7 +567,7 @@ function openGift(){var d=her().date;if(!giftReady()||busy())return;unlock();S.g
  else{var c=COUPONS[(S.coupons.length)%COUPONS.length];S.coupons.push(d);store();anim("cheer",1600);sfx("fanfare");burst(16,21,46);
   modal('<h3>TODAY\'S GIFT · COUPON #'+S.coupons.length+'</h3><div class="coupon"><b>VALID FOREVER · NO EXPIRY</b><p>'+c+'</p></div><p class="cap">Screenshot it and send it to me to redeem. I always pay up. 😏</p><button class="go" id="mk">Claim it</button>');
   $("mk").onclick=function(){closeModal();say("Screenshot it. I'm good for it. Promise.")}}}
-function movingIn(){closeModal();A=null;woke=true;S.sleep=false;dx=tx=22;entering=performance.now();
+function movingIn(){closeModal();S.moveDate=her().date;store();A=null;woke=true;S.sleep=false;dx=tx=22;entering=performance.now();
  say(["Wait. Someone's at the door...","Fourteen days. Fourteen little things. One room.","And the last thing it needed was you.","Welcome home, my queen. This side of the screen is ours now. 💛"]);
  setTimeout(function(){burst(24,40,36);sfx("love")},2800);
  setTimeout(function(){modal('<h3>DAY 14 · THE ROOM IS COMPLETE</h3><div class="paper long">'+LETTER14+'</div><div class="sig">All my love, Doodi 💛</div><button class="go" id="mk">Come home 💛</button>');$("mk").onclick=function(){closeModal();anim("hug",2600);sfx("love");burst(20,40,34)}},14000)}
@@ -697,7 +697,7 @@ return greet;}
 $("say").style.visibility="visible";$("txt").textContent="Zzz...";
 $("go").onclick=function(){if(!preStart)return;unlock();sfx("alarm");$("start").className="gone";
  preStart=false;woke=true;S.sleep=false;store();wakeT=performance.now();clocks();$("txt").textContent="";
- setTimeout(function(){sfx("win");dx=tx=31;anim("stretch",1300,{lock:true,cb:function(){if(badDay()){bdWake();return}var g=buildGreet();evBtn();if(evAvail()&&!S.evDone){g=[].concat(g);g.splice(1,0,"I've got a surprise for you today. 🎉 Press Tonight up top when you're ready.");
+ setTimeout(function(){sfx("win");dx=tx=31;anim("stretch",1300,{lock:true,cb:function(){if(badDay()){bdWake();return}var g=buildGreet();evBtn();if(homeAvail()&&!S.homeDone){g=[].concat(g);g.splice(1,0,"Day 15. Our first full day living together. I planned the whole day. 🏠 Press Today up top when you're ready.");setTimeout(function(){if(!EV&&!S.homeDone&&!talking&&!Q.length&&!FORT)say("Psst. 🏠 Today. Top right. Our first day home is waiting.")},45000)}if(evAvail()&&!S.evDone){g=[].concat(g);g.splice(1,0,"I've got a surprise for you today. 🎉 Press Tonight up top when you're ready.");
   setTimeout(function(){if(!EV&&!S.evDone&&!talking&&!Q.length&&!FORT)say(pick(["Psst. 🎉 Tonight. Top right. Go on, press it.","Still waiting for you to press 🎉 Tonight. No pressure. Okay, a little pressure."]))},45000)}if(!moodToday()){g=[].concat(g,["Before anything else... how are you feeling today, really? Tap 💗 Check in."]);pulsePill("ciB",true)}anim("cheer",900);say(g)}})},1500)};
 function bdWake(){say(["Hey. I heard. Worst day ever, in your words.","Come here. Squash first, then everything else."]);
  setTimeout(function(){if(!busy()&&!game)squash("I've got you. 💛");else say("I've got you. 💛")},5600);
@@ -910,20 +910,20 @@ var DANCES=[{n:"The Doodi Shuffle",m:[["open",-2],["open",2],["hips",-1],["hips"
 /* =============== tonight's special event: "Just Because" night (party, date night, fireworks) =============== */
 var EV=null,EVDAYS=["2026-12-04"];
 function evAvail(){var t=her();return EVDAYS.indexOf(t.date)>=0||(t.date==="2026-12-05"&&t.h<12)}
-var PF={A:[".x.","x.x","xxx","x.x","x.x"],B:["xx.","x.x","xx.","x.x","xx."],C:[".xx","x..","x..","x..",".xx"],D:["xx.","x.x","x.x","x.x","xx."],E:["xxx","x..","xx.","x..","xxx"],I:["xxx",".x.",".x.",".x.","xxx"],J:["..x","..x","..x","x.x",".x."],O:[".x.","x.x","x.x","x.x",".x."],S:[".xx","x..",".x.","..x","xx."],T:["xxx",".x.",".x.",".x.",".x."],U:["x.x","x.x","x.x","x.x","xxx"],Y:["x.x","x.x",".x.",".x.",".x."],"+":["...",".x.","xxx",".x.","..."],N:["x..x","xx.x","x.xx","x..x","x..x"],K:["x.x","x.x","xx.","x.x","x.x"],"!":["x","x","x",".","x"],"♥":[".x.x.","xxxxx","xxxxx",".xxx.","..x.."]," ":["..","..","..","..",".."]};
+var PF={A:[".x.","x.x","xxx","x.x","x.x"],B:["xx.","x.x","xx.","x.x","xx."],C:[".xx","x..","x..","x..",".xx"],D:["xx.","x.x","x.x","x.x","xx."],E:["xxx","x..","xx.","x..","xxx"],I:["xxx",".x.",".x.",".x.","xxx"],J:["..x","..x","..x","x.x",".x."],O:[".x.","x.x","x.x","x.x",".x."],S:[".xx","x..",".x.","..x","xx."],T:["xxx",".x.",".x.",".x.",".x."],U:["x.x","x.x","x.x","x.x","xxx"],Y:["x.x","x.x",".x.",".x.",".x."],"+":["...",".x.","xxx",".x.","..."],N:["x..x","xx.x","x.xx","x..x","x..x"],K:["x.x","x.x","xx.","x.x","x.x"],"!":["x","x","x",".","x"],H:["x.x","x.x","xxx","x.x","x.x"],M:["x...x","xx.xx","x.x.x","x...x","x...x"],"♥":[".x.x.","xxxxx","xxxxx",".xxx.","..x.."]," ":["..","..","..","..",".."]};
 function ptW(s){var w=0;Array.from(s).forEach(function(ch){w+=(PF[ch]||PF[" "])[0].length+1});return w-1}
 function ptxt(s,x,y,c,fn){var cx=x;Array.from(s).forEach(function(ch,k){var g=PF[ch]||PF[" "];for(var j=0;j<5;j++)for(var i=0;i<g[0].length;i++)if(g[j][i]==="x"){var col=fn?fn(cx+i,y+j,k):c;if(col)R(cx+i,y+j,1,1,col)}cx+=g[0].length+1})}
 var JUSTB=["Just because you make my days softer.","Just because you laugh at my terrible jokes.","Just because you work so hard and deserve a fuss.","Just because I was thinking about you. Again.","Just because you're my favourite person on the planet.","Just because it's Friday and you made it through the week.","Just because you're beautiful. That's it. That's the reason.","Just because I can't hug you today, so I'm doing this instead.","Just because you're you, and that's more than enough."];
 var COURSES=[{n:"STARTER",o:[["🥖 Garlic bread","bread","Garlic bread. Good choice. We're both going to smell amazing."],["🍲 Soup","soup","Soup. Warm, cosy, very you."],["🧀 Mozzarella sticks","mozz","Mozzarella sticks. The cheese pull is going to be elite."]]},
  {n:"MAIN",o:[["🍕 Pizza","pizza","Pizza. Obviously. You know the way to my heart."],["🍝 Pasta","pasta","Pasta. Very romantic. I'll push the last bite over to you."],["🥩 Steak","steak","Steak. Fancy. I like it. Same for me, chef."]]},
  {n:"DESSERT",o:[["🍰 Reese's cheesecake","cheese","Reese's cheesecake. The chef made it just for you. The chef is me."],["🍫 Lava cake","lava","Lava cake. Gooey in the middle. Like me around you."],["🍨 Sundae","sundae","A sundae with two spoons. Mine's the small one. Yours is the rest."]]}];
-function evBtn(){var b=$("evB");if(!b)return;var on=evAvail()&&!preStart;b.style.display=on||EV?"block":"none";$("day").style.display=EV?"none":"";b.textContent=EV?"✕ End":"🎉 Tonight";b.classList.toggle("pulse",!EV&&!S.evDone)}
+function evBtn(){var b=$("evB");if(!b)return;var hm=homeAvail(),on=(evAvail()||hm)&&!preStart;b.style.display=on||EV?"block":"none";$("day").style.display=EV?"none":"";b.textContent=EV?"✕ End":hm?"🏠 Today":"🎉 Tonight";b.classList.toggle("pulse",!EV&&(hm?!S.homeDone:!S.evDone))}
 function evStart(){if(EV)return;if(FORT)fortOff();hideMenu();game=null;A=null;HG=null;if(asleep()){S.sleep=false;woke=true}
  EV={st:"dark",t0:performance.now(),bal:[],cand:[1,1,1],dish:{},fw:{r:[],s:[],n:0}};evBtn();sfx("tap");
  say(["...Hello? Why is it so dark in here?","There's a light switch on the wall. Tap it. 👉"])}
-function evEnd(){EV=null;A=null;evBtn();hideMenu();music();anim("boop",900);say(pick([["Best night. Thank you for coming. 💛","I can't wait for the next one."],["Thank you for tonight, my queen.","Can't wait for the next one. 💛"]]))}
+function evEnd(){var hk=EV&&EV.kind==="home";EV=null;A=null;evBtn();hideMenu();music();anim("boop",900);say(hk?pick([["Best first day home. 💛","Welcome home, my queen."],["Our home. I still can't believe it.","Can't wait for all the days after this one. 💛"]]):pick([["Best night. Thank you for coming. 💛","I can't wait for the next one."],["Thank you for tonight, my queen.","Can't wait for the next one. 💛"]]))}
 function evGo(st){if(!EV)return;EV.st=st;EV.t0=performance.now();hideMenu()}
-function evTap(p){if(!EV)return;var st=EV.st,t=performance.now();
+function evTap(p){if(!EV)return;if(EV.kind==="home"){homeTap(p);return}var st=EV.st,t=performance.now();
  if(st==="dark"){evGo("party");sfx("fanfare");burst(30,40,20);
   say(["SURPRISE!!! 🎉","No birthday. No anniversary. No reason at all.","Just because you're you. Tonight's all about you."]);setTimeout(function(){if(EV&&EV.st==="party"){evGo("cake");say(["First things first. Cake. 🎂","Make a wish, then tap the candles to blow them out."])}},7800);return}
  if(st==="cake"){var hit=-1,bd=99;if(p.y>22&&p.y<50&&p.x>24&&p.x<56)for(var i=0;i<3;i++){var dd=Math.abs(p.x-(34.5+i*6));if(EV.cand[i]&&dd<bd){bd=dd;hit=i}}
@@ -956,7 +956,7 @@ function evLetter(){if(!EV)return;S.evDone=1;store();evBtn();sfx("love");modal('
 /* ---- drawing ---- */
 function evBanner(t){R(8,10,64,9,"#ff5c93");R(8,19,64,1,"#c74b78");for(var i=8;i<72;i+=8){R(i,19,4,2,i%16?"#ffd34d":"#7fe0c8")}var w=ptW("JUST BECAUSE");ptxt("JUST BECAUSE",40-Math.floor(w/2),12,"#fff",function(x,y,k){return Math.floor(t/300+k)%6===0?"#ffd34d":"#fff"})}
 function balloon(x,y,c,t){var sw=Math.round(Math.sin(t/400+x)*1);R(x-2+sw,y-3,5,6,c);R(x-1+sw,y-4,3,1,c);R(x-1+sw,y+3,3,1,c);R(x-1+sw,y-2,1,2,"#ffffff88");R(x+sw,y+4,1,1,c);for(var j=5;j<11;j++)R(x+sw+(j%2?0:1)*0,y+j,1,1,"#ffffff77")}
-function drawEvent(t){var st=EV.st,k=room(t),el=(t-EV.t0)/1000,hw=has("her"),o=outfit(),H=hat();
+function drawEvent(t){if(EV.kind==="home"){drawHome(t);return}var st=EV.st,k=room(t),el=(t-EV.t0)/1000,hw=has("her"),o=outfit(),H=hat();
  if(st==="dark"){X.fillStyle="rgba(5,5,20,.9)";X.fillRect(0,0,80,60);var g=Math.floor(t/400)%2;R(71,25,5,8,g?"#fff6c8":"#cfc6a8");R(72,27,3,4,"#8a7a6a");R(73,g?27:29,1,2,"#fff");if(g)R(69,29,1,1,"#ffd34d");return}
  if(st==="party"||st==="cake"||st==="balloons"){
   evBanner(t);
@@ -1012,7 +1012,75 @@ function dish(k,x,y,t){if(k==="pizza"){spr(FOOD.pizza[0],x,y-1,FOOD.pizza[1]);re
   cheese:[["#fff0d0",1,1,6,4],["#6a3a20",1,1,6,1],["#ff9a3a",2,0,2,1],["#ff9a3a",5,0,1,1]],lava:[["#4a2414",1,1,6,4],["#8a1a1a",3,3,2,2],["#fff",2,0,1,1]],sundae:[["#ffd9e6",2,0,4,2],["#fff",1,2,6,2],["#c8e8ff",2,4,4,1],["#e0263f",4,-1,1,1]]}[k];
  if(D)D.forEach(function(r){R(x+r[1],y+r[2],r[3],r[4],r[0])})}
 
-var evArm=0;$("evB").onclick=function(e){e.stopPropagation();unlock();if(EV){if(Date.now()-evArm<2500){evArm=0;evEnd()}else{evArm=Date.now();$("evB").textContent="Tap again to end";setTimeout(function(){if(EV)$("evB").textContent="✕ End"},2500)}}else evStart()};
+var evArm=0;
+/* =============== day 15: our first day home (morning, decorating, cooking, movie night) =============== */
+function homeAvail(){var t=her().date;return has("her")&&S.days>=15&&S.moveDate!==t&&(!S.homeDone||S.homeDay===t)}
+var BREKKIE=[["🥞 Pancakes","pancakes","Pancakes with syrup. Stacked high. Like my love for you. Sorry. Too early for that one?"],["🍳 Eggs on toast","eggs","Eggs on toast, how you like them. I've been practising. On paper."],["🥐 Croissants","croissant","Croissants and jam. Very Paris of us."]];
+var SPOTS=[{k:"photo",x:42,y:6,w:10,h:9,line:"Our first photo on our wall. It's a little crooked. It's perfect."},{k:"rug",x:22,y:52,w:36,h:7,line:"A rug. Now it actually feels like a home and not a waiting room."},
+ {k:"plant",x:68,y:28,w:7,h:12,line:"Your plant. I promise to water it. You'll end up watering it."},{k:"sign",x:29,y:1,w:22,h:7,line:"Home. Not my room anymore. Our home."}];
+var TOPS=[["🍄 Mushrooms","#c9b39a","Mushrooms. Fancy. I approve."],["🫑 Peppers","#3f9a4a","Peppers. Colourful, like you."],["🌽 Sweetcorn","#ffd34d","Sweetcorn. Controversial. I love it."],["🫒 Olives","#2a2a30","Olives. Bold choice. Respect."]];
+var MOVIES=[["🎬 Eternal Sunshine","Eternal Sunshine. Like I promised when I gave you the TV. Tissues are on the shelf."],["😂 Something funny","Something funny. I'll laugh at the wrong bits and you'll laugh at me."],["👻 Something scary","Something scary. Don't worry. I'll protect you. You'll be protecting me."]];
+function homeStart(){if(EV)return;if(FORT)fortOff();hideMenu();game=null;A=null;HG=null;S.sleep=false;woke=true;if(!S.homeDay)S.homeDay=her().date;store();
+ EV={kind:"home",st:"morning",t0:performance.now(),woke:0,placed:{},steps:0,cook:{},tv:0};evBtn();sfx("love");
+ say(["Psst. Wake up, sleepyhead.","It's day 15. Our first full day living together. 🏠","Tap to wake up. I've got the whole day planned."])}
+function homeTap(p){var st=EV.st,t=performance.now();
+ if(st==="morning"&&!EV.woke){EV.woke=t;sfx("tap");say(["Good morning, roommate. 😏","Stay right there. Don't move."]);
+  setTimeout(function(){if(!EV)return;EV.tray=performance.now();say(["Breakfast in bed. Remember that coupon? Redeemed. ✔️","What are we having?"]);
+   menu("BREAKFAST IN BED",BREKKIE.map(function(b){return[b[0],function(){hideMenu();EV.brek=b[1];sfx("chomp");say([b[2],"Okay. Up you get. Our home needs some finishing touches."]);
+    setTimeout(function(){if(EV&&EV.st==="morning"){evGo("decorate");say(["Let's make it ours. Tap the sparkly spots to put things up.","Four things. Your call where they go. Okay, I picked the spots. You do the fun part."])}},6500)}]}),true)},3800);return}
+ if(st==="decorate"){SPOTS.forEach(function(s){if(EV.placed[s.k])return;if(p.x>=s.x-2&&p.x<=s.x+s.w+2&&p.y>=s.y-2&&p.y<=s.y+s.h+2){EV.placed[s.k]=t;sfx("love");for(var i=0;i<8;i++)parts.push({k:"s",x:s.x+s.w/2,y:s.y+s.h/2,vx:Math.random()*.6-.3,vy:Math.random()*.6-.3,life:30,c:pick(["#ffd34d","#fff","#ff8fb1"])});say(s.line);
+   if(Object.keys(EV.placed).length===SPOTS.length)setTimeout(function(){if(!EV)return;say(["Look at it. Our home. 🥹","Now I'm starving. Let's make dinner together."]);menu("DINNER",[["🍕 Make pizza together",function(){hideMenu();cookGo()}]],true)},3200)}});return}}
+function cookGo(){evGo("cook");EV.cook={dough:0,sauce:0,cheese:0,top:null,oven:0,done:0};say(["Pizza. Homemade. Our first meal in our home.","You're head chef. I'm the guy who passes things."]);setTimeout(cookStep,3600)}
+function cookStep(){if(!EV||EV.st!=="cook")return;var c=EV.cook;
+ if(!c.dough)return menu("STEP 1",[["🫓 Roll the dough",function(){hideMenu();c.dough=performance.now();sfx("tap");say("Look at you, a natural. Flour on your nose though.");setTimeout(cookStep,2600)}]],true);
+ if(!c.sauce)return menu("STEP 2",[["🍅 Spread the sauce",function(){hideMenu();c.sauce=performance.now();sfx("tap");say("Perfect circle. Show off.");setTimeout(cookStep,2400)}]],true);
+ if(!c.cheese)return menu("STEP 3",[["🧀 So much cheese",function(){hideMenu();c.cheese=performance.now();sfx("tap");say("More. More. Okay, that's enough. Okay, a bit more.");setTimeout(cookStep,2600)}]],true);
+ if(!c.top)return menu("TOPPINGS",TOPS.map(function(tp){return[tp[0],function(){hideMenu();c.top=tp;sfx("chomp");say(tp[2]);setTimeout(cookStep,2400)}]}),true);
+ if(!c.oven)return menu("STEP 5",[["🔥 Into the oven",function(){hideMenu();c.oven=performance.now();sfx("tap");say(["In it goes. Ten minutes.","Flirting with the chef while we wait is encouraged.","...You smell like garlic. It's working for me."]);
+  setTimeout(function(){if(!EV)return;c.done=performance.now();sfx("fanfare");burst(16,40,40);say(["Done! 🍕","Best pizza we've ever made. First of many in this kitchen.","Now: sofa, blanket, film. Movie night."]);setTimeout(function(){if(EV&&EV.st==="cook")movieGo()},7500)},8000)}]],true)}
+function movieGo(){evGo("movie");say(["Lights off. Blanket on. Popcorn's ready.","You pick the film."]);setTimeout(function(){if(!EV)return;menu("MOVIE NIGHT",MOVIES.map(function(m){return[m[0],function(){hideMenu();EV.tv=performance.now();sfx("tap");say(m[1]);
+  setTimeout(function(){if(!EV)return;EV.sleepT=performance.now();say(["...","She's asleep on my shoulder.","Okay. I'm not moving. Ever. The film can finish without me."]);setTimeout(homeLetter,9500)},9000)}]}),true)},3000)}
+function homeLetter(){if(!EV)return;S.homeDone=1;store();evBtn();sfx("love");modal('<h3>🏠 DAY 15 · OUR FIRST DAY HOME</h3><div class="paper long">Our first full day in our home.<br><br>Breakfast in bed, a crooked photo on the wall, a pizza we made with too much cheese, and you falling asleep on my shoulder halfway through the film.<br><br>If this is what a normal day with you looks like, I want a thousand more of them.<br><br>Welcome home, my queen. It was never really a home until you moved in.</div><div class="sig">Doodi 💛</div><button class="go" id="mk">Goodnight 💛</button>');
+ $("mk").onclick=function(){closeModal();evEnd()}}
+/* ---- drawing ---- */
+function drawHome(t){var st=EV.st,el=(t-EV.t0)/1000,o=outfit(),H=hat(),k;
+ if(st==="morning"){k=room(t);bed();var hw=EV.woke?((t-EV.woke)>600):false;
+  head(19,21,{eyes:"happy",mouth:talking&&Math.floor(t/120)%2?"open":"smile",blush:true,hat:H});danHead(35,22,{eyes:hw?"norm":"sleep",hat:H});
+  R(28,36,34,11,"#ff8fb1");for(var i=30;i<62;i+=5)R(i,39,2,2,"#ffb3c7");R(28,36,34,1,"#ff6f9a");
+  if(!EV.woke)[0,1,2].forEach(function(n){var p=((t/900)+n/3)%1;if(p<.95)zz(50+n*3+p*6,18-p*14,p)});
+  X.fillStyle="rgba(255,230,150,"+(.12+.04*Math.sin(t/900))+")";X.beginPath();X.moveTo(6,7);X.lineTo(24,7);X.lineTo(60,50);X.lineTo(30,56);X.closePath();X.fill();
+  if(EV.tray){var tp=Math.min(1,(t-EV.tray)/700),ty=Math.round(60-tp*24);R(28,ty,24,2,"#c7a27a");R(28,ty+2,2,3,"#a8805a");R(50,ty+2,2,3,"#a8805a");R(30,ty-2,7,2,"#fff");R(42,ty-4,3,4,"#ffb347");R(42,ty-4,3,1,"#fff");R(47,ty-5,1,4,"#2f8a4f");R(46,ty-6,3,2,"#ff5c93");
+   if(EV.brek==="pancakes"){R(30,ty-5,7,3,"#e8b85a");R(30,ty-4,7,1,"#c88a3a");R(32,ty-6,3,1,"#8a4a1a")}else if(EV.brek==="eggs"){R(30,ty-4,7,2,"#e8c07a");R(31,ty-5,3,2,"#fff");R(32,ty-5,1,1,"#ffd34d");R(35,ty-5,2,2,"#fff")}else if(EV.brek==="croissant"){R(30,ty-4,7,2,"#e8a84a");R(31,ty-5,5,1,"#e8a84a");R(36,ty-3,1,1,"#e0263f")}}
+  return}
+ if(st==="decorate"){k=room(t);
+  SPOTS.forEach(function(s){var pl=EV.placed[s.k];if(!pl){if(Math.floor(t/350)%2){X.strokeStyle="#ffd34d";X.lineWidth=1;X.setLineDash([2,1]);X.strokeRect(s.x+.5,s.y+.5,s.w,s.h);X.setLineDash([])}R(s.x+Math.floor(s.w/2),s.y+Math.floor(s.h/2),1,1,"#fff");return}
+   if(s.k==="photo"){R(s.x,s.y,s.w,s.h,"#8a5a3a");R(s.x+1,s.y+1,s.w-2,s.h-2,"#bfe8ff");R(s.x+2,s.y+3,3,4,"#2a1c14");R(s.x+5,s.y+3,3,4,"#d9b08c");R(s.x+3,s.y+2,1,1,"#ff5c93")}
+   if(s.k==="rug"){R(s.x,s.y,s.w,s.h,"#c74b78");R(s.x+1,s.y+1,s.w-2,s.h-2,"#e8a0b8");for(var i=s.x+3;i<s.x+s.w-2;i+=4)R(i,s.y+3,2,1,"#fff6ee")}
+   if(s.k==="plant"){R(s.x+1,s.y+7,5,5,"#c97a4a");R(s.x+3,s.y+1,1,6,"#2f8a4f");R(s.x,s.y+2,3,2,"#4fae5a");R(s.x+4,s.y+3,3,2,"#4fae5a");R(s.x+1,s.y,3,2,"#5fc06a")}
+   if(s.k==="sign"){R(s.x,s.y,s.w,s.h,"#fff6ee");R(s.x,s.y+s.h-1,s.w,1,"#c7a27a");var w=ptW("HOME");ptxt("HOME",s.x+Math.floor((s.w-w)/2),s.y+1,"#c74b78",function(x,y,i){return i===2?"#ff5c93":"#c74b78"})}});
+  body(10,24,"open",false,o);head(10,24,{eyes:"happy",mouth:"smile",blush:true,hat:H});danoya(56,26,{eyes:"happy",mouth:"smile"},Object.keys(EV.placed).length===SPOTS.length?"up":"down");return}
+ if(st==="cook"){R(0,0,80,60,"#f2e6d8");for(var y=4;y<36;y+=5)for(var x=(y/5)%2?0:3;x<80;x+=6)R(x,y,5,4,"#ffffff");R(0,34,80,2,"#c7a27a");
+  R(60,8,16,24,"#4a4a52");R(62,12,12,12,"#1f1f26");var c=EV.cook,ov=c.oven&&!c.done;if(ov){R(62,12,12,12,Math.floor(t/200)%2?"#ff7a1a":"#ffb347");X.fillStyle="rgba(255,140,40,.15)";X.beginPath();X.arc(68,18,16,0,7);X.fill()}R(63,26,10,1,"#888");
+  R(4,6,12,10,"#fff6ee");R(5,7,10,8,"#bfe8ff");
+  body(8,22,"open",false,o);head(8,22,{eyes:ov?"heart":"happy",mouth:talking&&Math.floor(t/120)%2?"open":"smile",blush:true,hat:H});danoya(40,24,{eyes:"happy",mouth:"smile"},"open");
+  R(0,40,80,20,"#b08a64");R(0,40,80,2,"#d6b48c");R(22,42,30,2,"#c7a27a");
+  var px=37,py=48;if(c.dough&&!ov){X.fillStyle="#f2d8a8";X.beginPath();X.ellipse(px,py,10,4,0,0,7);X.fill();if(c.sauce){X.fillStyle="#d6402a";X.beginPath();X.ellipse(px,py,8.5,3.2,0,0,7);X.fill()}
+   if(c.cheese){X.fillStyle="#ffd34d";X.beginPath();X.ellipse(px,py,8,3,0,0,7);X.fill();R(px-6,py-1,2,1,"#fff0a0");R(px+3,py,2,1,"#fff0a0")}
+   if(c.top)[[-5,-1],[-2,1],[1,-1],[4,1],[6,-1],[-7,1],[0,0]].forEach(function(q){R(px+q[0],py+q[1],1,1,c.top[1])});
+   if(c.done&&Math.floor(t/400)%2){R(px-3,py-6,1,3,"#ffffffaa");R(px+2,py-7,1,3,"#ffffffaa")}}
+  if(!c.dough){X.fillStyle="#f2d8a8";X.beginPath();X.arc(px,py-1,3,0,7);X.fill()}return}
+ if(st==="movie"){R(0,0,80,60,"#1a1428");R(0,46,80,14,"#2a2038");
+  R(4,12,26,18,"#111");var tvc=EV.tv?pick(["#3a6aa8","#a84a6a","#4aa86a","#d8a84a"]):"#202030";if(EV.tv&&Math.random()<.85)tvc=["#3a6aa8","#a84a6a","#4aa86a","#d8a84a"][Math.floor(t/700)%4];R(5,13,24,16,tvc);R(15,30,4,3,"#333");
+  if(EV.tv){X.fillStyle="rgba(150,180,255,.08)";X.beginPath();X.moveTo(29,14);X.lineTo(80,6);X.lineTo(80,56);X.lineTo(29,28);X.closePath();X.fill()}
+  R(34,34,46,14,"#6a3a4a");R(34,30,46,6,"#7a4a5a");R(34,46,4,4,"#4a2a3a");R(76,46,4,4,"#4a2a3a");
+  var sl=EV.sleepT&&t>EV.sleepT;body(42,16,"down",false,o);head(42,16,{eyes:sl?"happy":"norm",mouth:"smile",blush:sl,hat:H});
+  danoya(sl?55:58,sl?19:18,{eyes:sl?"sleep":"norm",mouth:"smile",blush:true},"down");
+  R(38,33,40,10,"#ff8fb1");for(var i=40;i<76;i+=5)R(i,36,2,2,"#ffb3c7");R(38,33,40,1,"#ff6f9a");
+  R(36,44,7,4,"#e0263f");R(36,43,7,1,"#fff");[[37,42],[39,41],[41,42]].forEach(function(q){R(q[0],q[1],2,1,"#fff6c8")});
+  if(sl)[0,1,2].forEach(function(n){var p=((t/900)+n/3)%1;if(p<.95)zz(66+n*3+p*4,14-p*10,p)});
+  if(sl&&Math.floor(t/2200)%2===0)heart(53,12,"#ff8fb1");return}}
+
+$("evB").onclick=function(e){e.stopPropagation();unlock();if(EV){if(Date.now()-evArm<2500){evArm=0;evEnd()}else{evArm=Date.now();$("evB").textContent="Tap again to end";setTimeout(function(){if(EV)$("evB").textContent="✕ End"},2500)}}else if(homeAvail())homeStart();else evStart()};
 requestAnimationFrame(loop);
 })();
 </script>
