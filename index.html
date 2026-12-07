@@ -48,6 +48,7 @@ body{position:fixed;inset:0;font-family:var(--body);color:var(--ink);touch-actio
 @keyframes bl{50%{transform:translateY(-2px) scale(1.15)}}
 .sw{position:relative;width:280px;height:210px;margin-top:4px;border-radius:8px;overflow:hidden;background:#000}
 #scr{display:block;width:280px;height:210px;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer}
+#aqB{text-decoration:none;font-size:15px;line-height:1;padding:6px 10px;background:#bff0f6;box-shadow:0 2px 0 #1fa3b077}
 #evB{position:absolute;right:6px;top:5px;z-index:3;font:400 7px var(--px);color:#3d2340;background:#ffd34d;border:0;border-radius:7px;padding:5px 6px;box-shadow:0 2px 0 #c99a20;cursor:pointer}#evB.pulse{animation:pp 1s ease-in-out infinite}
 #day{position:absolute;left:6px;top:5px;font:400 6px var(--px);color:#fff;background:#3d2340aa;border-radius:6px;padding:4px 5px;pointer-events:none}
 #menu{position:absolute;inset:0;background:#3d2340e6;display:none;flex-direction:column;justify-content:center;gap:7px;padding:12px 16px}
@@ -90,7 +91,7 @@ body{position:fixed;inset:0;font-family:var(--body);color:var(--ink);touch-actio
 .st .h{letter-spacing:2px;font-size:15px}
 .st .k{color:#8a5a75}
 .cap{font:700 12px var(--body);color:#8a5a75;margin:-4px 0 12px}
-.pills.top{top:550px}.b.glow span{animation:gl 1s ease-in-out infinite}@keyframes gl{50%{transform:scale(1.12);box-shadow:inset 0 -5px 0 #0002,inset 0 4px 0 #fff8,0 4px 0 #a33a64,0 0 0 7px #c9b6ff99}}.p.hot{background:#fff;color:#c74b78;box-shadow:0 3px 0 #c9467577}.p.pulse{animation:pp 1.1s ease-in-out infinite}@keyframes pp{50%{transform:scale(1.08);box-shadow:0 3px 0 #c9467577,0 0 0 6px #ff8fb155}}
+.pills.top{top:550px}.ticket2{display:flex;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px #0003}.tl2{flex:1;padding:12px;background:linear-gradient(135deg,#ff8fb1,#ffb36b);color:#fff}.tl2 small{font:400 7px var(--px);letter-spacing:1px}.tl2 b{display:block;font:900 20px var(--body);margin:4px 0 8px}.r2{display:flex;gap:12px;font:800 10px var(--body)}.r2 i{font:700 18px var(--hand);font-style:normal}.tr2{width:62px;display:flex;align-items:center;justify-content:center;text-align:center;background:#1f2a5a;color:#ffd34d;font:900 13px var(--body);border-left:3px dashed #fff}.b.glow span{animation:gl 1s ease-in-out infinite}@keyframes gl{50%{transform:scale(1.12);box-shadow:inset 0 -5px 0 #0002,inset 0 4px 0 #fff8,0 4px 0 #a33a64,0 0 0 7px #c9b6ff99}}.p.hot{background:#fff;color:#c74b78;box-shadow:0 3px 0 #c9467577}.p.pulse{animation:pp 1.1s ease-in-out infinite}@keyframes pp{50%{transform:scale(1.08);box-shadow:0 3px 0 #c9467577,0 0 0 6px #ff8fb155}}
 .moods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.moods button,.kit button{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;border-radius:14px;padding:12px 6px;background:#fff0f5;font:900 13px var(--body);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #f3cfdc}
 .moods button span,.kit button span{font-size:28px;line-height:1}.moods button:active,.kit button:active{transform:translateY(2px);box-shadow:0 1px 0 #f3cfdc}
 .kit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.kit button.open{background:#fffbea;box-shadow:0 3px 0 #f2dc9a}
@@ -121,7 +122,7 @@ body{position:fixed;inset:0;font-family:var(--body);color:var(--ink);touch-actio
       <button class="b" data-a="sleep" style="--c:#8fb4ff"><span id="slI">🌙</span><b id="slL" style="font:inherit">Sleep</b></button>
     </div>
     <div class="pills top"><button class="p hot" id="ciB">💗 Check in</button><button class="p hot" id="ckB">🎁 Cheer up kit</button><button class="p hot" id="ftB">🏕️ Blanket fort</button></div>
-    <div class="pills"><button class="p" id="stB">📊 Status</button><button class="p" id="muB">🎵 Music</button><button class="p" id="sdB">🔊 Sounds</button></div>
+    <div class="pills"><button class="p" id="stB">📊 Status</button><button class="p" id="muB">🎵 Music</button><button class="p" id="sdB">🔊 Sounds</button><a class="p" id="aqB" href="https://sasukeeternalsusano-dotcom.github.io/Doodi-s_Deep/" target="_blank" rel="noopener" aria-label="Doodi's Deep aquarium" style="display:none">🐠</a></div>
   </div>
 </div>
 <audio id="bgm" src="music/traverse.mp3" loop preload="auto"></audio>
@@ -315,6 +316,7 @@ function body(x,y,pose,step,o){
  if(o.stripes){for(var i=0;i<4;i++)R(x+3,y+17+i*2,12,1,"#1f2a4a");sl="#1f2a4a"}
  if(o.dots){[[5,18],[9,20],[12,17],[6,22],[11,22]].forEach(function(p){R(x+p[0],y+p[1],1,1,"#fff")})}
  if(o.heart)heart(x+7,y+18,"#ff8fb1");
+ if(o.badge){R(x+11,y+18,2,2,"#ffd34d");R(x+7,y+16,4,2,"#fff")}
  if(o.suit){R(x+6,y+16,6,4,"#fff");R(x+8,y+16,2,1,"#c8202f");R(x+8,y+17,2,5,"#c8202f");R(x+5,y+16,1,5,"#2c3050");R(x+12,y+16,1,5,"#2c3050");R(x+12,y+18,2,1,"#fff")}
  if(o.hood){R(x+5,y+16,8,1,d);R(x+7,y+17,1,3,"#fff");R(x+10,y+17,1,3,"#fff")}
  if(o.sweater){R(x+3,y+19,12,2,"#fff");[[4,19],[7,20],[10,19],[13,20]].forEach(function(p){R(x+p[0],y+p[1],1,1,"#2f8a4f")})}
@@ -697,7 +699,7 @@ return greet;}
 $("say").style.visibility="visible";$("txt").textContent="Zzz...";
 $("go").onclick=function(){if(!preStart)return;unlock();sfx("alarm");$("start").className="gone";
  preStart=false;woke=true;S.sleep=false;store();wakeT=performance.now();clocks();$("txt").textContent="";
- setTimeout(function(){sfx("win");dx=tx=31;anim("stretch",1300,{lock:true,cb:function(){if(badDay()){bdWake();return}var g=buildGreet();evBtn();if(homeAvail()&&!S.homeDone){g=[].concat(g);g.splice(1,0,"Day 15. Our first full day living together. I planned the whole day. 🏠 Press Today up top when you're ready.");setTimeout(function(){if(!EV&&!S.homeDone&&!talking&&!Q.length&&!FORT)say("Psst. 🏠 Today. Top right. Our first day home is waiting.")},45000)}if(evAvail()&&!S.evDone){g=[].concat(g);g.splice(1,0,"I've got a surprise for you today. 🎉 Press Tonight up top when you're ready.");
+ setTimeout(function(){sfx("win");dx=tx=31;anim("stretch",1300,{lock:true,cb:function(){if(badDay()){bdWake();return}var g=buildGreet();evBtn();if(!homeAvail()&&deepAvail()&&!S.deepDone){g=[].concat(g);g.splice(1,0,"Day 16. I've got something for you. Something I've been working on for a while. 🐠 Press Today up top.");setTimeout(function(){if(!EV&&!S.deepDone&&!talking&&!Q.length&&!FORT)say("Psst. 🐠 Today. Top right. Trust me on this one.")},45000)}if(homeAvail()&&!S.homeDone){g=[].concat(g);g.splice(1,0,"Day 15. Our first full day living together. I planned the whole day. 🏠 Press Today up top when you're ready.");setTimeout(function(){if(!EV&&!S.homeDone&&!talking&&!Q.length&&!FORT)say("Psst. 🏠 Today. Top right. Our first day home is waiting.")},45000)}if(evAvail()&&!S.evDone){g=[].concat(g);g.splice(1,0,"I've got a surprise for you today. 🎉 Press Tonight up top when you're ready.");
   setTimeout(function(){if(!EV&&!S.evDone&&!talking&&!Q.length&&!FORT)say(pick(["Psst. 🎉 Tonight. Top right. Go on, press it.","Still waiting for you to press 🎉 Tonight. No pressure. Okay, a little pressure."]))},45000)}if(!moodToday()){g=[].concat(g,["Before anything else... how are you feeling today, really? Tap 💗 Check in."]);pulsePill("ciB",true)}anim("cheer",900);say(g)}})},1500)};
 function bdWake(){say(["Hey. I heard. Worst day ever, in your words.","Come here. Squash first, then everything else."]);
  setTimeout(function(){if(!busy()&&!game)squash("I've got you. 💛");else say("I've got you. 💛")},5600);
@@ -910,20 +912,21 @@ var DANCES=[{n:"The Doodi Shuffle",m:[["open",-2],["open",2],["hips",-1],["hips"
 /* =============== tonight's special event: "Just Because" night (party, date night, fireworks) =============== */
 var EV=null,EVDAYS=["2026-12-04"];
 function evAvail(){var t=her();return EVDAYS.indexOf(t.date)>=0||(t.date==="2026-12-05"&&t.h<12)}
-var PF={A:[".x.","x.x","xxx","x.x","x.x"],B:["xx.","x.x","xx.","x.x","xx."],C:[".xx","x..","x..","x..",".xx"],D:["xx.","x.x","x.x","x.x","xx."],E:["xxx","x..","xx.","x..","xxx"],I:["xxx",".x.",".x.",".x.","xxx"],J:["..x","..x","..x","x.x",".x."],O:[".x.","x.x","x.x","x.x",".x."],S:[".xx","x..",".x.","..x","xx."],T:["xxx",".x.",".x.",".x.",".x."],U:["x.x","x.x","x.x","x.x","xxx"],Y:["x.x","x.x",".x.",".x.",".x."],"+":["...",".x.","xxx",".x.","..."],N:["x..x","xx.x","x.xx","x..x","x..x"],K:["x.x","x.x","xx.","x.x","x.x"],"!":["x","x","x",".","x"],H:["x.x","x.x","xxx","x.x","x.x"],M:["x...x","xx.xx","x.x.x","x...x","x...x"],"♥":[".x.x.","xxxxx","xxxxx",".xxx.","..x.."]," ":["..","..","..","..",".."]};
+var PF={A:[".x.","x.x","xxx","x.x","x.x"],B:["xx.","x.x","xx.","x.x","xx."],C:[".xx","x..","x..","x..",".xx"],D:["xx.","x.x","x.x","x.x","xx."],E:["xxx","x..","xx.","x..","xxx"],I:["xxx",".x.",".x.",".x.","xxx"],J:["..x","..x","..x","x.x",".x."],O:[".x.","x.x","x.x","x.x",".x."],S:[".xx","x..",".x.","..x","xx."],T:["xxx",".x.",".x.",".x.",".x."],U:["x.x","x.x","x.x","x.x","xxx"],Y:["x.x","x.x",".x.",".x.",".x."],"+":["...",".x.","xxx",".x.","..."],N:["x..x","xx.x","x.xx","x..x","x..x"],K:["x.x","x.x","xx.","x.x","x.x"],"!":["x","x","x",".","x"],P:["xx.","x.x","xx.","x..","x.."],H:["x.x","x.x","xxx","x.x","x.x"],M:["x...x","xx.xx","x.x.x","x...x","x...x"],"♥":[".x.x.","xxxxx","xxxxx",".xxx.","..x.."]," ":["..","..","..","..",".."]};
 function ptW(s){var w=0;Array.from(s).forEach(function(ch){w+=(PF[ch]||PF[" "])[0].length+1});return w-1}
 function ptxt(s,x,y,c,fn){var cx=x;Array.from(s).forEach(function(ch,k){var g=PF[ch]||PF[" "];for(var j=0;j<5;j++)for(var i=0;i<g[0].length;i++)if(g[j][i]==="x"){var col=fn?fn(cx+i,y+j,k):c;if(col)R(cx+i,y+j,1,1,col)}cx+=g[0].length+1})}
 var JUSTB=["Just because you make my days softer.","Just because you laugh at my terrible jokes.","Just because you work so hard and deserve a fuss.","Just because I was thinking about you. Again.","Just because you're my favourite person on the planet.","Just because it's Friday and you made it through the week.","Just because you're beautiful. That's it. That's the reason.","Just because I can't hug you today, so I'm doing this instead.","Just because you're you, and that's more than enough."];
 var COURSES=[{n:"STARTER",o:[["🥖 Garlic bread","bread","Garlic bread. Good choice. We're both going to smell amazing."],["🍲 Soup","soup","Soup. Warm, cosy, very you."],["🧀 Mozzarella sticks","mozz","Mozzarella sticks. The cheese pull is going to be elite."]]},
  {n:"MAIN",o:[["🍕 Pizza","pizza","Pizza. Obviously. You know the way to my heart."],["🍝 Pasta","pasta","Pasta. Very romantic. I'll push the last bite over to you."],["🥩 Steak","steak","Steak. Fancy. I like it. Same for me, chef."]]},
  {n:"DESSERT",o:[["🍰 Reese's cheesecake","cheese","Reese's cheesecake. The chef made it just for you. The chef is me."],["🍫 Lava cake","lava","Lava cake. Gooey in the middle. Like me around you."],["🍨 Sundae","sundae","A sundae with two spoons. Mine's the small one. Yours is the rest."]]}];
-function evBtn(){var b=$("evB");if(!b)return;var hm=homeAvail(),on=(evAvail()||hm)&&!preStart;b.style.display=on||EV?"block":"none";$("day").style.display=EV?"none":"";b.textContent=EV?"✕ End":hm?"🏠 Today":"🎉 Tonight";b.classList.toggle("pulse",!EV&&(hm?!S.homeDone:!S.evDone))}
+function evBtn(){var b=$("evB");if(!b)return;var hm=homeAvail(),dp=!hm&&deepAvail(),on=(evAvail()||hm||dp)&&!preStart;b.style.display=on||EV?"block":"none";$("day").style.display=EV?"none":"";b.textContent=EV?"✕ End":hm?"🏠 Today":dp?"🐠 Today":"🎉 Tonight";b.classList.toggle("pulse",!EV&&(hm?!S.homeDone:dp?!S.deepDone:!S.evDone));
+ var aq=$("aqB");if(aq){aq.style.display=S.aqBtn&&!preStart?"inline-block":"none";aq.classList.toggle("pulse",!!S.aqBtn&&!S.deepOpened)}}
 function evStart(){if(EV)return;if(FORT)fortOff();hideMenu();game=null;A=null;HG=null;if(asleep()){S.sleep=false;woke=true}
  EV={st:"dark",t0:performance.now(),bal:[],cand:[1,1,1],dish:{},fw:{r:[],s:[],n:0}};evBtn();sfx("tap");
  say(["...Hello? Why is it so dark in here?","There's a light switch on the wall. Tap it. 👉"])}
-function evEnd(){var hk=EV&&EV.kind==="home";EV=null;A=null;evBtn();hideMenu();music();anim("boop",900);say(hk?pick([["Best first day home. 💛","Welcome home, my queen."],["Our home. I still can't believe it.","Can't wait for all the days after this one. 💛"]]):pick([["Best night. Thank you for coming. 💛","I can't wait for the next one."],["Thank you for tonight, my queen.","Can't wait for the next one. 💛"]]))}
+function evEnd(){var dk=EV&&EV.kind==="deep";if(dk){EV=null;A=null;evBtn();hideMenu();music();anim("boop",900);say(S.deepOpened?["Enjoy the tour, VIP. 🐠","I'll be in there waiting for you at the entrance.","The little 🐠 down by Status, Music and Sounds takes you back in whenever you want."]:["No rush. Your ticket never expires.","Whenever you want to go, press the little 🐠 down by Status, Music and Sounds. I'll be waiting at the entrance. 💛"]);return}var hk=EV&&EV.kind==="home";EV=null;A=null;evBtn();hideMenu();music();anim("boop",900);say(hk?pick([["Best first day home. 💛","Welcome home, my queen."],["Our home. I still can't believe it.","Can't wait for all the days after this one. 💛"]]):pick([["Best night. Thank you for coming. 💛","I can't wait for the next one."],["Thank you for tonight, my queen.","Can't wait for the next one. 💛"]]))}
 function evGo(st){if(!EV)return;EV.st=st;EV.t0=performance.now();hideMenu()}
-function evTap(p){if(!EV)return;if(EV.kind==="home"){homeTap(p);return}var st=EV.st,t=performance.now();
+function evTap(p){if(!EV)return;if(EV.kind==="home"){homeTap(p);return}if(EV.kind==="deep"){deepTap(p);return}var st=EV.st,t=performance.now();
  if(st==="dark"){evGo("party");sfx("fanfare");burst(30,40,20);
   say(["SURPRISE!!! 🎉","No birthday. No anniversary. No reason at all.","Just because you're you. Tonight's all about you."]);setTimeout(function(){if(EV&&EV.st==="party"){evGo("cake");say(["First things first. Cake. 🎂","Make a wish, then tap the candles to blow them out."])}},7800);return}
  if(st==="cake"){var hit=-1,bd=99;if(p.y>22&&p.y<50&&p.x>24&&p.x<56)for(var i=0;i<3;i++){var dd=Math.abs(p.x-(34.5+i*6));if(EV.cand[i]&&dd<bd){bd=dd;hit=i}}
@@ -956,7 +959,7 @@ function evLetter(){if(!EV)return;S.evDone=1;store();evBtn();sfx("love");modal('
 /* ---- drawing ---- */
 function evBanner(t){R(8,10,64,9,"#ff5c93");R(8,19,64,1,"#c74b78");for(var i=8;i<72;i+=8){R(i,19,4,2,i%16?"#ffd34d":"#7fe0c8")}var w=ptW("JUST BECAUSE");ptxt("JUST BECAUSE",40-Math.floor(w/2),12,"#fff",function(x,y,k){return Math.floor(t/300+k)%6===0?"#ffd34d":"#fff"})}
 function balloon(x,y,c,t){var sw=Math.round(Math.sin(t/400+x)*1);R(x-2+sw,y-3,5,6,c);R(x-1+sw,y-4,3,1,c);R(x-1+sw,y+3,3,1,c);R(x-1+sw,y-2,1,2,"#ffffff88");R(x+sw,y+4,1,1,c);for(var j=5;j<11;j++)R(x+sw+(j%2?0:1)*0,y+j,1,1,"#ffffff77")}
-function drawEvent(t){if(EV.kind==="home"){drawHome(t);return}var st=EV.st,k=room(t),el=(t-EV.t0)/1000,hw=has("her"),o=outfit(),H=hat();
+function drawEvent(t){if(EV.kind==="home"){drawHome(t);return}if(EV.kind==="deep"){drawDeepDay(t);return}var st=EV.st,k=room(t),el=(t-EV.t0)/1000,hw=has("her"),o=outfit(),H=hat();
  if(st==="dark"){X.fillStyle="rgba(5,5,20,.9)";X.fillRect(0,0,80,60);var g=Math.floor(t/400)%2;R(71,25,5,8,g?"#fff6c8":"#cfc6a8");R(72,27,3,4,"#8a7a6a");R(73,g?27:29,1,2,"#fff");if(g)R(69,29,1,1,"#ffd34d");return}
  if(st==="party"||st==="cake"||st==="balloons"){
   evBanner(t);
@@ -1080,7 +1083,41 @@ function drawHome(t){var st=EV.st,el=(t-EV.t0)/1000,o=outfit(),H=hat(),k;
   if(sl)[0,1,2].forEach(function(n){var p=((t/900)+n/3)%1;if(p<.95)zz(66+n*3+p*4,14-p*10,p)});
   if(sl&&Math.floor(t/2200)%2===0)heart(53,12,"#ff8fb1");return}}
 
-$("evB").onclick=function(e){e.stopPropagation();unlock();if(EV){if(Date.now()-evArm<2500){evArm=0;evEnd()}else{evArm=Date.now();$("evB").textContent="Tap again to end";setTimeout(function(){if(EV)$("evB").textContent="✕ End"},2500)}}else if(homeAvail())homeStart();else evStart()};
+
+/* =============== day 16: the Doodi's Deep invitation =============== */
+var DEEP_URL="https://sasukeeternalsusano-dotcom.github.io/Doodi-s_Deep/";
+function deepAvail(){var t=her().date;return S.days>=16&&S.homeDay!==t&&S.moveDate!==t&&!S.deepDone}
+function deepStart(){if(EV)return;if(FORT)fortOff();hideMenu();game=null;A=null;HG=null;S.sleep=false;woke=true;if(!S.deepDay)S.deepDay=her().date;store();
+ EV={kind:"deep",st:"knock",t0:performance.now(),fish:[],bub:[]};evBtn();sfx("tap");
+ say(["*knock knock*","Delivery for Danoya. Very important. Very official.","Tap to take the envelope."])}
+function deepTap(p){if(EV.st==="knock"){if((performance.now()-EV.t0)<1500)return;EV.st="open";EV.t0=performance.now();sfx("love");
+  say(["Open it. Carefully. It's a ticket.","I've been building something for you. A whole aquarium.","Built for exactly one visitor. Guess who."]);setTimeout(function(){if(EV&&EV.st==="open")deepFlood()},8200);return}
+ if(EV.st==="flood"){for(var i=0;i<5;i++)EV.bub.push({x:p.x+Math.random()*4-2,y:p.y,v:.25+Math.random()*.3});tone(500+Math.random()*400,.1,0,"sine",.04,1200)}}
+function deepFlood(){EV.st="flood";EV.t0=performance.now();sfx("fanfare");
+ var cs=[["#ff7a1a","#fff"],["#2a6ad8","#ffd34d"],["#ffd34d","#ff7a1a"],["#ff8fb1","#fff"],["#7fe0c8","#2a8a7a"]];for(var i=0;i<7;i++){var c=cs[i%cs.length];EV.fish.push({x:Math.random()*80,y:8+Math.random()*34,v:(Math.random()<.5?-1:1)*(.15+Math.random()*.2),c:c[0],s:c[1]})}
+ say(["Twenty eight real creatures. Twelve rooms. Ten hidden love notes.","A tunnel, a deep dark room, a café, a gift shop, a photo booth...","And a tour guide who's very handsome. That's me. I'm the guide.","Tap the water to blow bubbles. Then your ticket's waiting."]);setTimeout(deepTicket,14500)}
+function deepTicket(){if(!EV)return;S.deepDone=1;store();evBtn();sfx("star");
+ modal('<h3>🐠 YOU\'RE INVITED</h3><div class="ticket2"><div class="tl2"><small>DOODI\'S DEEP</small><b>QUEEN\'S PASS 👑</b><div class="r2"><span>Visitor<br><i>Danoya</i></span><span>Valid<br><i>Forever</i></span><span>Guide<br><i>Doodi</i></span></div></div><div class="tr2">ADMIT<br>ONE</div></div>'+
+ '<div class="paper long" style="margin-top:12px">An aquarium I built just for you. Real fish, real stories, and me as your tour guide the whole way round.<br><br>Wear something cute. Hold my hand in the dark room. Find all ten love notes.</div><div class="sig">Your guide, Doodi 💛</div>'+
+ '<a class="go" id="dlink" href="'+DEEP_URL+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">🐠 Open Doodi\'s Deep</a><p class="cap" style="text-align:center;margin-top:10px">Turn your sound on. Take your time. There\'s no closing time.</p><button class="go soft" id="mk">Later 💛</button>');
+ $("dlink").onclick=function(){S.deepOpened=1;S.aqBtn=1;store();setTimeout(function(){closeModal();evEnd()},300)};$("mk").onclick=function(){S.aqBtn=1;store();closeModal();evEnd()}}
+function fishPx(x,y,d,c,s2){var X0=Math.round(x),Y0=Math.round(y);if(d>0){R(X0,Y0,5,3,c);R(X0-2,Y0,2,3,c);R(X0-1,Y0+1,1,1,c);R(X0+2,Y0,1,3,s2);R(X0+4,Y0+1,1,1,"#111")}else{R(X0,Y0,5,3,c);R(X0+5,Y0,2,3,c);R(X0+2,Y0,1,3,s2);R(X0,Y0+1,1,1,"#111")}}
+function drawDeepDay(t){var st=EV.st,el=(t-EV.t0)/1000,k=room(t),H=hat();
+ var gx=st==="knock"?Math.round(Math.max(31,82-el*40)):31,o={c:"#1fa3b0",d:"#167a84",badge:1},walk=st==="knock"&&gx>31;
+ if(st==="flood"){var g=X.createLinearGradient(0,0,0,60);g.addColorStop(0,"rgba(90,200,240,.35)");g.addColorStop(1,"rgba(20,90,160,.5)");X.fillStyle=g;X.fillRect(0,0,80,60);
+  X.fillStyle="rgba(255,255,255,.08)";for(var i=0;i<4;i++){var lx=8+i*20+Math.sin(t/1500+i)*4;X.beginPath();X.moveTo(lx,0);X.lineTo(lx+6,0);X.lineTo(lx+16,60);X.lineTo(lx+10,60);X.fill()}}
+ body(gx,24,st==="open"?"open":walk?"down":"up",walk&&Math.floor(t/180)%2===0,o);head(gx,24,{eyes:st==="flood"?"happy":"norm",mouth:talking&&Math.floor(t/120)%2?"open":"smile",blush:true,hat:H});
+ if(!H){R(gx+2,21,14,3,"#1fa3b0");R(gx+1,24,16,1,"#167a84");R(gx+8,22,2,1,"#ffd34d")}
+ if(has("her"))danoya(st==="knock"?12:10,26,{eyes:st==="flood"?"happy":st==="open"?"wide":"norm",mouth:st==="knock"?"smile":"o"},st==="flood"?"up":"down");
+ if(st==="knock"&&!walk){var ex=gx+17,ey=39+Math.round(Math.sin(t/300));R(ex,ey,8,6,"#fff6ee");R(ex,ey,8,1,"#e0567a");R(ex+3,ey+2,2,2,"#ff5c93")}
+ if(st==="open"){var p=Math.min(1,el/1.2),ty=Math.round(46-p*30);R(26,40,28,14,"#fff6ee");R(26,40,28,1,"#e0567a");
+  R(28,ty,24,11,"#ff8fb1");R(28,ty,24,2,"#ffb36b");R(46,ty,6,11,"#1f2a5a");ptxt("PASS",30,ty+4,"#fff");if(Math.floor(t/300)%2)R(53,ty-1,1,1,"#fff")}
+ if(st==="flood"){EV.fish.forEach(function(f){f.x+=f.v;if(f.x>86)f.x=-8;if(f.x<-8)f.x=86;fishPx(f.x,f.y+Math.sin(t/500+f.y)*1.5,f.v,f.c,f.s)});
+  if(Math.random()<.2)EV.bub.push({x:Math.random()*80,y:61,v:.2+Math.random()*.3});
+  EV.bub=EV.bub.filter(function(b){b.y-=b.v;b.x+=Math.sin(b.y/4)*.15;R(b.x,b.y,1,1,"#ffffffcc");return b.y>-2})}}
+
+$("aqB").onclick=function(e){e.stopPropagation();unlock();S.deepOpened=1;store();evBtn();say(pick([["Enjoy the tour, VIP. 🐠","Hold my hand in the dark room."],["Back to the aquarium? Good choice.","The fish missed you. So did I."]]))};
+$("evB").onclick=function(e){e.stopPropagation();unlock();if(EV){if(Date.now()-evArm<2500){evArm=0;evEnd()}else{evArm=Date.now();$("evB").textContent="Tap again to end";setTimeout(function(){if(EV)$("evB").textContent="✕ End"},2500)}}else if(homeAvail())homeStart();else if(deepAvail())deepStart();else evStart()};
 requestAnimationFrame(loop);
 })();
 </script>
