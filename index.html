@@ -91,7 +91,7 @@ body{position:fixed;inset:0;font-family:var(--body);color:var(--ink);touch-actio
 .st .h{letter-spacing:2px;font-size:15px}
 .st .k{color:#8a5a75}
 .cap{font:700 12px var(--body);color:#8a5a75;margin:-4px 0 12px}
-.pills.top{top:550px}.ticket2{display:flex;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px #0003}.tl2{flex:1;padding:12px;background:linear-gradient(135deg,#ff8fb1,#ffb36b);color:#fff}.tl2 small{font:400 7px var(--px);letter-spacing:1px}.tl2 b{display:block;font:900 20px var(--body);margin:4px 0 8px}.r2{display:flex;gap:12px;font:800 10px var(--body)}.r2 i{font:700 18px var(--hand);font-style:normal}.tr2{width:62px;display:flex;align-items:center;justify-content:center;text-align:center;background:#1f2a5a;color:#ffd34d;font:900 13px var(--body);border-left:3px dashed #fff}.b.glow span{animation:gl 1s ease-in-out infinite}@keyframes gl{50%{transform:scale(1.12);box-shadow:inset 0 -5px 0 #0002,inset 0 4px 0 #fff8,0 4px 0 #a33a64,0 0 0 7px #c9b6ff99}}.p.hot{background:#fff;color:#c74b78;box-shadow:0 3px 0 #c9467577}.p.pulse{animation:pp 1.1s ease-in-out infinite}@keyframes pp{50%{transform:scale(1.08);box-shadow:0 3px 0 #c9467577,0 0 0 6px #ff8fb155}}
+.pills.top{top:550px}#seB{background:#ffe3ef;position:relative}#seB i{position:absolute;top:-6px;right:-5px;min-width:16px;height:16px;border-radius:9px;background:#e0567a;color:#fff;font:900 10px/16px var(--body);font-style:normal;padding:0 3px;box-shadow:0 1px 0 #0003}.pills{gap:4px!important}.pills .p{white-space:nowrap;padding:7px 7px;font-size:10.5px}.pills #mbB,.pills #aqB{padding:6px 7px;font-size:13px}#seB.done{opacity:.75;font-weight:600}#mbB{font-size:15px;line-height:1;padding:6px 10px;background:#fff0d6;box-shadow:0 2px 0 #c9a05b77}.mbgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.mbi{border:0;border-radius:12px;padding:6px;background:#fff0f5;text-align:center;cursor:pointer;box-shadow:0 2px 0 #f3cfdc}.mbi img,.mbimg img{width:100%;image-rendering:pixelated;border-radius:8px;display:block}.mbi b{display:block;font:900 11.5px var(--body);color:var(--ink);margin-top:4px}.mbi small{font:800 10px var(--body);color:#8a5a75}.mbimg{margin-bottom:10px}.mbt{font:900 16px var(--body);color:#c74b78;margin-bottom:8px;text-align:center}.ticket2{display:flex;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px #0003}.tl2{flex:1;padding:12px;background:linear-gradient(135deg,#ff8fb1,#ffb36b);color:#fff}.tl2 small{font:400 7px var(--px);letter-spacing:1px}.tl2 b{display:block;font:900 20px var(--body);margin:4px 0 8px}.r2{display:flex;gap:12px;font:800 10px var(--body)}.r2 i{font:700 18px var(--hand);font-style:normal}.tr2{width:62px;display:flex;align-items:center;justify-content:center;text-align:center;background:#1f2a5a;color:#ffd34d;font:900 13px var(--body);border-left:3px dashed #fff}.b.glow span{animation:gl 1s ease-in-out infinite}@keyframes gl{50%{transform:scale(1.12);box-shadow:inset 0 -5px 0 #0002,inset 0 4px 0 #fff8,0 4px 0 #a33a64,0 0 0 7px #c9b6ff99}}.p.hot{background:#fff;color:#c74b78;box-shadow:0 3px 0 #c9467577}.p.pulse{animation:pp 1.1s ease-in-out infinite}@keyframes pp{50%{transform:scale(1.08);box-shadow:0 3px 0 #c9467577,0 0 0 6px #ff8fb155}}
 .moods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.moods button,.kit button{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;border-radius:14px;padding:12px 6px;background:#fff0f5;font:900 13px var(--body);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #f3cfdc}
 .moods button span,.kit button span{font-size:28px;line-height:1}.moods button:active,.kit button:active{transform:translateY(2px);box-shadow:0 1px 0 #f3cfdc}
 .kit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.kit button.open{background:#fffbea;box-shadow:0 3px 0 #f2dc9a}
@@ -122,7 +122,7 @@ body{position:fixed;inset:0;font-family:var(--body);color:var(--ink);touch-actio
       <button class="b" data-a="sleep" style="--c:#8fb4ff"><span id="slI">🌙</span><b id="slL" style="font:inherit">Sleep</b></button>
     </div>
     <div class="pills top"><button class="p hot" id="ciB">💗 Check in</button><button class="p hot" id="ckB">🎁 Cheer up kit</button><button class="p hot" id="ftB">🏕️ Blanket fort</button></div>
-    <div class="pills"><button class="p" id="stB">📊 Status</button><button class="p" id="muB">🎵 Music</button><button class="p" id="sdB">🔊 Sounds</button><a class="p" id="aqB" href="https://sasukeeternalsusano-dotcom.github.io/Doodi-s_Deep/" target="_blank" rel="noopener" aria-label="Doodi's Deep aquarium" style="display:none">🐠</a></div>
+    <div class="pills"><button class="p" id="stB">📊 Status</button><button class="p" id="muB">🎵 Music</button><button class="p" id="sdB">🔊 Sounds</button><button class="p" id="seB" style="display:none" aria-label="Events">🎉 Event</button><button class="p" id="mbB" style="display:none" aria-label="Memory box">📦</button><a class="p" id="aqB" href="https://sasukeeternalsusano-dotcom.github.io/Doodi-s_Deep/" target="_blank" rel="noopener" aria-label="Doodi's Deep aquarium" style="display:none">🐠</a></div>
   </div>
 </div>
 <audio id="bgm" src="music/traverse.mp3" loop preload="auto"></audio>
@@ -534,7 +534,7 @@ function burst(n,x,y){for(var i=0;i<n;i++)parts.push({k:i%2?"h":"s",x:x+(Math.ra
 function loop(t){t=performance.now();var dt=Math.min(.1,(t-tick0)/1000);tick0=t;
  decay(dt/3600);
  if(!asleep()&&!sky(him().h).day&&!star&&t>nextStar){star={t0:t};nextStar=t+14000+Math.random()*16000}
- if(has("vinyl")&&!asleep()&&t>noteT){noteT=t+2600;parts.push({k:"n",x:60,y:38,vx:.08,vy:-.15,life:70,c:pick(["#ff5c93","#3d2340","#c74b78"])})}
+ if(has("vinyl")&&!asleep()&&!EV&&t>noteT){noteT=t+2600;parts.push(has("her")?{k:"n",x:70,y:30,vx:.06,vy:-.16,life:70,c:pick(["#ff5c93","#ffd34d","#c74b78"])}:{k:"n",x:60,y:38,vx:.08,vy:-.15,life:70,c:pick(["#ff5c93","#ffd34d","#c74b78"])})}
  if(season().val&&Math.random()<.02)parts.push({k:"h",x:Math.random()*76,y:60,vx:0,vy:-.3,life:150,c:"#ff8fb1"});
  if(HG&&HG.phase==="hug"&&Math.random()<.06)parts.push({k:"h",x:HG.mid-6+Math.random()*12,y:22,vx:Math.random()*.2-.1,vy:-.22,life:80,c:pick(["#ff5c93","#ff8fb1","#fff"])});
  parts=parts.filter(function(p){p.x+=p.vx;p.y+=p.vy;return --p.life>0});
@@ -699,7 +699,7 @@ return greet;}
 $("say").style.visibility="visible";$("txt").textContent="Zzz...";
 $("go").onclick=function(){if(!preStart)return;unlock();sfx("alarm");$("start").className="gone";
  preStart=false;woke=true;S.sleep=false;store();wakeT=performance.now();clocks();$("txt").textContent="";
- setTimeout(function(){sfx("win");dx=tx=31;anim("stretch",1300,{lock:true,cb:function(){if(badDay()){bdWake();return}var g=buildGreet();evBtn();if(!homeAvail()&&deepAvail()&&!S.deepDone){g=[].concat(g);g.splice(1,0,"Day 16. I've got something for you. Something I've been working on for a while. 🐠 Press Today up top.");setTimeout(function(){if(!EV&&!S.deepDone&&!talking&&!Q.length&&!FORT)say("Psst. 🐠 Today. Top right. Trust me on this one.")},45000)}if(homeAvail()&&!S.homeDone){g=[].concat(g);g.splice(1,0,"Day 15. Our first full day living together. I planned the whole day. 🏠 Press Today up top when you're ready.");setTimeout(function(){if(!EV&&!S.homeDone&&!talking&&!Q.length&&!FORT)say("Psst. 🏠 Today. Top right. Our first day home is waiting.")},45000)}if(evAvail()&&!S.evDone){g=[].concat(g);g.splice(1,0,"I've got a surprise for you today. 🎉 Press Tonight up top when you're ready.");
+ setTimeout(function(){sfx("win");dx=tx=31;anim("stretch",1300,{lock:true,cb:function(){if(badDay()){bdWake();return}var g=buildGreet();evBtn();if(!homeAvail()&&!deepAvail()&&!evAvail()&&serAvail()){var se0=serCur(),nl=serLeft();g=[].concat(g);g.splice(1,0,se0.d<her().date?(nl>1?"You have "+nl+" events waiting for you. No rush, they'll wait as long as you need. Start with "+se0.e+" "+se0.n+". Press 🎉 Events down below.":"An event is waiting for you: "+se0.e+" "+se0.n+". I saved it. Press 🎉 Event down below whenever you're ready."):"New event today: "+se0.e+" "+se0.n+". Press 🎉 Event down below when you're ready.");setTimeout(function(){if(!EV&&serAvail()&&!talking&&!Q.length&&!FORT)say("Psst. 🎉 Event, down below. It's a good one.")},45000)}if(!homeAvail()&&deepAvail()&&!S.deepDone){g=[].concat(g);g.splice(1,0,"Day 16. I've got something for you. Something I've been working on for a while. 🐠 Press Today up top.");setTimeout(function(){if(!EV&&!S.deepDone&&!talking&&!Q.length&&!FORT)say("Psst. 🐠 Today. Top right. Trust me on this one.")},45000)}if(homeAvail()&&!S.homeDone){g=[].concat(g);g.splice(1,0,"Day 15. Our first full day living together. I planned the whole day. 🏠 Press Today up top when you're ready.");setTimeout(function(){if(!EV&&!S.homeDone&&!talking&&!Q.length&&!FORT)say("Psst. 🏠 Today. Top right. Our first day home is waiting.")},45000)}if(evAvail()&&!S.evDone){g=[].concat(g);g.splice(1,0,"I've got a surprise for you today. 🎉 Press Tonight up top when you're ready.");
   setTimeout(function(){if(!EV&&!S.evDone&&!talking&&!Q.length&&!FORT)say(pick(["Psst. 🎉 Tonight. Top right. Go on, press it.","Still waiting for you to press 🎉 Tonight. No pressure. Okay, a little pressure."]))},45000)}if(!moodToday()){g=[].concat(g,["Before anything else... how are you feeling today, really? Tap 💗 Check in."]);pulsePill("ciB",true)}anim("cheer",900);say(g)}})},1500)};
 function bdWake(){say(["Hey. I heard. Worst day ever, in your words.","Come here. Squash first, then everything else."]);
  setTimeout(function(){if(!busy()&&!game)squash("I've got you. 💛");else say("I've got you. 💛")},5600);
@@ -912,21 +912,23 @@ var DANCES=[{n:"The Doodi Shuffle",m:[["open",-2],["open",2],["hips",-1],["hips"
 /* =============== tonight's special event: "Just Because" night (party, date night, fireworks) =============== */
 var EV=null,EVDAYS=["2026-12-04"];
 function evAvail(){var t=her();return EVDAYS.indexOf(t.date)>=0||(t.date==="2026-12-05"&&t.h<12)}
-var PF={A:[".x.","x.x","xxx","x.x","x.x"],B:["xx.","x.x","xx.","x.x","xx."],C:[".xx","x..","x..","x..",".xx"],D:["xx.","x.x","x.x","x.x","xx."],E:["xxx","x..","xx.","x..","xxx"],I:["xxx",".x.",".x.",".x.","xxx"],J:["..x","..x","..x","x.x",".x."],O:[".x.","x.x","x.x","x.x",".x."],S:[".xx","x..",".x.","..x","xx."],T:["xxx",".x.",".x.",".x.",".x."],U:["x.x","x.x","x.x","x.x","xxx"],Y:["x.x","x.x",".x.",".x.",".x."],"+":["...",".x.","xxx",".x.","..."],N:["x..x","xx.x","x.xx","x..x","x..x"],K:["x.x","x.x","xx.","x.x","x.x"],"!":["x","x","x",".","x"],P:["xx.","x.x","xx.","x..","x.."],H:["x.x","x.x","xxx","x.x","x.x"],M:["x...x","xx.xx","x.x.x","x...x","x...x"],"♥":[".x.x.","xxxxx","xxxxx",".xxx.","..x.."]," ":["..","..","..","..",".."]};
+var PF={A:[".x.","x.x","xxx","x.x","x.x"],B:["xx.","x.x","xx.","x.x","xx."],C:[".xx","x..","x..","x..",".xx"],D:["xx.","x.x","x.x","x.x","xx."],E:["xxx","x..","xx.","x..","xxx"],I:["xxx",".x.",".x.",".x.","xxx"],J:["..x","..x","..x","x.x",".x."],O:[".x.","x.x","x.x","x.x",".x."],S:[".xx","x..",".x.","..x","xx."],T:["xxx",".x.",".x.",".x.",".x."],U:["x.x","x.x","x.x","x.x","xxx"],Y:["x.x","x.x",".x.",".x.",".x."],"+":["...",".x.","xxx",".x.","..."],N:["x..x","xx.x","x.xx","x..x","x..x"],K:["x.x","x.x","xx.","x.x","x.x"],"!":["x","x","x",".","x"],R:["xx.","x.x","xx.","x.x","x.x"],W:["x...x","x...x","x.x.x","x.x.x",".x.x."],"/":["..x","..x",".x.","x..","x.."],"0":["xxx","x.x","x.x","x.x","xxx"],"1":[".x.","xx.",".x.",".x.","xxx"],"2":["xxx","..x","xxx","x..","xxx"],"3":["xxx","..x",".xx","..x","xxx"],"4":["x.x","x.x","xxx","..x","..x"],"5":["xxx","x..","xxx","..x","xxx"],"6":["xxx","x..","xxx","x.x","xxx"],"7":["xxx","..x",".x.",".x.",".x."],"8":["xxx","x.x","xxx","x.x","xxx"],"9":["xxx","x.x","xxx","..x","xxx"],P:["xx.","x.x","xx.","x..","x.."],H:["x.x","x.x","xxx","x.x","x.x"],M:["x...x","xx.xx","x.x.x","x...x","x...x"],"♥":[".x.x.","xxxxx","xxxxx",".xxx.","..x.."]," ":["..","..","..","..",".."]};
 function ptW(s){var w=0;Array.from(s).forEach(function(ch){w+=(PF[ch]||PF[" "])[0].length+1});return w-1}
 function ptxt(s,x,y,c,fn){var cx=x;Array.from(s).forEach(function(ch,k){var g=PF[ch]||PF[" "];for(var j=0;j<5;j++)for(var i=0;i<g[0].length;i++)if(g[j][i]==="x"){var col=fn?fn(cx+i,y+j,k):c;if(col)R(cx+i,y+j,1,1,col)}cx+=g[0].length+1})}
 var JUSTB=["Just because you make my days softer.","Just because you laugh at my terrible jokes.","Just because you work so hard and deserve a fuss.","Just because I was thinking about you. Again.","Just because you're my favourite person on the planet.","Just because it's Friday and you made it through the week.","Just because you're beautiful. That's it. That's the reason.","Just because I can't hug you today, so I'm doing this instead.","Just because you're you, and that's more than enough."];
 var COURSES=[{n:"STARTER",o:[["🥖 Garlic bread","bread","Garlic bread. Good choice. We're both going to smell amazing."],["🍲 Soup","soup","Soup. Warm, cosy, very you."],["🧀 Mozzarella sticks","mozz","Mozzarella sticks. The cheese pull is going to be elite."]]},
  {n:"MAIN",o:[["🍕 Pizza","pizza","Pizza. Obviously. You know the way to my heart."],["🍝 Pasta","pasta","Pasta. Very romantic. I'll push the last bite over to you."],["🥩 Steak","steak","Steak. Fancy. I like it. Same for me, chef."]]},
  {n:"DESSERT",o:[["🍰 Reese's cheesecake","cheese","Reese's cheesecake. The chef made it just for you. The chef is me."],["🍫 Lava cake","lava","Lava cake. Gooey in the middle. Like me around you."],["🍨 Sundae","sundae","A sundae with two spoons. Mine's the small one. Yours is the rest."]]}];
-function evBtn(){var b=$("evB");if(!b)return;var hm=homeAvail(),dp=!hm&&deepAvail(),on=(evAvail()||hm||dp)&&!preStart;b.style.display=on||EV?"block":"none";$("day").style.display=EV?"none":"";b.textContent=EV?"✕ End":hm?"🏠 Today":dp?"🐠 Today":"🎉 Tonight";b.classList.toggle("pulse",!EV&&(hm?!S.homeDone:dp?!S.deepDone:!S.evDone));
+function evBtn(){var b=$("evB");if(!b)return;var hm=homeAvail(),dp=!hm&&deepAvail(),jb=!hm&&!dp&&evAvail(),se=false,on=(jb||hm||dp)&&!preStart;b.style.display=on||EV?"block":"none";$("day").style.display=EV?"none":"";b.textContent=EV?"✕ End":hm?"🏠 Today":dp?"🐠 Today":se?serCur().e+" Event":"🎉 Tonight";b.classList.toggle("pulse",!EV&&(hm?!S.homeDone:dp?!S.deepDone:se?true:!S.evDone));
+ var sb=$("seB");if(sb){var sa=serAvail(),nl=serLeft();sb.style.display=serCur()&&!preStart&&!EV?"inline-block":"none";sb.innerHTML=sa&&nl>1?"🎉 Events<i>"+nl+"</i>":"🎉 Events";sb.classList.toggle("pulse",sa);sb.classList.toggle("done",!sa)}
+ var mb=$("mbB");if(mb)mb.style.display=S.ser&&Object.keys(S.ser).length&&!preStart?"inline-block":"none";
  var aq=$("aqB");if(aq){aq.style.display=S.aqBtn&&!preStart?"inline-block":"none";aq.classList.toggle("pulse",!!S.aqBtn&&!S.deepOpened)}}
 function evStart(){if(EV)return;if(FORT)fortOff();hideMenu();game=null;A=null;HG=null;if(asleep()){S.sleep=false;woke=true}
  EV={st:"dark",t0:performance.now(),bal:[],cand:[1,1,1],dish:{},fw:{r:[],s:[],n:0}};evBtn();sfx("tap");
  say(["...Hello? Why is it so dark in here?","There's a light switch on the wall. Tap it. 👉"])}
-function evEnd(){var dk=EV&&EV.kind==="deep";if(dk){EV=null;A=null;evBtn();hideMenu();music();anim("boop",900);say(S.deepOpened?["Enjoy the tour, VIP. 🐠","I'll be in there waiting for you at the entrance.","The little 🐠 down by Status, Music and Sounds takes you back in whenever you want."]:["No rush. Your ticket never expires.","Whenever you want to go, press the little 🐠 down by Status, Music and Sounds. I'll be waiting at the entrance. 💛"]);return}var hk=EV&&EV.kind==="home";EV=null;A=null;evBtn();hideMenu();music();anim("boop",900);say(hk?pick([["Best first day home. 💛","Welcome home, my queen."],["Our home. I still can't believe it.","Can't wait for all the days after this one. 💛"]]):pick([["Best night. Thank you for coming. 💛","I can't wait for the next one."],["Thank you for tonight, my queen.","Can't wait for the next one. 💛"]]))}
+function evEnd(){if(EV&&EV.kind==="ser"){EV=null;A=null;evBtn();hideMenu();music();anim("boop",900);say(serAvail()?["That's going in the memory box. 📦","And there's another one waiting whenever you feel like it. No rush. 💛"]:pick(["Can't wait for the next one. 💛","See you in three days for the next one. 💛","That's going in the memory box. 📦"]));return}var dk=EV&&EV.kind==="deep";if(dk){EV=null;A=null;evBtn();hideMenu();music();anim("boop",900);say(S.deepOpened?["Enjoy the tour, VIP. 🐠","I'll be in there waiting for you at the entrance.","The little 🐠 down by Status, Music and Sounds takes you back in whenever you want."]:["No rush. Your ticket never expires.","Whenever you want to go, press the little 🐠 down by Status, Music and Sounds. I'll be waiting at the entrance. 💛"]);return}var hk=EV&&EV.kind==="home";EV=null;A=null;evBtn();hideMenu();music();anim("boop",900);say(hk?pick([["Best first day home. 💛","Welcome home, my queen."],["Our home. I still can't believe it.","Can't wait for all the days after this one. 💛"]]):pick([["Best night. Thank you for coming. 💛","I can't wait for the next one."],["Thank you for tonight, my queen.","Can't wait for the next one. 💛"]]))}
 function evGo(st){if(!EV)return;EV.st=st;EV.t0=performance.now();hideMenu()}
-function evTap(p){if(!EV)return;if(EV.kind==="home"){homeTap(p);return}if(EV.kind==="deep"){deepTap(p);return}var st=EV.st,t=performance.now();
+function evTap(p){if(!EV)return;if(EV.kind==="ser"){serTap(p);return}if(EV.kind==="home"){homeTap(p);return}if(EV.kind==="deep"){deepTap(p);return}var st=EV.st,t=performance.now();
  if(st==="dark"){evGo("party");sfx("fanfare");burst(30,40,20);
   say(["SURPRISE!!! 🎉","No birthday. No anniversary. No reason at all.","Just because you're you. Tonight's all about you."]);setTimeout(function(){if(EV&&EV.st==="party"){evGo("cake");say(["First things first. Cake. 🎂","Make a wish, then tap the candles to blow them out."])}},7800);return}
  if(st==="cake"){var hit=-1,bd=99;if(p.y>22&&p.y<50&&p.x>24&&p.x<56)for(var i=0;i<3;i++){var dd=Math.abs(p.x-(34.5+i*6));if(EV.cand[i]&&dd<bd){bd=dd;hit=i}}
@@ -959,7 +961,7 @@ function evLetter(){if(!EV)return;S.evDone=1;store();evBtn();sfx("love");modal('
 /* ---- drawing ---- */
 function evBanner(t){R(8,10,64,9,"#ff5c93");R(8,19,64,1,"#c74b78");for(var i=8;i<72;i+=8){R(i,19,4,2,i%16?"#ffd34d":"#7fe0c8")}var w=ptW("JUST BECAUSE");ptxt("JUST BECAUSE",40-Math.floor(w/2),12,"#fff",function(x,y,k){return Math.floor(t/300+k)%6===0?"#ffd34d":"#fff"})}
 function balloon(x,y,c,t){var sw=Math.round(Math.sin(t/400+x)*1);R(x-2+sw,y-3,5,6,c);R(x-1+sw,y-4,3,1,c);R(x-1+sw,y+3,3,1,c);R(x-1+sw,y-2,1,2,"#ffffff88");R(x+sw,y+4,1,1,c);for(var j=5;j<11;j++)R(x+sw+(j%2?0:1)*0,y+j,1,1,"#ffffff77")}
-function drawEvent(t){if(EV.kind==="home"){drawHome(t);return}if(EV.kind==="deep"){drawDeepDay(t);return}var st=EV.st,k=room(t),el=(t-EV.t0)/1000,hw=has("her"),o=outfit(),H=hat();
+function drawEvent(t){if(EV.kind==="ser"){drawSer(t);return}if(EV.kind==="home"){drawHome(t);return}if(EV.kind==="deep"){drawDeepDay(t);return}var st=EV.st,k=room(t),el=(t-EV.t0)/1000,hw=has("her"),o=outfit(),H=hat();
  if(st==="dark"){X.fillStyle="rgba(5,5,20,.9)";X.fillRect(0,0,80,60);var g=Math.floor(t/400)%2;R(71,25,5,8,g?"#fff6c8":"#cfc6a8");R(72,27,3,4,"#8a7a6a");R(73,g?27:29,1,2,"#fff");if(g)R(69,29,1,1,"#ffd34d");return}
  if(st==="party"||st==="cake"||st==="balloons"){
   evBanner(t);
@@ -1117,7 +1119,420 @@ function drawDeepDay(t){var st=EV.st,el=(t-EV.t0)/1000,k=room(t),H=hat();
   EV.bub=EV.bub.filter(function(b){b.y-=b.v;b.x+=Math.sin(b.y/4)*.15;R(b.x,b.y,1,1,"#ffffffcc");return b.y>-2})}}
 
 $("aqB").onclick=function(e){e.stopPropagation();unlock();S.deepOpened=1;store();evBtn();say(pick([["Enjoy the tour, VIP. 🐠","Hold my hand in the dark room."],["Back to the aquarium? Good choice.","The fish missed you. So did I."]]))};
-$("evB").onclick=function(e){e.stopPropagation();unlock();if(EV){if(Date.now()-evArm<2500){evArm=0;evEnd()}else{evArm=Date.now();$("evB").textContent="Tap again to end";setTimeout(function(){if(EV)$("evB").textContent="✕ End"},2500)}}else if(homeAvail())homeStart();else if(deepAvail())deepStart();else evStart()};
+
+/* =============== the event series: every 3 days, 10 Dec 2026 to 8 Feb 2027 (lines are drafts in Doodi's voice) =============== */
+var SER=[
+ {d:"2026-12-10",id:"snow",e:"❄️",n:"First Snow",bg:"street",tpl:"catch",item:"snow",goal:12,
+  intro:["Look outside. It's snowing in Middlesbrough. ❄️","First snow of the winter. Catch twelve snowflakes for me. Tap them before they land."],
+  outro:["Twelve snowflakes. Every single one different. Like you. Unlike you, they melt."],keep:"Twelve snowflakes that will never melt. Caught by you on the first snow of winter."},
+ {d:"2026-12-13",id:"choc",e:"🍫",n:"The Hot Chocolate Bar",bg:"kitchen",tpl:"craft",kind:"choc",
+  intro:["It's freezing. Emergency hot chocolate is needed.","Build me the perfect hot chocolate. I'll judge it. I'm a very harsh judge."],
+  steps:[{n:"PICK A MUG",k:"mug",o:[["💗 Pink mug","#ff8fb1","The pink mug. Of course. It's basically yours anyway."],["💙 Blue mug","#7ab8e8","Blue mug. Calm, cosy. Good choice."],["🤍 White mug","#f4f0ea","Classic white. Very elegant."]]},
+   {n:"THE CHOCOLATE",k:"drink",o:[["🥛 Milk","#8a5a3a","Milk chocolate. The people's champion."],["🤍 White","#f2e2c4","White hot chocolate. Sweet, like you."],["🍫 Dark","#4a2a1a","Dark chocolate. Mysterious. I like it."]]},
+   {n:"TOPPING",k:"top",o:[["☁️ Marshmallows","mallow","Marshmallows. Lots. Don't count them."],["🍦 Whipped cream","cream","A mountain of cream. Respect."],["✨ Sprinkles","sprinkle","Sprinkles. Party in a mug."]]}],
+  outro:["*sip*","...Eleven out of ten. I'm moving in to your hot chocolate. Wait, we already live together."],keep:"Your perfect hot chocolate recipe. Doodi rated it eleven out of ten."},
+ {d:"2026-12-16",id:"paris",e:"🗼",n:"A Day in Paris",bg:"paris",tpl:"trip",
+  intro:["Pack a bag. We're going to Paris. 🗼","Your city. Your stories. This time, I'm in them. Tap around and show me everything."],
+  spots:[{x:15,y:8,w:10,h:28,line:"The Eiffel Tower. Every hour at night it sparkles. I'm timing a kiss for exactly then."},{x:56,y:22,w:22,h:16,line:"A little café. Two croissants, one hot chocolate, and you stealing my croissant. Classic."},{x:0,y:42,w:80,h:7,line:"The Seine. We're walking along it until our feet hurt. Then a bit further."}],
+  photo:"Say fromage! 📸",outro:["Perfect. Paris looks good on you. Then again, everything does."],keep:"Our photo in Paris. Your city, now our city."},
+ {d:"2026-12-19",id:"wyr",e:"🤔",n:"Winter Would You Rather",bg:"room",tpl:"pick",
+  intro:["Winter edition of Would You Rather. No wrong answers.","Okay, some wrong answers. Let's see."],
+  qs:[{q:"Would you rather build a snowman or have a snowball fight with me?",o:[["⛄ Snowman","Snowman. We name it Doodi Junior. It has a better beard than me."],["❄️ Snowball fight","Snowball fight. You're going down. Okay, I'm going down. You have a good arm."]]},
+   {q:"Would you rather spend a snow day in bed or out exploring?",o:[["🛏️ In bed","In bed. Blankets, films, no plans. Perfect."],["🧭 Exploring","Exploring. I'll carry the hot chocolate flask."]]},
+   {q:"Would you rather have hot chocolate or tea forever?",o:[["🍫 Hot chocolate","Hot chocolate. A woman of taste."],["🍵 Tea","Tea. Very British of you. I'll learn how to make it properly."]]},
+   {q:"Would you rather have a cabin in the snow or a beach in the sun this winter?",o:[["🏔️ Snow cabin","A snow cabin. Fireplace, blankets, just us. Yes."],["🏖️ Sunny beach","A sunny beach. Come to RAK. It's 25 degrees here. Just saying."]]}],
+  outro:["Noted. Every single answer. I'm keeping these."],keep:"Your winter would you rather answers."},
+ {d:"2026-12-22",id:"ginger",e:"🍪",n:"Gingerbread House",bg:"kitchen",tpl:"craft",kind:"ginger",
+  intro:["Gingerbread house time. 🍪","We build it together. You decorate. I eat the bits that fall off."],
+  steps:[{n:"THE ROOF",k:"roof",o:[["🤍 Snowy icing","#ffffff","Snowy white icing. Very wintery."],["💗 Pink icing","#ff9fc0","Pink icing. Obviously. It's our house."],["🍫 Chocolate","#5a3020","A chocolate roof. Structurally questionable. Delicious."]]},
+   {n:"SWEETS",k:"sweet",o:[["🍬 Gumdrops","gum","Gumdrops everywhere. It looks like a party."],["🍭 Candy canes","cane","Candy canes by the door. Very festive."],["✨ Sprinkles","sprinkle","Sprinkles. On everything. Including me."]]},
+   {n:"WHO LIVES HERE",k:"ppl",o:[["👫 Us two","us","A tiny gingerbread you and me. Mine already lost an arm."],["🐧 A penguin","peng","A gingerbread penguin. He brought you a pebble."],["🐱 A cat","cat","A gingerbread cat. She thinks she owns the house."]]}],
+  outro:["Look at it. Best gingerbread house in the whole of Middlesbrough.","I'm not eating it. Okay, maybe the chimney."],keep:"Our gingerbread house. Slightly wonky. Perfect."},
+ {d:"2026-12-25",id:"xmas",e:"🎁",n:"Christmas Presents",bg:"room",tpl:"unwrap",
+  intro:["Merry Christmas, baby girl! 🎄","There are three presents under the tree with your name on them. Tap one to shake it. Keep tapping to open it."],
+  gifts:[{c:"#ff5c93",r:"#ffd34d",line:"💌 A jar of 365 tiny notes. One for every day of 2027. No peeking ahead. I will know."},{c:"#7fe0c8",r:"#ff5c93",line:"🔑 A tiny pixel me keyring. Now I am literally in your pocket. Pocket Doodi, the sequel."},{c:"#9ad0ff",r:"#fff",line:"🧥 My hoodie. It smells like me. You are not giving it back, and I knew that when I wrapped it."}],
+  outro:["Merry Christmas, my queen. Best gift I ever got was you."],keep:"Christmas 2026. A jar of 365 notes, a tiny pixel me keyring, and my hoodie, which is yours now."},
+ {d:"2026-12-28",id:"skate",e:"⛸️",n:"Ice Skating",bg:"rink",tpl:"trip",
+  intro:["Ice skating! ⛸️","Fair warning: I've never done this. Hold my hand. No, really. Hold my hand."],
+  spots:[{x:4,y:6,w:72,h:6,line:"Fairy lights over the whole rink. Romantic. Until I fall over."},{x:30,y:36,w:20,h:10,line:"I fell. Twice. You laughed. Twice. I'd fall a hundred times for that laugh."},{x:62,y:20,w:14,h:16,line:"A little stand selling hot chocolate. We're getting two. And churros."}],
+  photo:"Quick, take the photo before I fall again! 📸",outro:["Got it. You look graceful. I look like a baby deer. Perfect."],keep:"Ice skating. I fell twice. You laughed twice. Worth it."},
+ {d:"2026-12-31",id:"nye",e:"🎆",n:"New Year's Eve",bg:"nye",tpl:"nye",
+  intro:["Last night of 2026. 🎆","Best year of my life, because you were in it. Let's count down together."],
+  outro:["Happy New Year, my queen. 2027 is ours."],keep:"New Year's Eve. We counted down together. 2027 is ours."},
+ {d:"2027-01-03",id:"list",e:"📝",n:"Our 2027 List",bg:"room",tpl:"pick",
+  intro:["New year. New list. 📝","Pick the things we're doing together this year. I'm holding you to every one."],
+  qs:[{q:"First, a trip. Where are we going?",o:[["🗼 Paris","Paris. You show me all your spots."],["🏔️ Machu Picchu","Machu Picchu. I'll bring snacks for the llamas."],["🏜️ RAK","RAK. I'll show you everything. Jebel Jais at sunrise first."]]},
+   {q:"Something brave?",o:[["🪂 Zipline","The Jebel Jais zipline. I won't scream. I'll farm aura."],["🏺 Pottery class","Pottery class. Our bowl will be wonky. We keep it forever."],["🎤 Karaoke","Karaoke. In public. You're braver than me."]]},
+   {q:"And something cosy?",o:[["🍕 Manjaros date","A proper Manjaros date. You order for both of us."],["🎬 Movie marathon","A movie marathon. Blankets. Snacks. Phones off."],["🌅 Watch a sunrise","Watching a sunrise together. Same sky, same spot this time."]]}],
+  outro:["That's our list. 2027 is going to be a good one."],keep:"Our 2027 list."},
+ {d:"2027-01-06",id:"clouds",e:"☁️",n:"Cloud Watching",bg:"meadow",tpl:"trip",
+  intro:["Lie down on the grass with me. ☁️","Let's find shapes in the clouds. Tap the clouds."],
+  spots:[{x:6,y:4,w:18,h:8,line:"That one's a bunny. Definitely a bunny. Don't argue."},{x:32,y:8,w:18,h:8,line:"That one looks like a pizza. I'm hungry now."},{x:56,y:3,w:20,h:9,line:"And that one's a heart. I didn't plan that. Okay, I did."}],
+  photo:"One for the memory box. 📸",outro:["Best lazy afternoon. Same sky, more clouds, just us."],keep:"Cloud watching. A bunny, a pizza and a heart."},
+ {d:"2027-01-09",id:"manjaros",e:"🍽️",n:"Manjaros Night",bg:"diner",tpl:"pick",
+  intro:["Tonight we're going to Manjaros. 🍽️","You know the menu by heart, so you're ordering for both of us."],
+  qs:[{q:"What are we getting?",o:[["🍔 Burgers","Burgers. Messy. We're sharing napkins."],["🍗 Wings","Wings. I'm getting sauce everywhere. You'll pretend not to know me."],["🍕 Pizza","Pizza. Our love language."]]},
+   {q:"Drinks?",o:[["🥤 Milkshakes","Milkshakes. Two straws, one glass? Too much? Too much."],["🍋 Lemonade","Fresh lemonade. Refreshing, like you."],["🧃 Mocktails","Mocktails. Fancy. We're fancy people."]]},
+   {q:"Dessert?",o:[["🍫 Brownie","A brownie with ice cream. I'm getting my own spoon. You're stealing it."],["🍰 Cheesecake","Cheesecake. Excellent choice."],["🙅 Too full","Too full? Fine. I'll order one anyway. Just in case."]]}],
+  outro:["Best date spot in Middlesbrough. Same time next week? Every week?"],keep:"Our Manjaros night. You ordered for both of us."},
+ {d:"2027-01-12",id:"jais",e:"🏔️",n:"Sunrise on Jebel Jais",bg:"jais",tpl:"trip",
+  intro:["Wake up early. We're going up Jebel Jais. 🏔️","The highest mountain in the UAE. Sunrise from the top. Tap around."],
+  spots:[{x:50,y:16,w:14,h:12,line:"The sun coming up over RAK. Same sun as Middlesbrough, just earlier. Show off."},{x:4,y:10,w:42,h:14,line:"The zipline. Longest in the world. I won't scream. I'll farm aura."},{x:0,y:30,w:30,h:14,line:"Down there is the whole of RAK. My home. And one day, yours to explore."}],
+  photo:"Sunrise selfie. 📸",outro:["The top of RAK, with you. I told you it was beautiful up here."],keep:"Sunrise on Jebel Jais. The top of RAK, with you."},
+ {d:"2027-01-15",id:"penguins",e:"🐧",n:"Penguin Feeding",bg:"ice",tpl:"catch",item:"fish",goal:10,
+  intro:["Penguin keeper for the day! 🐧","Catch ten fish for the penguins. Tap them as they fall."],
+  outro:["Every penguin is full. One of them brought you a pebble. That means he likes you. Back off, buddy."],keep:"Honorary penguin keeper. You fed them all, and one gave you a pebble."},
+ {d:"2027-01-18",id:"letters",e:"💌",n:"The Love Letter Hunt",bg:"room",tpl:"hunt",
+  intro:["I hid five tiny love letters around our room. 💌","Find them all. Look closely."],
+  notes:["Letter one: you make ordinary days feel special.","Letter two: I love how you say my name.","Letter three: you're the first thing I want to tell everything to.","Letter four: you're stronger than you know. I see it.","Letter five: I'd choose you in every lifetime. Even the ones without wifi."],
+  outro:["You found every single one. Of course you did."],keep:"Five tiny love letters, found by you."},
+ {d:"2027-01-21",id:"paint",e:"🎨",n:"Paint Night",bg:"studio",tpl:"craft",kind:"paint",
+  intro:["Paint night. 🎨","You're the artist. I'm the very supportive audience."],
+  steps:[{n:"THE SKY",k:"sky",o:[["🌅 Sunset","sunset","A sunset. Warm, like you."],["🌊 Ocean","ocean","The ocean. Like the one between us. Small now, isn't it?"],["🌌 Night","night","A night sky. Same moon. Same sky."]]},
+   {n:"THE MAIN THING",k:"main",o:[["💗 A heart","heart","A heart. Subtle. I love it."],["🌙 The moon","moon","The moon. Our moon."],["👫 Us two","us","Us. Your stick figure me has a great beard."]]},
+   {n:"SIGN IT",k:"sig",o:[["✍️ D + D","dd","Signed D + D. Gallery ready."],["🎨 Danoya","dan","Signed by the artist. Worth millions."],["❤️ A heart","hrt","Signed with a heart. That's legally binding."]]}],
+  outro:["That's going on our wall. Right next to the crooked photo."],keep:"Your masterpiece. Hanging on our wall forever."},
+ {d:"2027-01-24",id:"stars",e:"⭐",n:"Our Constellation",bg:"night",tpl:"connect",
+  intro:["Blanket on the hill. Clear sky. ⭐","Connect the stars. Tap each one. I think they make something."],
+  outro:["Our very own constellation. It was there the whole time."],keep:"Our constellation. A heart in the night sky."},
+ {d:"2027-01-27",id:"picchu",e:"🦙",n:"Machu Picchu",bg:"picchu",tpl:"trip",
+  intro:["We made it. Machu Picchu. 🦙","You go quiet, I look at you instead of the view. Tap around."],
+  spots:[{x:20,y:28,w:30,h:14,line:"The old stone city. Built six hundred years ago, and it's still standing. Goals."},{x:50,y:4,w:22,h:22,line:"The big peak behind it. We're not climbing it. Okay, maybe halfway."},{x:62,y:40,w:14,h:12,line:"A llama. He's judging us. He's also kind of cute."}],
+  photo:"Llama photobomb incoming. 📸",outro:["The llama made it into the photo. He is family now."],keep:"Machu Picchu. The clouds parted, a llama judged us, and I looked at you instead of the view."},
+ {d:"2027-01-30",id:"karaoke",e:"🎤",n:"Karaoke Night",bg:"stage",tpl:"karaoke",
+  intro:["Karaoke night. 🎤","I'm going first. Brace yourself."],
+  qs:[{q:"Pick my song style.",o:[["💕 Love song","A love song. ♪ Laaa, la la... ♪ That one's about you."],["🕺 Throwback","A throwback. ♪ Daa da da... ♪ I don't know the words. Never stopped me."],["🎸 Rock ballad","A rock ballad. ♪ YEAAAAH ♪ Sorry neighbours."]]},
+   {q:"Rate my performance.",o:[["⭐","One star? I'll take it. Every star from you counts double."],["⭐⭐⭐","Three stars. Solid. I'll practise."],["⭐⭐⭐⭐⭐","FIVE STARS. I'm going on tour."]]}],
+  outro:["Your turn next time. I'll be your biggest fan in the front row."],keep:"Karaoke night. I sang. You rated it. We don't talk about it."},
+ {d:"2027-02-02",id:"beach",e:"🌊",n:"Beach Night in RAK",bg:"beach",tpl:"trip",
+  intro:["Beach night in RAK. 🌊","Warm sand, full moon, shoes off. Tap around."],
+  spots:[{x:58,y:4,w:10,h:10,line:"The full moon. Same one you see from Middlesbrough. Tonight we're under it together."},{x:6,y:46,w:18,h:10,line:"I wrote our names in the sand. D + D. The sea's not taking this one."},{x:52,y:48,w:14,h:8,line:"A seashell. Hold it to your ear. Hear that? That's me saying I love you."}],
+  photo:"Moonlight photo. 📸",outro:["Our names are still in the sand. I checked. They are staying."],keep:"Beach night in RAK. Our names in the sand, under the full moon."},
+ {d:"2027-02-05",id:"cake",e:"🍰",n:"The Great Doodi Bake Off",bg:"kitchen",tpl:"craft",kind:"cake",
+  intro:["Welcome to the Great Doodi Bake Off. 🍰","Contestant Danoya, you have one hour. Okay, one minute."],
+  steps:[{n:"THE SPONGE",k:"sponge",o:[["🍫 Chocolate","#6a3a20","Chocolate sponge. Strong start."],["🍦 Vanilla","#f2dca8","Vanilla. Classic and beautiful."],["❤️ Red velvet","#b8283a","Red velvet. Showstopper energy."]]},
+   {n:"THE FROSTING",k:"frost",o:[["💗 Pink","#ffb3c8","Pink frosting. Obviously."],["🤍 Cream","#fff6ee","Cream cheese frosting. Judges are impressed."],["🍫 Chocolate","#4a2414","Chocolate on chocolate. Bold."]]},
+   {n:"ON TOP",k:"top",o:[["🍓 Strawberries","straw","Strawberries. Elegant."],["✨ Sprinkles","sprinkle","Sprinkles. Joyful."],["🟠 Reese's","reese","Reese's on top. Winner. Instant winner."]]}],
+  outro:["The judges have decided. Star baker: Danoya. 🏆","The judge is me. I'm biased. You still won."],keep:"Star baker. The Great Doodi Bake Off champion."},
+ {d:"2027-02-08",id:"finale",e:"📦",n:"Our Memory Box",bg:"room",tpl:"finale",
+  intro:["Two months of little adventures. 📦","Snow, Paris, Christmas, New Year, mountains, beaches, penguins, bad karaoke.","I kept everything. Want to see?"],
+  outro:["Ramadan's nearly here too. Ramadan Mubarak in advance, my queen. 🌙"],keep:"Two months of memories, every one with you."}];
+var SBG={};
+function serCur(){var d=her().date,c=null,i;for(i=0;i<SER.length;i++){if(SER[i].d>d)break;if(!(S.ser&&S.ser[SER[i].id]))return SER[i];c=SER[i]}return c}
+function serLeft(){var d=her().date,n=0;SER.forEach(function(e){if(e.d<=d&&!(S.ser&&S.ser[e.id]))n++});return n}
+function serWhen(d){return new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}
+function serAvail(){var c=serCur();return !!(c&&!(S.ser&&S.ser[c.id]))}
+function later(ms,fn){var e=EV;setTimeout(function(){if(EV&&EV===e)fn()},ms)}
+function serStart(){var e=serCur();if(!e||EV)return;if(FORT)fortOff();hideMenu();game=null;A=null;HG=null;S.sleep=false;woke=true;
+ MGM=null;EV={kind:"ser",e:e,st:"intro",t0:performance.now(),g:{}};evBtn();sfx("fanfare");var ii=e.intro;if(e.d<her().date)ii=[pick(["This one is from "+serWhen(e.d)+". I saved it for you. 💛","You missed this one on "+serWhen(e.d)+". No worries, I kept it warm for you. 💛","Saved this one from "+serWhen(e.d)+". Events wait for you, always."])].concat(ii);say(ii);later(ii.length*2600+600,serBegin)}
+function serBegin(){var e=EV.e,g=EV.g;EV.st="play";EV.t0=performance.now();
+ if(e.tpl==="catch"){g.items=[];g.got=0;g.next=0}
+ else if(e.tpl==="craft"){g.i=0;g.v={};craftStep()}
+ else if(e.tpl==="trip"){g.found={}}
+ else if(e.tpl==="pick"||e.tpl==="karaoke"){g.i=0;g.ans=[];pickStep()}
+ else if(e.tpl==="unwrap"){g.box=[0,0,0];g.open=[0,0,0]}
+ else if(e.tpl==="hunt"){g.spots=[[4,40],[66,12],[30,2],[71,46],[45,30]];g.found={}}
+ else if(e.tpl==="connect"){g.pts=[[40,20],[33,14],[25,15],[22,23],[28,32],[40,42],[52,32],[58,23],[55,15],[47,14]];g.lit=[]}
+ else if(e.tpl==="nye"){menu("COUNTDOWN",[["🎆 Start the countdown",function(){hideMenu();g.cd=performance.now();sfx("tap")}]],true)}
+ else if(e.tpl==="finale"){later(400,function(){openBox(true)})}}
+function serFinish(){var e=EV.e;if(MGS[e.id]&&!EV.g.mgDone){mgStart();return}EV.st="done";S.ser=S.ser||{};var img=EV.g.img||mgSnap();
+ var txt=e.keep;if(EV.g.ans&&EV.g.ans.length)txt+="<br><br>"+EV.g.ans.join("<br>");
+ S.ser[e.id]={e:e.e,n:e.n,d:e.d,t:txt,img:img};store();evBtn();sfx("star");burst(16,40,30);var oo=e.outro||["Into the memory box. 📦"];say(oo);
+ later(Math.max(2600,oo.length*2400),function(){if(e.tpl==="finale"){evEnd();return}
+  modal('<h3>📦 ADDED TO YOUR MEMORY BOX</h3><div class="mbimg"><img src="'+img+'" alt=""></div><div class="mbt">'+e.e+' '+e.n+'</div><div class="paper long">'+txt+'</div><div class="sig">Doodi 💛</div><button class="go" id="mk">Keep it 💛</button>');$("mk").onclick=function(){closeModal();evEnd()}})}
+/* craft */
+function craftStep(){var e=EV.e,g=EV.g,s=e.steps[g.i];if(!s){later(1200,serFinish);return}
+ menu(s.n,s.o.map(function(o){return[o[0],function(){hideMenu();g.v[s.k]=o[1];sfx("chomp");say(o[2]);burst(4,40,34);g.i++;later(2600,craftStep)}]}),true)}
+/* pick */
+function pickStep(){var e=EV.e,g=EV.g,q=e.qs[g.i];if(!q){later(800,serFinish);return}say(q.q);if(e.tpl==="karaoke"&&g.i===1)g.sing=0;
+ later(1400,function(){menu("",q.o.map(function(o){return[o[0],function(){hideMenu();g.ans.push(o[0]);sfx("love");if(e.tpl==="karaoke"&&g.i===0)g.sing=performance.now();say(o[1]);g.i++;later(e.tpl==="karaoke"&&g.i===1?6500:3200,pickStep)}]}),true)})}
+/* taps */
+function serTap(p){var e=EV.e,g=EV.g,t=performance.now();if(EV.st==="mg"){mgTap(p);return}if(EV.st!=="play")return;
+ if(e.tpl==="catch"){var best=-1,bd=7;g.items.forEach(function(it,i){var d=Math.hypot(it.x-p.x,it.y-p.y);if(d<bd&&!it.got){bd=d;best=i}});
+  if(best>=0){var it=g.items[best];it.got=1;g.got++;tone(700+g.got*40,.08,0,"triangle",.05);for(var k=0;k<5;k++)parts.push({k:"s",x:it.x,y:it.y,vx:Math.random()*.6-.3,vy:Math.random()*.6-.3,life:20,c:"#fff"});if(g.got>=e.goal){EV.st="won";later(600,serFinish)}}return}
+ if(e.tpl==="trip"){e.spots.forEach(function(s,i){if(g.found[i])return;if(p.x>=s.x-2&&p.x<=s.x+s.w+2&&p.y>=s.y-2&&p.y<=s.y+s.h+2){g.found[i]=1;sfx("love");burst(5,s.x+s.w/2,s.y+s.h/2);say(s.line);
+   if(Object.keys(g.found).length===e.spots.length)later(3400,function(){say(e.photo);menu("",[["📸 Take the photo",function(){hideMenu();g.flash=performance.now();sfx("star");later(700,serFinish)}]],true)})}});return}
+ if(e.tpl==="unwrap"){[16,36,56].forEach(function(bx,i){if(g.open[i])return;if(p.x>=bx-3&&p.x<=bx+11&&p.y>=38&&p.y<=56){g.box[i]++;g.shake=[i,t];tone(300+g.box[i]*80,.08,0,"square",.04);
+   if(g.box[i]>=3){g.open[i]=t;sfx("fanfare");burst(10,bx+4,40);say(e.gifts[i].line);if(g.open.every(function(o){return o}))later(3800,serFinish)}}});return}
+ if(e.tpl==="hunt"){g.spots.forEach(function(s,i){if(g.found[i])return;if(Math.abs(p.x-(s[0]+2))<5&&Math.abs(p.y-(s[1]+1.5))<5){g.found[i]=1;sfx("love");burst(5,s[0]+2,s[1]);say(e.notes[Object.keys(g.found).length-1]);if(Object.keys(g.found).length===g.spots.length)later(3600,serFinish)}});
+  if(!g.hintT||t-g.hintT>9000){g.hintT=t}return}
+ if(e.tpl==="connect"){g.pts.forEach(function(q,i){if(g.lit.indexOf(i)>=0)return;if(Math.hypot(q[0]-p.x,q[1]-p.y)<5){g.lit.push(i);tone(600+g.lit.length*60,.15,0,"sine",.05);if(g.lit.length===g.pts.length){g.full=t;sfx("love");later(3200,serFinish)}}});return}}
+/* backgrounds */
+function bgDraw(n,t){var i;
+ if(n==="room"||n==="studio"){room(t);if(n==="studio"){R(56,20,2,30,"#8a5a3a");R(70,20,2,30,"#8a5a3a");R(52,18,24,18,"#fff6ee");R(52,18,24,1,"#c7a27a")}return}
+ if(n==="street"){var g=X.createLinearGradient(0,0,0,40);g.addColorStop(0,"#1a1f4a");g.addColorStop(1,"#3a3a6a");X.fillStyle=g;X.fillRect(0,0,80,60);
+  for(i=0;i<5;i++){var hx=i*17-2;R(hx,20,16,28,["#8a3a2a","#7a3424","#9a4430"][i%3]);R(hx,18,16,3,"#4a2a2a");R(hx+3,25,4,5,Math.floor(t/2000+i)%4?"#ffd38a":"#5a4a3a");R(hx+9,25,4,5,"#ffd38a");R(hx+3,35,4,5,"#ffd38a");R(hx+10,36,3,12,"#3a2a20");R(hx,17,16,2,"#fff")}
+  R(0,48,80,12,"#f4f8ff");R(0,48,80,1,"#dfe8f8");for(i=0;i<30;i++)R((i*31+t/40)%80,(i*17+t/25)%48,1,1,"#ffffffcc");return}
+ if(n==="kitchen"){R(0,0,80,60,"#f2e6d8");for(var y=4;y<36;y+=5)for(var x=(y/5)%2?0:3;x<80;x+=6)R(x,y,5,4,"#ffffff");R(0,34,80,2,"#c7a27a");R(0,40,80,20,"#b08a64");R(0,40,80,2,"#d6b48c");R(4,6,12,10,"#fff6ee");R(5,7,10,8,"#bfe8ff");return}
+ if(n==="paris"){var g2=X.createLinearGradient(0,0,0,44);g2.addColorStop(0,"#ff9e7a");g2.addColorStop(1,"#ffd0b0");X.fillStyle=g2;X.fillRect(0,0,80,60);
+  X.fillStyle="#4a3a5a";X.beginPath();X.moveTo(20,6);X.lineTo(22,6);X.lineTo(26,40);X.lineTo(23,40);X.lineTo(21,30);X.lineTo(19,40);X.lineTo(16,40);X.closePath();X.fill();R(18,20,6,1,"#4a3a5a");R(17,29,8,1,"#4a3a5a");R(20,3,2,4,"#4a3a5a");
+  if(Math.floor(t/300)%2)for(i=0;i<6;i++)R(17+((i*5)%8),8+i*5,1,1,"#fff6c8");
+  R(56,24,22,18,"#e8d8c0");for(i=56;i<78;i+=4)R(i,22,2,4,"#d8283a");R(58,22,20,1,"#fff");R(60,30,5,7,"#7ab8e8");R(68,30,5,7,"#7ab8e8");R(0,42,80,7,"#4a7ab8");R(6,44,6,1,"#ffffff66");R(40,45,8,1,"#ffffff66");R(0,49,80,11,"#c8b8a0");return}
+ if(n==="rink"){R(0,0,80,60,"#1f2a4a");for(i=0;i<80;i+=3){var yy=8+Math.round(Math.sin(i/80*Math.PI)*2);R(i,yy,1,1,["#ffd34d","#ff8fb1","#9ad0ff"][i%3])}[[4,16],[70,18]].forEach(function(p){R(p[0]+2,p[1]+8,2,16,"#5a3a2a");X.fillStyle="#2f6a3a";X.beginPath();X.moveTo(p[0]+3,p[1]);X.lineTo(p[0]+8,p[1]+12);X.lineTo(p[0]-2,p[1]+12);X.fill()});
+  X.fillStyle="#d8eefa";X.beginPath();X.ellipse(40,50,42,12,0,0,7);X.fill();X.fillStyle="#bfe0f4";X.beginPath();X.ellipse(40,50,36,9,0,0,7);X.fill();R(62,22,14,16,"#c8202f");R(62,20,14,2,"#fff");R(64,26,10,6,"#ffd38a");return}
+ if(n==="nye"){var g3=X.createLinearGradient(0,0,0,60);g3.addColorStop(0,"#070a26");g3.addColorStop(1,"#2a1d4a");X.fillStyle=g3;X.fillRect(0,0,80,60);for(i=0;i<30;i++){if((t/700+i)%4>1)R((i*29)%80,(i*17)%44,1,1,"#ffffffaa")}
+  for(i=0;i<6;i++){R(i*14,44-((i*7)%10),12,20,"#120e26");for(var w=0;w<3;w++)if((i+w)%2)R(i*14+2+w*3,48-((i*7)%10),2,2,"#ffd38a")}R(0,54,80,6,"#0c0a1a");return}
+ if(n==="meadow"){var g4=X.createLinearGradient(0,0,0,40);g4.addColorStop(0,"#7ac8f0");g4.addColorStop(1,"#c8eafa");X.fillStyle=g4;X.fillRect(0,0,80,60);
+  [[6,4,18,8],[32,8,18,8],[56,3,20,9]].forEach(function(c,i){var dx=Math.sin(t/3000+i)*1.5;X.fillStyle="#fff";X.beginPath();X.ellipse(c[0]+c[2]/2+dx,c[1]+c[3]/2,c[2]/2,c[3]/2.2,0,0,7);X.fill();X.beginPath();X.arc(c[0]+c[2]/3+dx,c[1]+2,c[3]/2.6,0,7);X.fill()});
+  X.fillStyle="#5fae5a";X.beginPath();X.moveTo(0,40);X.quadraticCurveTo(40,30,80,40);X.lineTo(80,60);X.lineTo(0,60);X.fill();for(i=0;i<14;i++)R((i*13)%80,44+(i*7)%14,1,2,"#3f8a3a");[[12,50],[60,46],[34,54]].forEach(function(f){R(f[0],f[1],2,2,"#ff8fb1");R(f[0]+.5,f[1]+2,1,2,"#3f8a3a")});return}
+ if(n==="diner"){R(0,0,80,60,"#7a2030");for(i=0;i<80;i+=8)R(i,0,4,40,"#8a2a3a");R(0,40,80,20,"#2a2a32");for(i=0;i<80;i+=4)R(i,40+((i/4)%2)*2,2,2,"#f4f0ea");R(20,4,40,10,"#1f1f26");var mw=ptW("MANJAROS");ptxt("MANJAROS",40-Math.floor(mw/2),6,"#ffd34d",function(x,y,k){return Math.floor(t/400+k)%8===0?"#fff":"#ffd34d"});R(10,30,60,4,"#f4f0ea");R(10,34,60,2,"#c8c0b8");R(38,36,4,10,"#8a8a96");if(EV&&EV.g&&EV.g.ans&&EV.g.ans.length){spr(FOOD.pizza[0],22,22,FOOD.pizza[1]);if(EV.g.ans.length>1)spr(FOOD.coke[0],50,21,FOOD.coke[1])}return}
+ if(n==="jais"){var g5=X.createLinearGradient(0,0,0,40);g5.addColorStop(0,"#5a3a7a");g5.addColorStop(.5,"#ff8a6a");g5.addColorStop(1,"#ffd08a");X.fillStyle=g5;X.fillRect(0,0,80,60);var su=Math.min(6,(t-EV.t0)/2500);X.fillStyle="#fff2b0";X.beginPath();X.arc(57,30-su,5,0,7);X.fill();
+  X.fillStyle="#6a3a4a";X.beginPath();X.moveTo(0,40);X.lineTo(14,22);X.lineTo(26,32);X.lineTo(40,16);X.lineTo(54,30);X.lineTo(66,24);X.lineTo(80,34);X.lineTo(80,60);X.lineTo(0,60);X.fill();X.fillStyle="#4a2a3a";X.beginPath();X.moveTo(0,48);X.lineTo(20,36);X.lineTo(36,46);X.lineTo(56,38);X.lineTo(80,46);X.lineTo(80,60);X.lineTo(0,60);X.fill();
+  X.strokeStyle="#2a1a2a";X.lineWidth=.6;X.beginPath();X.moveTo(6,12);X.lineTo(46,24);X.stroke();var zp=((t/3000)%1);R(6+zp*40,12+zp*12,1,2,"#2a1a2a");return}
+ if(n==="ice"){var g6=X.createLinearGradient(0,0,0,60);g6.addColorStop(0,"#bfe8fa");g6.addColorStop(1,"#7ab8d8");X.fillStyle=g6;X.fillRect(0,0,80,60);R(0,46,80,14,"#3a88c0");R(0,40,52,8,"#f4fbff");R(0,40,52,1,"#d8eef8");
+  [[60,34],[70,36],[52,36]].forEach(function(p,i){var b=Math.round(Math.sin(t/300+i));R(p[0],p[1]+b,6,9,"#1e2430");R(p[0]+1,p[1]+2+b,4,6,"#f4f4f4");R(p[0]+4,p[1]+1+b,3,1,"#f08a2a");R(p[0]+3,p[1]+1+b,1,1,"#fff")});return}
+ if(n==="night"){var g7=X.createLinearGradient(0,0,0,60);g7.addColorStop(0,"#05071e");g7.addColorStop(1,"#1e1a40");X.fillStyle=g7;X.fillRect(0,0,80,60);for(i=0;i<40;i++){if((t/800+i)%5>1)R((i*37)%80,(i*13)%46,1,1,"#ffffff88")}X.fillStyle="#141228";X.beginPath();X.moveTo(0,50);X.quadraticCurveTo(40,40,80,50);X.lineTo(80,60);X.lineTo(0,60);X.fill();return}
+ if(n==="picchu"){var g8=X.createLinearGradient(0,0,0,40);g8.addColorStop(0,"#9ad0f0");g8.addColorStop(1,"#e8f4fa");X.fillStyle=g8;X.fillRect(0,0,80,60);
+  X.fillStyle="#3f7a4a";X.beginPath();X.moveTo(48,40);X.lineTo(58,6);X.lineTo(64,4);X.lineTo(74,40);X.fill();X.fillStyle="#5a9a5a";X.beginPath();X.moveTo(0,44);X.lineTo(10,26);X.lineTo(30,30);X.lineTo(52,40);X.lineTo(80,36);X.lineTo(80,60);X.lineTo(0,60);X.fill();
+  for(i=0;i<5;i++)R(18+i*2,34+i*2,30-i*4,1,"#3f7a4a");[[22,30],[28,28],[34,30],[40,32]].forEach(function(b){R(b[0],b[1],5,4,"#a8a8a0");R(b[0],b[1],5,1,"#8a8a84")});
+  [[8,6],[30,2]].forEach(function(c,i){X.fillStyle="#ffffffcc";X.beginPath();X.ellipse(c[0]+Math.sin(t/3000+i)*2,c[1]+4,8,3,0,0,7);X.fill()});
+  var lb=Math.round(Math.sin(t/400));R(64,44+lb,8,5,"#f4eadc");R(70,38+lb,2,7,"#f4eadc");R(70,37+lb,3,2,"#f4eadc");R(72,38+lb,1,1,"#111");R(65,49+lb,1,3,"#c8b8a8");R(70,49+lb,1,3,"#c8b8a8");return}
+ if(n==="stage"){R(0,0,80,60,"#140c20");X.fillStyle="rgba(255,240,200,.14)";X.beginPath();X.moveTo(18,0);X.lineTo(26,0);X.lineTo(34,50);X.lineTo(6,50);X.fill();R(0,48,80,12,"#5a3a2a");for(i=0;i<80;i+=8)R(i,48,1,12,"#4a2a1a");R(0,46,80,2,"#8a5a3a");
+  for(i=0;i<8;i++)R(4+i*10,2,4,2,Math.floor(t/300+i)%2?"#ff5c93":"#ffd34d");return}
+ if(n==="beach"){var g9=X.createLinearGradient(0,0,0,40);g9.addColorStop(0,"#0b1030");g9.addColorStop(1,"#2a3a6a");X.fillStyle=g9;X.fillRect(0,0,80,60);for(i=0;i<20;i++)if((t/800+i)%4>1)R((i*29)%80,(i*11)%28,1,1,"#fff");
+  X.fillStyle="#fff6d0";X.beginPath();X.arc(63,9,4,0,7);X.fill();R(0,30,80,14,"#1a3a6a");for(i=0;i<5;i++)R(60+Math.sin(t/400+i)*2,32+i*2,6-i,1,"#fff6d066");for(i=0;i<80;i+=6)R(i+(Math.floor(t/400)%3),38+(i%4),3,1,"#ffffff44");
+  R(0,44,80,16,"#e0c89a");R(0,44,80,1,"#fff");X.fillStyle="#b8a078";ptxt("D+D",8,48,"#b89a6a");R(56,51,4,3,"#ffd0e0");R(57,50,2,1,"#ffd0e0");return}}
+function us(t,o){o=o||{};var f={eyes:o.de||"happy",mouth:talking&&Math.floor(t/120)%2?"open":"smile",blush:true,hat:hat()};var dx=o.dx==null?12:o.dx,hx=o.hx==null?52:o.hx;
+ body(dx,o.dy||24,o.dp||"down",o.dst,outfit());head(dx,o.dy||24,f);danoya(hx,o.hy||26,{eyes:o.he||"happy",mouth:"smile",blush:true,hat:hat()},o.hp||"down")}
+/* drawing each template */
+function drawSer(t){var e=EV.e,g=EV.g,el=(t-EV.t0)/1000;var inMG=MGM&&(EV.st==="mgintro"||EV.st==="mg"||EV.st==="mgwin");if(inMG&&MGM.k==="photo"&&EV.st!=="mgintro"){mgDraw(t);return}bgDraw(inMG&&MGM.m.bg?MGM.m.bg:e.bg,t);if(inMG){mgDraw(t);return}
+ if(e.tpl==="catch"){us(t,{dp:"up",hp:"up"});if(EV.st==="play"){if(t>g.next){g.next=t+620+Math.random()*300;g.items.push({x:6+Math.random()*68,y:-3,v:.18+Math.random()*.16,ph:Math.random()*6})}}
+  g.items=(g.items||[]).filter(function(it){if(it.got)return false;it.y+=it.v;var x=it.x+Math.sin(t/500+it.ph)*1.5;it.x+=0;
+   if(e.item==="snow"){R(x,it.y-1,1,3,"#fff");R(x-1,it.y,3,1,"#fff");R(x-1,it.y-1,1,1,"#e0f0ff");R(x+1,it.y+1,1,1,"#e0f0ff")}else if(e.item==="fish"){fishPx(x-2,it.y-1,1,"#b8c8d8","#fff")}else heart(x-2,it.y-2,"#ff8fb1");return it.y<58});
+  var lbl=(g.got||0)+"/"+e.goal,w=ptW(lbl);R(40-Math.floor(w/2)-2,1,w+4,7,"#ffffffcc");ptxt(lbl,40-Math.floor(w/2),2,"#c74b78");return}
+ if(e.tpl==="craft"){us(t,{dx:4,hx:60,dp:"open",hp:"down"});craftDraw(e.kind,g.v||{},t);return}
+ if(e.tpl==="trip"){us(t,{dx:e.bg==="jais"?30:12,hx:e.bg==="jais"?46:52,dy:e.bg==="meadow"?30:24,hy:e.bg==="meadow"?32:26,dp:g.flash?"up":"down",hp:g.flash?"up":"down"});
+  if(EV.st==="play")e.spots.forEach(function(s,i){if(g.found&&g.found[i])return;var on=Math.floor(t/400+i)%2;R(s.x+Math.floor(s.w/2),s.y+Math.floor(s.h/2),1,1,on?"#fff":"#ffd34d");if(on){R(s.x+Math.floor(s.w/2)-1,s.y+Math.floor(s.h/2),1,1,"#ffffff88");R(s.x+Math.floor(s.w/2)+1,s.y+Math.floor(s.h/2),1,1,"#ffffff88")}});
+  if(g.flash&&t-g.flash<400){X.fillStyle="rgba(255,255,255,"+(1-(t-g.flash)/400)+")";X.fillRect(0,0,80,60)}return}
+ if(e.tpl==="pick"){us(t,{dp:"open"});return}
+ if(e.tpl==="karaoke"){var sing=g.sing&&t-g.sing<6000;us(t,{dx:20,hx:56,dp:sing?(Math.floor(t/400)%2?"up":"open"):"down",de:sing?"happy":"norm"});R(32,38,1,10,"#888");R(31,36,3,3,"#333");
+  if(sing&&Math.random()<.15)parts.push({k:"n",x:30+Math.random()*10,y:26,vx:Math.random()*.3-.15,vy:-.3,life:50,c:pick(["#ff5c93","#ffd34d","#fff"])});return}
+ if(e.tpl==="unwrap"){us(t,{dx:4,hx:62,dp:"open",hp:"up"});g.open=g.open||{};[16,36,56].forEach(function(bx,i){var gi=e.gifts[i],sh=g.shake&&g.shake[0]===i&&t-g.shake[1]<250?Math.round(Math.sin(t/30)):0;
+  if(!g.open[i]){R(bx+sh,44,9,9,gi.c);R(bx-1+sh,42,11,3,gi.c);R(bx+4+sh,42,1,11,gi.r);R(bx-1+sh,43,11,1,gi.r);R(bx+2+sh,40,2,2,gi.r);R(bx+5+sh,40,2,2,gi.r)}
+  else{R(bx,48,9,5,gi.c);R(bx+4,48,1,5,gi.r);R(bx-2,44-Math.min(4,(t-g.open[i])/80),5,2,gi.c);if(t-g.open[i]<2000&&Math.random()<.3)parts.push({k:"s",x:bx+4,y:46,vx:Math.random()*.4-.2,vy:-.4,life:30,c:"#ffd34d"})}});return}
+ if(e.tpl==="hunt"){us(t,{dp:"open"});if(EV.st==="play"&&g.spots)g.spots.forEach(function(s,i){if(g.found[i])return;R(s[0],s[1],4,3,"#fff6ee");R(s[0],s[1],4,1,"#e0567a");R(s[0]+1,s[1]+1,2,1,"#ff8fb1");if(Math.floor(t/700+i*1.3)%5===0)R(s[0]+4,s[1]-1,1,1,"#fff")});
+  var lb=Object.keys(g.found||{}).length+"/5",w2=ptW(lb);R(40-Math.floor(w2/2)-2,1,w2+4,7,"#ffffffcc");ptxt(lb,40-Math.floor(w2/2),2,"#c74b78");return}
+ if(e.tpl==="connect"){R(30,48,20,4,"#ff8fb1");R(32,44,5,5,"#1a1a1a");R(43,45,5,5,"#3a2a40");
+  if(g.lit&&g.lit.length>1){X.strokeStyle=g.full?"#ff8fb1":"#fff6c8";X.lineWidth=.6;X.beginPath();g.lit.forEach(function(i,k){var q=g.pts[i];if(k)X.lineTo(q[0]+.5,q[1]+.5);else X.moveTo(q[0]+.5,q[1]+.5)});if(g.full)X.closePath();X.stroke()}
+  if(g.full){X.fillStyle="rgba(255,140,180,.18)";X.beginPath();g.pts.forEach(function(q,k){if(k)X.lineTo(q[0],q[1]);else X.moveTo(q[0],q[1])});X.closePath();X.fill()}
+  (g.pts||[]).forEach(function(q,i){var lit=g.lit.indexOf(i)>=0,tw=Math.floor(t/300+i)%3;R(q[0],q[1],1,1,lit?"#ffd34d":"#fff");if(!lit&&tw===0){R(q[0]-1,q[1],1,1,"#ffffff88");R(q[0]+1,q[1],1,1,"#ffffff88");R(q[0],q[1]-1,1,1,"#ffffff88");R(q[0],q[1]+1,1,1,"#ffffff88")}if(lit){R(q[0]-1,q[1],3,1,"#ffd34d88");R(q[0],q[1]-1,1,3,"#ffd34d88")}});return}
+ if(e.tpl==="nye"){R(30,48,8,8,"#1a1a1a");R(31,43,6,5,"#1a1a1a");R(40,49,8,7,"#2a2030");R(41,44,6,5,"#3a2a40");
+  if(g.cd&&EV.st==="play"){var s=(t-g.cd)/1000,n=10-Math.floor(s);if(n>0){if(n!==g.lastN){g.lastN=n;tone(n<=3?880:660,.15,0,"square",.04)}bigNum(String(n),t)}
+   else{if(!g.boom){g.boom=t;sfx("fanfare");g.fw=[];say(["HAPPY NEW YEAR! 🎆","Twenty twenty seven. Our year."])}var be=(t-g.boom)/1000;if(Math.random()<.12)nyeBurst();nyeDraw();var w3=ptW("HAPPY NEW YEAR");ptxt("HAPPY NEW YEAR",40-Math.floor(w3/2),8,"#fff",function(x,y,k){return (x+Math.floor(t/120))%7===0?"#ffd34d":"#fff"});var w4=ptW("2027");ptxt("2027",40-Math.floor(w4/2),16,"#ff8fb1");if(be>7&&!g.fin){g.fin=1;serFinish()}}}
+  else if(g.boom){nyeDraw()}return}
+ if(e.tpl==="finale"){us(t,{dp:"open"});R(34,44,12,9,"#c7a27a");R(33,42,14,3,"#a8805a");R(39,42,2,11,"#ff5c93");if(Math.random()<.1)parts.push({k:"h",x:36+Math.random()*8,y:40,vx:0,vy:-.3,life:60,c:"#ff8fb1"});return}}
+function bigNum(s,t){var w=ptW(s)*3,x0=40-Math.floor(w/2),y0=16;Array.from(s).forEach(function(ch,k){var gph=PF[ch];for(var j=0;j<5;j++)for(var i=0;i<gph[0].length;i++)if(gph[j][i]==="x")R(x0+i*3+k*12,y0+j*3,3,3,"#fff")})}
+function nyeBurst(){var g=EV.g,x=10+Math.random()*60,y=6+Math.random()*24,c=pick(["#ff5c93","#ffd34d","#7fe0c8","#9ad0ff","#c9b6ff"]);for(var i=0;i<22;i++){var a=i/22*6.283,sp=.3+Math.random()*.3;g.fw.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:50,c:c})}tone(90,.3,0,"sawtooth",.04)}
+function nyeDraw(){var g=EV.g;g.fw=(g.fw||[]).filter(function(p){p.vy+=.008;p.x+=p.vx;p.y+=p.vy;p.l--;X.globalAlpha=Math.max(0,Math.min(1,p.l/20));R(p.x,p.y,1,1,p.c);X.globalAlpha=1;return p.l>0})}
+function craftDraw(k,v,t){var cx=40;
+ if(k==="choc"){var mc=v.mug||"#e8e0d8";R(32,30,16,16,mc);R(48,33,3,8,mc);R(47,34,2,6,"#00000000");R(33,46,14,1,"#00000022");if(v.drink){R(33,31,14,3,v.drink)}
+  if(v.top==="mallow")[[34,29],[38,28],[42,29],[44,30],[36,30]].forEach(function(p){R(p[0],p[1],3,2,"#fff");R(p[0],p[1]+1,3,1,"#ffe0ea")});else if(v.top==="cream"){R(33,27,14,4,"#fff");R(36,24,8,3,"#fff");R(39,22,3,2,"#fff")}else if(v.top==="sprinkle"){R(33,29,14,3,"#fff");for(var i=0;i<8;i++)R(34+i*1.6,29+(i%2),1,1,["#ff5c93","#ffd34d","#7fe0c8"][i%3])}
+  if(v.drink&&Math.floor(t/400)%2){R(37,20,1,4,"#ffffffaa");R(42,18,1,4,"#ffffffaa")}R(30,46,20,2,"#c7a27a");return}
+ if(k==="ginger"){R(28,32,24,14,"#c4803a");R(28,32,24,1,"#a8662a");R(37,38,6,8,"#6a3a20");R(30,35,4,4,"#ffd38a");R(46,35,4,4,"#ffd38a");
+  var rc=v.roof||"#a8662a";for(var y=0;y<10;y++)R(26+y,22+y,28-y*2,1,y===9?"#c4803a":"#c4803a");for(var y2=0;y2<10;y2++){R(26+y2,22+y2,2,1,rc);R(52-y2,22+y2,2,1,rc)}R(26,31,28,2,rc);R(39,20,2,3,rc);
+  if(v.sweet==="gum")[[29,44],[33,44],[47,44],[51,44],[40,27]].forEach(function(p,i){R(p[0],p[1],2,2,["#ff5c93","#7fe0c8","#ffd34d","#c9b6ff","#ff5c93"][i])});else if(v.sweet==="cane"){R(35,36,1,10,"#fff");R(44,36,1,10,"#fff");for(var c=37;c<46;c+=2){R(35,c,1,1,"#e0263f");R(44,c,1,1,"#e0263f")}R(35,36,2,1,"#fff");R(43,36,2,1,"#fff")}else if(v.sweet==="sprinkle")for(var s=0;s<14;s++)R(28+(s*7)%24,24+(s*5)%20,1,1,["#ff5c93","#ffd34d","#7fe0c8"][s%3]);
+  if(v.ppl==="us"){R(22,40,4,6,"#c4803a");R(23,38,2,2,"#c4803a");R(54,40,4,6,"#c4803a");R(55,38,2,2,"#c4803a");R(55,37,2,1,"#ff8fb1")}else if(v.ppl==="peng"){R(54,40,4,6,"#1e2430");R(55,41,2,4,"#fff");R(57,41,2,1,"#f08a2a")}else if(v.ppl==="cat"){R(54,42,5,4,"#c4803a");R(54,40,2,2,"#c4803a");R(57,40,2,2,"#c4803a");R(59,43,2,1,"#c4803a")}
+  R(20,46,40,2,"#fff6ee");return}
+ if(k==="cake"){var sp=v.sponge;R(30,44,20,2,"#c7a27a");if(sp){R(31,36,18,8,sp);R(31,40,18,1,"#ffffff55")}if(v.frost){R(30,34,20,3,v.frost);for(var d=31;d<50;d+=3)R(d,37,1,2,v.frost)}
+  if(v.top==="straw")[[33,32],[38,31],[43,32],[47,32]].forEach(function(p){R(p[0],p[1],2,2,"#e0263f");R(p[0]+.5,p[1]-1,1,1,"#3f9a4a")});else if(v.top==="sprinkle")for(var q=0;q<10;q++)R(31+q*2,33+(q%2),1,1,["#ff5c93","#ffd34d","#7fe0c8"][q%3]);else if(v.top==="reese"){R(33,31,4,3,"#ff7a1a");R(40,31,4,3,"#ff7a1a");R(34,32,2,1,"#8a5028");R(41,32,2,1,"#8a5028")}
+  if(v.top&&Math.floor(t/500)%2)R(48,30,1,1,"#fff");return}
+ if(k==="paint"){var px=53,py=19,pw=22,ph=16,sk=v.sky;if(sk==="sunset"){R(px,py,pw,8,"#ff9e7a");R(px,py+8,pw,8,"#ffd08a")}else if(sk==="ocean"){R(px,py,pw,8,"#9ad0ff");R(px,py+8,pw,8,"#2a6ab8")}else if(sk==="night"){R(px,py,pw,ph,"#1a1f4a");[[2,2],[8,4],[15,2],[19,6]].forEach(function(s){R(px+s[0],py+s[1],1,1,"#fff")})}
+  if(v.main==="heart")spr(BIG,px+6,py+4,{x:"#ff5c93"});else if(v.main==="moon"){X.fillStyle="#fff6c8";X.beginPath();X.arc(px+11,py+7,4,0,7);X.fill()}else if(v.main==="us"){R(px+6,py+6,3,3,"#1a1a1a");R(px+7,py+9,1,5,"#1a1a1a");R(px+13,py+6,3,3,"#c4a27a");R(px+14,py+9,1,5,"#1a1a1a");R(px+9,py+10,4,1,"#1a1a1a")}
+  if(v.sig==="dd")ptxt("D+D",px+pw-12,py+ph-6,"#fff");else if(v.sig==="dan"){R(px+pw-8,py+ph-3,6,1,"#fff")}else if(v.sig==="hrt")heart(px+pw-7,py+ph-6,"#ff5c93");return}}
+/* =============== bonus mini games, one per event =============== */
+PF.F=["xxx","x..","xx.","x..","x.."];PF.G=[".xx","x..","x.x","x.x",".xx"];PF.L=["x..","x..","x..","x..","xxx"];PF.V=["x.x","x.x","x.x","x.x",".x."];PF.X=["x.x","x.x",".x.","x.x","x.x"];PF.Z=["xxx","..x",".x.","x..","xxx"];PF.Q=[".x.","x.x","x.x","xx.",".xx"];
+var MGS={
+ snow:{k:"whack",n:"SNOWBALL FIGHT",intro:["Bonus round! I'm hiding behind the snow walls. 😈","Tap me when I pop up. Hit me six times. Show no mercy."],win:"Six hits. I surrender. I'm soaked and in love.",goal:6,holes:[[12,42],[40,42],[68,42]],sk:"doodi"},
+ choc:{k:"pour",n:"POUR IT RIGHT",intro:["Bonus round! Pour it perfectly. ☕","Tap to stop pouring right on the gold line. Three pours."],win:"Barista Danoya. I'd tip you everything I own.",rounds:[["MILK","#f4f0ea"],["CHOCOLATE","#6a3a20"],["CREAM","#fff8e8"]]},
+ paris:{k:"shell",n:"FIND MY BERET",intro:["Bonus round! A street magician hid my beret under a cup. 🎩","Watch the cups move, then tap the one hiding it. Find it twice."],win:"Found it twice. The magician wants to hire you. He can't have you."},
+ wyr:{k:"stack",n:"BUILD A SNOWMAN",bg:"street",intro:["Bonus round! Let's build a snowman outside. ⛄","Tap to drop each piece right on top. Don't let him fall."],win:"Look at him. Perfect. He looks a bit like me, honestly.",sk:"snowman"},
+ ginger:{k:"steer",n:"CATCH THE SWEETS",intro:["Bonus round! Sweets are falling off the shelf. 🍬","Tap left or right to move the bowl. Catch ten. Dodge the burnt cookies."],win:"Ten sweets saved. The burnt cookies are mine. I'll eat anything you hand me.",goal:10,sk:"bowl"},
+ xmas:{k:"memory",n:"ORNAMENT MATCH",intro:["Bonus round! The tree ornaments got mixed up. 🎄","Flip them over and find the matching pairs."],win:"Every pair matched. The tree is officially perfect. Like you.",sk:"orn"},
+ skate:{k:"steer",n:"SKATE FOR HEARTS",intro:["Bonus round! Your turn to skate. ⛸️","Tap left or right to steer. Grab ten hearts. Dodge the cones."],win:"Ten hearts. Zero falls. You're a natural. I'm a baby deer.",goal:10,sk:"skate"},
+ nye:{k:"rockets",n:"LAUNCH THE FIREWORKS",intro:["Bonus round! The city gave us the fireworks controls. 🎆","Tap each rocket near the top to make it burst. Light up eight."],win:"Best fireworks show in the world. Directed by Danoya.",goal:8},
+ list:{k:"wheel",n:"SPIN FOR OUR FIRST DATE",intro:["Bonus round! Spin the date wheel. 🎡","Wherever it lands is our first date of 2027. Tap to spin, tap again to stop."],segs:[["PIZZA","#ff8a5a","Pizza night. Extra cheese. You get the crusts. Kidding."],["BEACH","#5ac8e8","A beach day. I'll carry everything. Including you."],["MOVIE","#b07ae8","Cinema date. I'm buying the biggest popcorn they have."],["PICNIC","#7ac86a","A picnic. I'll make the sandwiches. Badly. With love."],["ZOO","#ffd34d","The zoo. The penguins remember you."],["ARCADE","#ff5c93","The arcade. Loser buys dessert. It'll be me."]]},
+ clouds:{k:"mash",n:"MAKE A WISH",intro:["Bonus round! I found a dandelion. 🌼","Tap fast to blow every seed into the sky. Make a wish."],win:"Every seed flew. Whatever you wished for, I'm on it.",goal:24},
+ manjaros:{k:"simon",n:"REMEMBER THE ORDER",intro:["Bonus round! The waiter flashes the order once. 🍕","Watch it, then tap the food back in the same order."],win:"Order perfect. The waiter is in love with you. Unlucky, he's too late.",sk:"food"},
+ jais:{k:"photo",n:"SUNRISE SHOT",intro:["Bonus round! Get the perfect sunrise photo. 📷","Tap when the sun is inside the frame. Three good shots."],win:"Three perfect shots. I'm framing every one."},
+ penguins:{k:"race",n:"PENGUIN RACE",intro:["Bonus round! Penguin race. 🐧","Your penguin in pink, mine in blue. Tap as fast as you can."],win:"Your penguin won. Mine is sulking. He'll get over it."},
+ letters:{k:"whack",n:"POP THE HEARTS",intro:["Bonus round! Hearts are popping out of the envelopes. 💗","Tap ten before they hide again."],win:"Ten hearts caught. Keep them. They were always yours.",goal:10,holes:[[8,46],[24,38],[40,46],[56,38],[72,46]],sk:"env"},
+ paint:{k:"colour",n:"MATCH THE PAINT",intro:["Bonus round! Paint splat challenge. 🎨","Tap the splat that matches the colour on the brush. Get eight."],win:"Eight matches. Your eye for colour is ridiculous."},
+ stars:{k:"shoot",n:"CATCH SHOOTING STARS",intro:["Bonus round! Shooting stars. 🌠","Tap them before they fade. Six wishes."],win:"Six wishes. I spent all mine on you. Again."},
+ picchu:{k:"steer",n:"LLAMA RUN",intro:["Bonus round! The llama is hungry. 🦙","Tap left or right to steer him. Catch ten apples. Dodge the rocks."],win:"Ten apples. The llama officially likes you more than me.",goal:10,sk:"llama"},
+ karaoke:{k:"simon",n:"DUET",intro:["Bonus round! Duet time. 🎤","I sing the notes, you sing them back. Tap them in the same order."],win:"Perfect duet. We're going on tour. I'm on backing vocals.",sk:"notes"},
+ beach:{k:"memory",n:"SEASHELL PAIRS",intro:["Bonus round! The tide left seashells everywhere. 🐚","Flip them and find the matching pairs."],win:"Every shell matched. I'm keeping the pink one for you.",sk:"shell"},
+ cake:{k:"stack",n:"STACK THE CAKE",intro:["Bonus round! Technical challenge. 🎂","Tap to drop each layer right on top. Make it tall."],win:"Four tiers, perfectly stacked. Star baker. Obviously.",sk:"cake"}
+};
+var MGM=null,CHEER=["Nice one!","Yes, baby girl!","Too good. 😏","My queen. 👑","Unstoppable.","Show off. 💛","Look at you go!"];
+function mgSnap(){try{var sc=document.createElement("canvas");sc.width=240;sc.height=180;var sx=sc.getContext("2d");sx.imageSmoothingEnabled=true;sx.drawImage(C,0,0,240,180);return sc.toDataURL("image/jpeg",.82)}catch(x){return""}}
+function mgStart(){var e=EV.e,m=MGS[e.id];EV.g.img=EV.g.img||mgSnap();EV.st="mgintro";MGM={m:m,k:m.k,t0:performance.now(),lt:performance.now(),sc:0};hideMenu();sfx("fanfare");say(m.intro);
+ later(m.intro.length*2500+300,function(){EV.st="mg";MGM.t0=MGM.lt=performance.now();mgInit()})}
+function mgDone(ms){MGM.over=1;later(ms,function(){mgWin()})}
+function mgWin(line){if(EV.st!=="mg")return;EV.st="mgwin";sfx("love");burst(16,40,30);say(line||MGM.m.win);later(3400,function(){EV.g.mgDone=1;EV.st="play";serFinish()})}
+function cheer(){if(MGM.sc%3===0)say(pick(CHEER))}
+function oops(){tone(170,.14,0,"square",.04)}
+function ding(n){tone(620+(n||0)*45,.09,0,"triangle",.05)}
+function hud(s,y,c){var w=ptW(s);y=y==null?1:y;R(40-Math.floor(w/2)-2,y,w+4,7,"#ffffffdd");ptxt(s,40-Math.floor(w/2),y+1,c||"#c74b78")}
+function shade(a){X.fillStyle="rgba(25,12,35,"+(a||.4)+")";X.fillRect(0,0,80,60)}
+function near(p,x,y,r){return Math.hypot(p.x-x,p.y-y)<r}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),k=a[i];a[i]=a[j];a[j]=k}return a}
+function mgTitle(t){var m=MGM.m,el=t-MGM.t0,words=m.n.split(" "),lines=[],cur="";words.forEach(function(w){var n=cur?cur+" "+w:w;if(ptW(n)>72){lines.push(cur);cur=w}else cur=n});lines.push(cur);
+ shade(.35);var y=18-lines.length*4;R(10,y-10,60,lines.length*8+16,"#fff6ee");R(10,y-10,60,1,"#ffd34d");R(10,y+lines.length*8+5,60,1,"#ffd34d");
+ ptxt("BONUS GAME",40-Math.floor(ptW("BONUS GAME")/2),y-7,Math.floor(t/250)%2?"#ff5c93":"#c74b78");lines.forEach(function(l,i){ptxt(l,40-Math.floor(ptW(l)/2),y+2+i*7,"#3d2340")})}
+function mgInit(){var m=MGM.m,t=performance.now();
+ ({whack:function(){MGM.cur=null;MGM.next=t+400;MGM.last=-1},
+   pour:function(){MGM.r=0;MGM.lv=0;MGM.stop=0;MGM.tg=.55+Math.random()*.25},
+   shell:function(){MGM.win=0;shellRound()},
+   stack:function(){var v=EV.g.v||{};MGM.pcs=m.sk==="snowman"?[{w:22,h:9,c:"#f4f8ff"},{w:16,h:8,c:"#f4f8ff"},{w:12,h:7,c:"#f4f8ff"},{w:10,h:5,c:"#1f1f26",hat:1}]:[{w:30,h:7,c:v.sponge||"#f2dca8"},{w:24,h:7,c:v.sponge||"#f2dca8"},{w:18,h:7,c:v.sponge||"#f2dca8"},{w:6,h:5,c:"#e8283a",cherry:1}];
+     MGM.fr=v.frost||"#ffb3c7";MGM.placed=[{x:25,w:30,h:2,base:1}];MGM.i=0;MGM.mx=6;MGM.dir=1;MGM.fall=null},
+   steer:function(){MGM.px=40;MGM.tx=40;MGM.it=[];MGM.next=t+300;MGM.wob=0},
+   memory:function(){MGM.cards=shuffle([0,0,1,1,2,2,3,3]).map(function(v){return{v:v,open:0,done:0}});MGM.op=[];MGM.lock=0},
+   rockets:function(){MGM.rk=[];MGM.next=t+200;EV.g.fw=[]},
+   wheel:function(){MGM.a=0;MGM.w=.0008;MGM.ph="idle"},
+   mash:function(){MGM.n=0},
+   simon:function(){MGM.len=3;MGM.rd=0;simonNew()},
+   photo:function(){MGM.ph=0;MGM.flash=0},
+   race:function(){MGM.me=6;MGM.him=6;MGM.go=t},
+   colour:function(){colourRound()},
+   shoot:function(){MGM.ss=[];MGM.next=t+300}})[MGM.k]()}
+/* ---- helpers per game ---- */
+function shellRound(){MGM.slot=[0,1,2];MGM.b=Math.floor(Math.random()*3);MGM.ph="show";MGM.pt=performance.now();MGM.sw=[];for(var i=0;i<5+MGM.win*2;i++){var a=Math.floor(Math.random()*3),b=(a+1+Math.floor(Math.random()*2))%3;MGM.sw.push([a,b])}MGM.si=0;MGM.pick=-1}
+function simonNew(){MGM.seq=[];for(var i=0;i<MGM.len;i++)MGM.seq.push(Math.floor(Math.random()*4));simonShow()}
+function simonShow(){MGM.ph="show";MGM.pt=performance.now()+500;MGM.inp=0;MGM.lit=-1}
+var PADS=[[8,12],[42,12],[8,34],[42,34]],MGFOOD=["#ff8a5a","#ff8fb1","#ffd34d","#8a4a2a"],NOTEC=["#ff5c93","#ffd34d","#7fe0c8","#9ad0ff"],NOTEF=[523,659,784,1047];
+var PAL=[["#ff5c93","PINK"],["#ffd34d","GOLD"],["#5ac8e8","BLUE"],["#7ac86a","GREEN"],["#b07ae8","LILAC"],["#ff8a3a","ORANGE"]];
+function colourRound(){var c=shuffle(PAL.slice()).slice(0,3);MGM.splat=c;MGM.want=Math.floor(Math.random()*3);MGM.sh=0}
+/* ---- taps ---- */
+function mgTap(p){var m=MGM.m,t=performance.now();if(MGM.over)return;
+ if(MGM.k==="whack"){var c=MGM.cur;if(c&&!c.hit){var h=m.holes[c.h];if(near(p,h[0],h[1]-5,9)){c.hit=t;MGM.sc++;ding(MGM.sc);for(var i=0;i<8;i++)parts.push({k:"s",x:h[0],y:h[1]-5,vx:Math.random()*.8-.4,vy:Math.random()*.8-.5,life:22,c:m.sk==="doodi"?"#fff":"#ff8fb1"});
+   if(MGM.sc>=m.goal)mgDone(500);else cheer()}}return}
+ if(MGM.k==="pour"){if(MGM.stop)return;MGM.stop=t;var d=Math.abs(MGM.lv-MGM.tg);
+   if(d<.07){MGM.res=d<.035?2:1;ding(4);say(MGM.res===2?"Perfect pour! Right on the line.":"Close enough. I'll drink it happily.");later(1800,function(){MGM.r++;if(MGM.r>=m.rounds.length)mgWin();else{MGM.lv=0;MGM.stop=0;MGM.tg=.5+Math.random()*.3}})}
+   else{MGM.res=0;oops();say(MGM.lv<MGM.tg?"Too little! Keep pouring next time.":"Too much! Again.");later(1600,function(){MGM.lv=0;MGM.stop=0})}return}
+ if(MGM.k==="shell"){if(MGM.ph!=="pick")return;var SX=[16,36,56],best=-1;for(var i=0;i<3;i++){if(Math.abs(p.x-(SX[MGM.slot[i]]+5))<8&&p.y>28&&p.y<52)best=i}if(best<0)return;MGM.pick=best;MGM.ph="reveal";MGM.pt=t;
+   if(best===MGM.b){MGM.win++;ding(5);say(MGM.win>=2?"Got it again!":"You found it! One more.");if(MGM.win>=2)mgDone(1600);else later(2000,shellRound)}else{oops();say("So close. It was this one. Again!");later(2200,shellRound)}return}
+ if(MGM.k==="stack"){if(MGM.fall)return;var pc=MGM.pcs[MGM.i],top=MGM.placed[MGM.placed.length-1],cm=MGM.mx+pc.w/2,ct=top.x+top.w/2;
+   if(Math.abs(cm-ct)<=Math.max(3,top.w/2-1)){MGM.placed.push({x:MGM.mx,w:pc.w,h:pc.h,c:pc.c,hat:pc.hat,cherry:pc.cherry});MGM.i++;ding(MGM.i*2);tone(140,.08,0,"square",.05);
+     if(MGM.i>=MGM.pcs.length)mgDone(700);else{MGM.mx=4;MGM.dir=1;if(MGM.i===2)say(pick(CHEER))}}
+   else{MGM.fall={x:MGM.mx,y:stackTop()-14,t:t,pc:pc};oops();say("Whoops! Again.");MGM.mx=4}return}
+ if(MGM.k==="steer"){MGM.tx=Math.max(8,Math.min(72,p.x));return}
+ if(MGM.k==="memory"){if(MGM.lock)return;MGM.cards.forEach(function(c,i){var x=6+(i%4)*18,y=12+Math.floor(i/4)*22;if(c.open||c.done)return;if(p.x>=x-1&&p.x<=x+15&&p.y>=y-1&&p.y<=y+19){c.open=1;MGM.op.push(i);tone(500,.05,0,"triangle",.04);
+   if(MGM.op.length===2){var a=MGM.cards[MGM.op[0]],b=MGM.cards[MGM.op[1]];MGM.lock=1;if(a.v===b.v){later(350,function(){a.done=b.done=1;MGM.op=[];MGM.lock=0;MGM.sc++;ding(MGM.sc*2);if(MGM.cards.every(function(c){return c.done}))mgDone(500);else cheer()})}
+   else later(800,function(){a.open=b.open=0;MGM.op=[];MGM.lock=0})}}});return}
+ if(MGM.k==="rockets"){MGM.rk.forEach(function(r){if(r.dead)return;if(near(p,r.x,r.y,8)){r.dead=1;MGM.sc++;var c=pick(["#ff5c93","#ffd34d","#7fe0c8","#9ad0ff","#c9b6ff"]);for(var i=0;i<26;i++){var a=i/26*6.283,sp=.3+Math.random()*.35;EV.g.fw.push({x:r.x,y:r.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:55,c:c})}tone(90,.3,0,"sawtooth",.05);ding(MGM.sc);if(MGM.sc>=m.goal)mgDone(1200);else cheer()}});return}
+ if(MGM.k==="wheel"){if(MGM.ph==="idle"){MGM.ph="spin";MGM.w=.022;sfx("tap")}else if(MGM.ph==="spin"){MGM.ph="stop";sfx("tap")}return}
+ if(MGM.k==="mash"){if(MGM.n>=m.goal)return;MGM.n++;tone(700+MGM.n*20,.04,0,"sine",.04);for(var i=0;i<3;i++)parts.push({k:"s",x:40+Math.random()*4-2,y:24+Math.random()*4,vx:.2+Math.random()*.5,vy:-.3-Math.random()*.4,life:70,c:"#fff"});if(MGM.n===12)say("Halfway! Keep blowing!");if(MGM.n>=m.goal)mgDone(900);return}
+ if(MGM.k==="simon"){if(MGM.ph!=="input")return;var hit=-1;PADS.forEach(function(q,i){if(p.x>=q[0]&&p.x<=q[0]+30&&p.y>=q[1]&&p.y<=q[1]+18)hit=i});if(hit<0)return;MGM.lit=hit;MGM.lt2=t;tone(NOTEF[hit],.18,0,m.sk==="notes"?"sine":"triangle",.06);
+   if(hit===MGM.seq[MGM.inp]){MGM.inp++;if(MGM.inp>=MGM.seq.length){MGM.rd++;MGM.ph="ok";if(MGM.rd>=3)mgDone(700);else{say(pick(CHEER)+" Longer one now.");MGM.len++;later(1500,simonNew)}}}
+   else{MGM.ph="bad";oops();say("Oops, not quite. Watch again!");later(1500,simonShow)}return}
+ if(MGM.k==="photo"){var sx=MGM.sx;MGM.flash=t;if(Math.abs(sx-40)<5){MGM.ph++;sfx("star");say(MGM.ph>=3?"Got it! That one's the one.":pick(["Got it! 📸","Beautiful. Another one.","So good. One more."]));if(MGM.ph>=3)mgDone(1200)}else{oops();say(sx<40?"Too early! Wait for it.":"Too late! Next time.")}return}
+ if(MGM.k==="race"){if(MGM.done)return;MGM.me+=2.2;tone(500+Math.random()*80,.03,0,"square",.03);for(var i=0;i<2;i++)parts.push({k:"s",x:MGM.me,y:48,vx:-.4-Math.random()*.3,vy:-.1,life:14,c:"#fff"});if(MGM.me>=68){MGM.done=1;sfx("fanfare");mgDone(600)}return}
+ if(MGM.k==="colour"){var X0=[10,32,54];for(var i=0;i<3;i++)if(near(p,X0[i]+7,40,9)){if(i===MGM.want){MGM.sc++;ding(MGM.sc);burst(5,X0[i]+7,38);if(MGM.sc>=8)mgDone(500);else{cheer();colourRound()}}else{oops();MGM.sh=t}}return}
+ if(MGM.k==="shoot"){MGM.ss.forEach(function(s){if(s.got)return;if(near(p,s.x,s.y,8)){s.got=t;MGM.sc++;ding(MGM.sc*2);for(var i=0;i<10;i++)parts.push({k:"s",x:s.x,y:s.y,vx:Math.random()*.8-.4,vy:Math.random()*.8-.4,life:30,c:"#ffd34d"});if(MGM.sc>=6)mgDone(700);else cheer()}});return}}
+function stackTop(){var y=52;MGM.placed.forEach(function(q){y-=q.h});return y}
+/* ---- drawing ---- */
+function mgDraw(t){var m=MGM.m,dt=Math.min(50,t-MGM.lt);MGM.lt=t;if(EV.st==="mgintro"){mgTitle(t);return}var live=EV.st==="mg";
+ if(MGM.k==="whack"){if(live&&!MGM.cur&&t>MGM.next){var h;do{h=Math.floor(Math.random()*m.holes.length)}while(h===MGM.last&&m.holes.length>1);MGM.last=h;MGM.cur={h:h,t:t,d:Math.max(800,1300-MGM.sc*50)}}
+   var c=MGM.cur;if(c&&((c.hit&&t-c.hit>320)||(!c.hit&&t-c.t>c.d))){MGM.cur=null;MGM.next=t+200+Math.random()*350}
+   m.holes.forEach(function(q,i){var up=0;if(c&&c.h===i){var e=t-c.t;up=c.hit?Math.max(0,1-(t-c.hit)/320):Math.min(1,e/160,(c.d-e)/160)}
+    if(m.sk==="doodi"){var x=q[0]-4,y=q[1]-9*up+2;if(up>0){R(x,y,9,3,"#1a1a1a");R(x,y+3,9,4,K.skin);R(x+2,y+4,1,1,"#111");R(x+6,y+4,1,1,"#111");R(x,y+6,9,4,K.beard);R(x+3,y+7,3,1,"#5a1220");if(c.hit){R(x+1,y+2,5,4,"#fff");R(x,y+3,2,2,"#fff");R(x+5,y+1,2,2,"#f4f8ff")}}
+      R(q[0]-8,q[1],17,8,"#f4f8ff");R(q[0]-7,q[1]-1,15,1,"#f4f8ff");R(q[0]-8,q[1]+7,17,1,"#cfdcf0");R(q[0]-4,q[1]+2,1,1,"#dfe8f8");R(q[0]+3,q[1]+4,1,1,"#dfe8f8")}
+    else{if(up>0)heart(q[0]-2,q[1]-3-7*up,c&&c.hit?"#ffd34d":"#ff5c93");R(q[0]-6,q[1],13,8,"#fff6ee");R(q[0]-6,q[1],13,1,"#e0567a");R(q[0]-5,q[1]+1,1,1,"#e8c8d0");R(q[0]+5,q[1]+1,1,1,"#e8c8d0");R(q[0]-4,q[1]+2,9,1,"#f0dce2");R(q[0]-1,q[1]+3,3,2,"#ff8fb1")}});
+   hud(MGM.sc+"/"+m.goal);return}
+ if(MGM.k==="pour"){var rd=m.rounds[Math.min(MGM.r,m.rounds.length-1)],mc=(EV.g.v&&EV.g.v.mug)||"#e8e0d8";if(live&&!MGM.stop){MGM.lv+=dt*.00026;if(MGM.lv>=1.04){MGM.stop=t;MGM.res=0;oops();say("It overflowed! Again.");later(1400,function(){MGM.lv=0;MGM.stop=0})}}
+   shade(.2);R(26,18,28,34,mc);R(54,24,6,3,mc);R(57,24,3,14,mc);R(54,35,6,3,mc);R(29,20,22,30,"#3a2a28");var lv=Math.min(1,MGM.lv),h=Math.round(30*lv);if(h>0)R(29,50-h,22,h,rd[1]);if(lv>0&&h>1)R(29,50-h,22,1,"#ffffff55");
+   if(!MGM.stop&&live){R(39,6,3,44-h,rd[1]);R(36,2,9,5,"#c8c8d0");R(37,2,7,1,"#e8e8f0")}
+   var ty=50-Math.round(30*MGM.tg);R(25,ty,30,1,"#ffd34d");R(22,ty-1,3,3,"#ffd34d");R(55,ty-1,3,3,"#ffd34d");if(MGM.lv>=1)for(var i=0;i<4;i++)R(26+Math.random()*28,18+Math.random()*4,1,1,rd[1]);
+   hud(rd[0]+" "+(Math.min(MGM.r+1,3))+"/3");return}
+ if(MGM.k==="shell"){var SX=[16,36,56],pos=[0,0,0],lift=[0,0,0],e=t-MGM.pt;
+   if(MGM.ph==="show"){if(e>400&&e<1700)lift[MGM.b]=Math.min(1,(e-400)/200,(1700-e)/200);if(e>2000){MGM.ph="mix";MGM.pt=t}}
+   for(var i=0;i<3;i++)pos[i]=SX[MGM.slot[i]];
+   if(MGM.ph==="mix"){var spd=Math.max(260,430-MGM.win*80),sw=MGM.sw[MGM.si],q=Math.min(1,(t-MGM.pt)/spd);if(sw){for(var i=0;i<3;i++){if(MGM.slot[i]===sw[0]){pos[i]=SX[sw[0]]+(SX[sw[1]]-SX[sw[0]])*q;lift[i]=-.3*Math.sin(q*Math.PI)}else if(MGM.slot[i]===sw[1]){pos[i]=SX[sw[1]]+(SX[sw[0]]-SX[sw[1]])*q;lift[i]=.3*Math.sin(q*Math.PI)}}
+     if(q>=1){for(var i=0;i<3;i++){if(MGM.slot[i]===sw[0])MGM.slot[i]=sw[1];else if(MGM.slot[i]===sw[1])MGM.slot[i]=sw[0]}MGM.si++;MGM.pt=t;if(MGM.si===1)tone(400,.05,0,"triangle",.03)}}else{MGM.ph="pick";say("Where's my beret? Tap a cup.")}}
+   if(MGM.ph==="reveal"){lift[MGM.pick]=Math.min(1,(t-MGM.pt)/200);if(MGM.pick!==MGM.b&&t-MGM.pt>700)lift[MGM.b]=Math.min(1,(t-MGM.pt-700)/200)}
+   R(4,48,72,3,"#8a5a3a");R(4,47,72,1,"#c7a27a");
+   for(var i=0;i<3;i++){if(i===MGM.b){var bx=pos[i];R(bx+1,44,8,3,"#c8202f");R(bx+3,43,4,1,"#c8202f");R(bx+4,42,2,1,"#3a1a1a")}}
+   for(var i=0;i<3;i++){var x=pos[i],y=36-lift[i]*10;R(x,y+1,10,10,"#e8d8c0");R(x+1,y,8,1,"#e8d8c0");R(x+1,y+1,2,9,"#fff6ee");R(x-1,y+10,12,1,"#c8b8a0");R(x+3,y+3,4,1,"#d8283a");R(x+3,y+6,4,1,"#d8283a")}
+   if(MGM.ph==="pick"&&Math.floor(t/400)%2)for(var i=0;i<3;i++)R(pos[i]+4,32,2,2,"#fff");hud("FOUND "+MGM.win+"/2");return}
+ if(MGM.k==="stack"){var pc=MGM.pcs[MGM.i],ty=stackTop();if(live&&pc){var sp=(.03+MGM.i*.008)*dt;MGM.mx+=MGM.dir*sp;if(MGM.mx>78-pc.w){MGM.mx=78-pc.w;MGM.dir=-1}if(MGM.mx<2){MGM.mx=2;MGM.dir=1}}
+   if(m.sk==="cake"){R(18,52,44,2,"#fff");R(16,54,48,2,"#d8d8e0")}else{R(0,52,80,8,"#f4f8ff")}
+   var y=52;MGM.placed.forEach(function(q){y-=q.h;stackPiece(q,q.x,y)});
+   if(pc&&live)stackPiece(pc,MGM.mx,ty-pc.h-10);
+   if(MGM.fall){var f=MGM.fall,e=t-f.t;stackPiece(f.pc,f.x+e*.02,f.y+e*e*.00012);if(e>900)MGM.fall=null}
+   if(pc&&live){R(MGM.mx+pc.w/2,ty-9,1,6,"#ffffff66")}hud(MGM.i+"/"+MGM.pcs.length);return}
+ if(MGM.k==="steer"){if(live){var d=MGM.tx-MGM.px;MGM.px+=Math.sign(d)*Math.min(Math.abs(d),dt*.07);if(t>MGM.next){MGM.next=t+560+Math.random()*260;MGM.it.push({x:6+Math.random()*68,y:-3,v:.018+Math.random()*.01+MGM.sc*.0008,bad:Math.random()<.3})}}
+   MGM.it=MGM.it.filter(function(it){if(live)it.y+=it.v*dt;if(live&&!it.got&&it.y>=43&&it.y<=50&&Math.abs(it.x-MGM.px)<7){it.got=1;if(it.bad){MGM.sc=Math.max(0,MGM.sc-1);MGM.wob=t;oops()}else{MGM.sc++;ding(MGM.sc);cheer();if(MGM.sc>=m.goal)mgDone(400)}return false}
+    var x=it.x,y=it.y;if(m.sk==="bowl"){if(it.bad){R(x-2,y-2,5,5,"#4a2a18");R(x-1,y-1,1,1,"#2a1a10");R(x+1,y+1,1,1,"#2a1a10")}else{var gc=["#ff5c93","#7fe0c8","#ffd34d","#b07ae8"][Math.floor(x)%4];R(x-1,y-2,3,1,gc);R(x-2,y-1,5,3,gc);R(x-1,y-1,1,1,"#ffffff88")}}
+    else if(m.sk==="skate"){if(it.bad){R(x,y-3,1,1,"#ff8a3a");R(x-1,y-2,3,2,"#ff8a3a");R(x-1,y-1,3,1,"#fff");R(x-2,y,5,1,"#ff8a3a")}else heart(x-2,y-2,"#ff5c93")}
+    else{if(it.bad){R(x-2,y-1,5,3,"#8a8a90");R(x-1,y-2,3,1,"#a8a8b0")}else{R(x-1,y-1,3,3,"#d8283a");R(x,y-2,1,1,"#4a8a3a");R(x+1,y-3,1,1,"#4a8a3a");R(x-1,y-1,1,1,"#ff8a8a")}}
+    return y<62});
+   var px=Math.round(MGM.px),wb=t-MGM.wob<400?Math.round(Math.sin(t/40)):0;px+=wb;
+   if(m.sk==="bowl"){R(px-7,48,14,2,"#ff8fb1");R(px-6,50,12,2,"#ff8fb1");R(px-4,52,8,1,"#e0567a");R(px-7,48,14,1,"#ffc6da")}
+   else if(m.sk==="skate"){var F=herFit();R(px-3,35,6,6,F.scarf);R(px-2,37,4,3,K.hskin);R(px-1,38,1,1,"#111");R(px+1,38,1,1,"#111");R(px-3,41,6,6,F.top);R(px-2,47,2,3,F.bot);R(px+1,47,2,3,F.bot);R(px-3,50,3,1,"#e8e8f0");R(px+1,50,3,1,"#e8e8f0");R(px-5,42,2,3,F.top);R(px+3,42,2,3,F.top)}
+   else{var lb=Math.floor(t/150)%2;R(px-5,44,9,5,"#f4eadc");R(px+2,38,3,7,"#f4eadc");R(px+2,37,5,2,"#f4eadc");R(px+5,38,1,1,"#111");R(px+2,36,1,1,"#f4eadc");R(px-4,49,1,3+lb,"#c8b8a8");R(px+2,49,1,4-lb,"#c8b8a8");R(px-1,45,3,3,"#ff5c93")}
+   hud(MGM.sc+"/"+m.goal);return}
+ if(MGM.k==="memory"){shade(.3);MGM.cards.forEach(function(c,i){var x=6+(i%4)*18,y=12+Math.floor(i/4)*22;if(c.done&&Math.floor(t/150)%2===0&&t%1000<0)return;
+   if(!c.open&&!c.done){R(x,y,14,18,"#c74b78");R(x+1,y+1,12,16,"#e0567a");heart(x+5,y+7,"#ffc6da");return}
+   R(x,y,14,18,c.done?"#fff6c8":"#fff6ee");R(x,y,14,1,"#ffffff");memFace(m.sk,c.v,x+7,y+9)});hud("PAIRS "+MGM.sc+"/4");return}
+ if(MGM.k==="rockets"){if(live&&t>MGM.next&&MGM.rk.filter(function(r){return!r.dead}).length<3){MGM.next=t+700+Math.random()*500;MGM.rk.push({x:10+Math.random()*60,y:58,top:10+Math.random()*16,t:t})}
+   MGM.rk.forEach(function(r){if(r.dead)return;if(r.y>r.top)r.y-=dt*.03;else{r.hang=r.hang||t;if(t-r.hang>1300){r.dead=1;for(var i=0;i<5;i++)EV.g.fw.push({x:r.x,y:r.y,vx:Math.random()*.2-.1,vy:.1,l:20,c:"#888"})}}
+    R(r.x,r.y,1,3,"#ffd34d");R(r.x,r.y-1,1,1,"#fff");if(Math.random()<.6)parts.push({k:"s",x:r.x,y:r.y+3,vx:Math.random()*.2-.1,vy:.2,life:10,c:"#ffb060"});if(r.hang&&Math.floor(t/150)%2){R(r.x-2,r.y,1,1,"#fff");R(r.x+2,r.y,1,1,"#fff")}});
+   MGM.rk=MGM.rk.filter(function(r){return!r.dead});nyeDraw();hud(MGM.sc+"/"+m.goal);return}
+ if(MGM.k==="wheel"){if(MGM.ph==="stop"){MGM.w=Math.max(0,MGM.w-dt*.000012);if(MGM.w===0&&live){MGM.ph="done";var sg=m.segs[wheelSeg()];sfx("fanfare");EV.g.ans=EV.g.ans||[];EV.g.ans.push("🎡 First date of 2027: "+sg[0].charAt(0)+sg[0].slice(1).toLowerCase());say(sg[2]);later(3400,function(){mgWin("It's a date. 💛 No take backs.")})}}
+   MGM.a+=MGM.w*dt;var n=m.segs.length,cx=40,cy=33,r=20;shade(.25);
+   m.segs.forEach(function(s,i){X.fillStyle=s[1];X.beginPath();X.moveTo(cx,cy);X.arc(cx,cy,r,MGM.a+i*6.283/n,MGM.a+(i+1)*6.283/n);X.closePath();X.fill();var ma=MGM.a+(i+.5)*6.283/n;R(cx+Math.cos(ma)*14-1,cy+Math.sin(ma)*14-1,2,2,"#ffffffaa")});
+   X.strokeStyle="#fff6ee";X.lineWidth=1;X.beginPath();X.arc(cx,cy,r,0,7);X.stroke();R(cx-2,cy-2,4,4,"#fff6ee");R(cx-1,9,3,1,"#fff");R(cx,10,1,3,"#fff");
+   var cur=m.segs[wheelSeg()];hud(MGM.ph==="idle"?"TAP TO SPIN":MGM.ph==="spin"?"TAP TO STOP":cur[0],1,MGM.ph==="done"?"#c74b78":"#3d2340");return}
+ if(MGM.k==="mash"){var left=m.goal-MGM.n;R(40,26,1,26,"#3f8a3a");R(41,40,3,1,"#3f8a3a");R(43,38,1,2,"#4a9a44");
+   for(var i=0;i<left;i++){var a=i/m.goal*6.283+t/3000,rr=3+(i%3);R(40+Math.cos(a)*rr,25+Math.sin(a)*rr,1,1,"#fff")}R(39,24,3,3,"#d8c8a0");
+   R(20,54,40,3,"#ffffff66");R(20,54,Math.round(40*MGM.n/m.goal),3,"#ff8fb1");if(live&&MGM.n<m.goal)hud(Math.floor(t/300)%2?"TAP TAP TAP":"BLOW!");return}
+ if(MGM.k==="simon"){shade(.35);var food=m.sk==="food";if(MGM.ph==="show"){var e=t-MGM.pt,k=Math.floor(e/650),inn=e%650<450;if(e<0){MGM.lit=-1}else if(k<MGM.seq.length){var nl=inn?MGM.seq[k]:-1;if(nl!==MGM.lit&&nl>=0)tone(NOTEF[nl],.25,0,food?"triangle":"sine",.06);MGM.lit=nl}else{MGM.ph="input";MGM.lit=-1}}
+   PADS.forEach(function(q,i){var on=MGM.lit===i&&(MGM.ph==="show"||t-MGM.lt2<250),c=food?MGFOOD[i]:NOTEC[i];R(q[0],q[1],30,18,on?"#fff6ee":"#2a1a30");R(q[0]+1,q[1]+1,28,16,on?c:"#3a2a40");padIcon(food,i,q[0]+15,q[1]+9,on?"#fff":c)});
+   hud(MGM.ph==="show"?"WATCH":MGM.ph==="input"?"YOUR TURN "+MGM.inp+"/"+MGM.seq.length:"ROUND "+Math.min(MGM.rd+1,3)+"/3",1,"#3d2340");return}
+ if(MGM.k==="photo"){var gg=X.createLinearGradient(0,0,0,60);gg.addColorStop(0,"#5a3a7a");gg.addColorStop(.55,"#ff8a6a");gg.addColorStop(1,"#ffd08a");X.fillStyle=gg;X.fillRect(0,0,80,60);
+   var spd=.0012+MGM.ph*.0006;MGM.sp=(MGM.sp||0)+dt*spd;MGM.sx=40+32*Math.sin(MGM.sp);X.fillStyle="#fff2b0";X.beginPath();X.arc(MGM.sx,22,4,0,7);X.fill();X.fillStyle="rgba(255,242,176,.25)";X.beginPath();X.arc(MGM.sx,22,7,0,7);X.fill();
+   X.fillStyle="#6a3a4a";X.beginPath();X.moveTo(0,40);X.lineTo(14,28);X.lineTo(26,36);X.lineTo(40,26);X.lineTo(54,34);X.lineTo(66,28);X.lineTo(80,36);X.lineTo(80,60);X.lineTo(0,60);X.fill();X.fillStyle="#4a2a3a";X.beginPath();X.moveTo(0,50);X.lineTo(24,40);X.lineTo(50,48);X.lineTo(80,42);X.lineTo(80,60);X.lineTo(0,60);X.fill();
+   var fc=Math.abs(MGM.sx-40)<5?"#7fe0c8":"#fff";[[33,15],[45,15],[33,28],[45,28]].forEach(function(q,i){R(q[0],q[1],3,1,fc);R(q[0]+(i%2?2:0),q[1]+(i<2?0:-2),1,3,fc)});
+   if(MGM.flash&&t-MGM.flash<250){X.fillStyle="rgba(255,255,255,"+(1-(t-MGM.flash)/250)+")";X.fillRect(0,0,80,60)}hud("SHOTS "+Math.min(MGM.ph,3)+"/3");return}
+ if(MGM.k==="race"){if(live&&!MGM.done){var sp=MGM.him<MGM.me+8?.0075:.0035;MGM.him+=dt*sp;if(MGM.him>=68){MGM.done=1;oops();say("My penguin cheated. Rematch!");later(1600,function(){MGM.me=6;MGM.him=6;MGM.done=0})}}
+   R(0,24,80,30,"#e8f6ff");R(0,24,80,1,"#ffffff");R(0,39,80,1,"#c8e0f0");R(72,24,2,30,"#1e2430");for(var i=0;i<10;i++)R(72+(i%2),24+i*3,1,3,"#fff");
+   [[MGM.him,28,"#5a9ad8"],[MGM.me,43,"#ff5c93"]].forEach(function(q){var x=Math.round(q[0]),y=q[1];R(x-4,y+3,8,4,"#1e2430");R(x-3,y+4,5,3,"#f4f4f4");R(x+4,y+3,3,3,"#1e2430");R(x+6,y+4,2,1,"#f08a2a");R(x+5,y+3,1,1,"#fff");R(x+3,y+2,2,2,q[2]);R(x-6,y+5,2,1,"#1e2430")});
+   hud(live?(Math.floor(t/300)%2?"TAP TAP TAP":"GO GO GO"):"",1);return}
+ if(MGM.k==="colour"){var c=MGM.splat[MGM.want][0];R(34,6,12,4,"#8a5a3a");R(46,5,4,6,"#c8c8d0");R(50,6,6,4,c);R(55,7,2,2,c);
+   var X0=[10,32,54],sh=t-MGM.sh<300?Math.round(Math.sin(t/30)):0;MGM.splat.forEach(function(s,i){var x=X0[i]+7+sh,y=40;X.fillStyle=s[0];X.beginPath();X.arc(x,y,6,0,7);X.fill();[[-7,-3],[7,2],[-4,6],[5,-6],[0,-8]].forEach(function(d,j){R(x+d[0],y+d[1],j%2+1,j%2+1,s[0])})});
+   hud(MGM.sc+"/8");return}
+ if(MGM.k==="shoot"){if(live&&t>MGM.next&&MGM.ss.filter(function(s){return!s.got}).length<2){MGM.next=t+900+Math.random()*700;MGM.ss.push({x:30+Math.random()*48,y:2+Math.random()*14,t:t,vx:-.028-Math.random()*.01,vy:.013})}
+   MGM.ss=MGM.ss.filter(function(s){var e=t-s.t;if(s.got)return t-s.got<300;if(live){s.x+=s.vx*dt;s.y+=s.vy*dt}for(var i=1;i<7;i++){X.globalAlpha=(7-i)/9;R(s.x-s.vx*i*40,s.y-s.vy*i*40,1,1,"#fff6c8")}X.globalAlpha=1;R(s.x-1,s.y,3,1,"#fff");R(s.x,s.y-1,1,3,"#fff");R(s.x,s.y,1,1,"#ffd34d");return e<2400&&s.x>-4});
+   hud(MGM.sc+"/6");return}}
+function wheelSeg(){var n=MGM.m.segs.length,a=((-Math.PI/2-MGM.a)%6.283+6.283*4)%6.283;return Math.floor(a/(6.283/n))%n}
+function pxEll(x,y,w,h,c){x=Math.round(x);y=Math.round(y);for(var j=0;j<h;j++){var dy=(j+.5-h/2)/(h/2),hw=Math.round(w/2*Math.sqrt(Math.max(0,1-dy*dy)));R(x+Math.floor(w/2)-hw,y+j,hw*2,1,c)}}
+function stackPiece(q,x,y){if(q.base)return;var m=MGM.m;
+ if(m.sk==="snowman"){if(q.hat){R(x-2,y+q.h-1,q.w+4,1,"#1f1f26");R(x,y,q.w,q.h-1,"#1f1f26");R(x,y+q.h-2,q.w,1,"#c8202f");return}pxEll(x,y,q.w,q.h,"#f4f8ff");pxEll(x+3,y+q.h/2,q.w-4,Math.ceil(q.h/2)-1,"#dfe8f8");
+  if(q.w===12){R(x+3,y+2,1,1,"#111");R(x+8,y+2,1,1,"#111");R(x+5,y+3,3,1,"#ff8a3a");R(x+4,y+5,4,1,"#3a2a2a")}else if(q.w===16){R(x+7,y+2,2,1,"#111");R(x+7,y+5,2,1,"#111");R(x,y+1,16,1,"#ff5c93")}return}
+ if(q.cherry){X.fillStyle=q.c;X.beginPath();X.arc(x+3,y+3,2.6,0,7);X.fill();R(x+3,y-1,1,2,"#4a8a3a");R(x+2,y+2,1,1,"#ffffff99");return}
+ R(x,y,q.w,q.h,q.c);R(x,y,q.w,2,MGM.fr);for(var i=1;i<q.w;i+=4)R(x+i,y+2,2,1,MGM.fr);R(x,y+q.h-1,q.w,1,"#00000018")}
+function memFace(sk,v,cx,cy){if(sk==="orn"){var c=["#ff5c93","#5ac8e8","#ffd34d","#7ac86a"][v];X.fillStyle=c;X.beginPath();X.arc(cx,cy+1,4.5,0,7);X.fill();R(cx-1,cy-5,3,2,"#c8a040");R(cx,cy-7,1,2,"#8a7040");R(cx-3,cy-1,2,2,"#ffffff99");
+  if(v===0)R(cx-4,cy+1,9,1,"#fff");if(v===1){R(cx-2,cy+3,1,1,"#fff");R(cx+2,cy-1,1,1,"#fff")}if(v===2)R(cx-4,cy,9,2,"#c8202f");if(v===3)heart(cx-2,cy-1,"#fff");return}
+ var c=["#ff9fc0","#f4e0c4","#9ad0ff","#c9b6ff"][v];if(v===0||v===2){X.fillStyle=c;X.beginPath();X.arc(cx,cy+2,5,Math.PI,0);X.fill();R(cx-5,cy+2,11,2,c);for(var i=-4;i<=4;i+=2)R(cx+i,cy-2,1,5,"#ffffff66");R(cx-1,cy+3,3,2,c)}
+ else{X.fillStyle=c;X.beginPath();X.ellipse(cx,cy,3,5,.4,0,7);X.fill();R(cx-1,cy-2,1,1,"#ffffffaa");R(cx,cy,1,1,"#00000033");R(cx+1,cy+2,1,1,"#00000033")}}
+function padIcon(food,i,cx,cy,c){if(!food){R(cx,cy-5,1,8,c);R(cx-3,cy+2,4,3,c);R(cx+1,cy-5,3,1,c);R(cx+3,cy-4,1,2,c);return}
+ if(i===0){X.fillStyle=c;X.beginPath();X.moveTo(cx-5,cy-4);X.lineTo(cx+5,cy-4);X.lineTo(cx,cy+5);X.fill();R(cx-1,cy-2,2,2,"#c8202f")}
+ else if(i===1){R(cx-3,cy-3,6,8,c);R(cx-4,cy-4,8,1,c);R(cx+1,cy-7,1,4,"#fff")}
+ else if(i===2){R(cx-4,cy,8,5,"#c8202f");for(var k=0;k<4;k++)R(cx-3+k*2,cy-4+(k%2),1,5,c)}
+ else{R(cx-4,cy-3,8,7,c);R(cx-4,cy-3,8,1,"#ffffff55");R(cx-2,cy,1,1,"#2a1208");R(cx+1,cy+2,1,1,"#2a1208")}}
+
+/* the memory box */
+function openBox(fin){var keys=SER.map(function(e){return e.id}).filter(function(id){return S.ser&&S.ser[id]&&id!=="finale"});
+ var h='<h3>📦 OUR MEMORY BOX · '+keys.length+' OF '+(SER.length-1)+'</h3><div class="mbgrid">'+keys.map(function(id){var m=S.ser[id];return'<button class="mbi" data-id="'+id+'"><img src="'+m.img+'" alt=""><b>'+m.e+' '+m.n+'</b><small>'+m.d.slice(8)+"."+m.d.slice(5,7)+"."+m.d.slice(0,4)+'</small></button>'}).join("")+'</div>';
+ if(!keys.length)h+='<p class="cap">Empty for now. Every event puts something in here.</p>';
+ if(fin)h+='<div class="paper long" style="margin-top:12px">Two months. Twenty little adventures. Snow in Middlesbrough, Paris, Christmas, New Year, a mountain in RAK, a beach under the moon, penguins, paint and very bad karaoke.<br><br>None of it was real, and all of it was true. Every one is something I want to do with you for real.<br><br>Thank you for letting me fill your days. I\'m not stopping.</div><div class="sig">Doodi 💛</div><button class="go" id="mk">Keep the box 💛</button>';
+ else h+='<button class="go soft" id="mk">Close</button>';
+ modal(h);[].forEach.call(document.querySelectorAll(".mbi"),function(b){b.onclick=function(){var m=S.ser[b.dataset.id];modal('<h3>'+m.e+' '+m.n.toUpperCase()+'</h3><div class="mbimg"><img src="'+m.img+'" alt=""></div><div class="paper long">'+m.t+'</div><div class="sig">Doodi 💛</div><button class="go soft" id="mk">Back to the box</button>');$("mk").onclick=function(){openBox(fin)}}});
+ $("mk").onclick=function(){closeModal();if(fin&&EV&&EV.kind==="ser")serFinish()}}
+
+$("mbB").onclick=function(){unlock();sfx("tap");openBox(false)};
+$("evB").onclick=function(e){e.stopPropagation();unlock();if(EV){if(Date.now()-evArm<2500){evArm=0;evEnd()}else{evArm=Date.now();$("evB").textContent="Tap again to end";setTimeout(function(){if(EV)$("evB").textContent="✕ End"},2500)}}else if(homeAvail())homeStart();else if(deepAvail())deepStart();else if(evAvail())evStart()};
+$("seB").onclick=function(e){e.stopPropagation();unlock();if(EV)return;if(serAvail()){sfx("tap");serStart();return}var d=her().date,nx=null;for(var i=0;i<SER.length;i++)if(SER[i].d>d){nx=SER[i];break}sfx("tap");say(nx?["All caught up. 💛","Next event: "+serWhen(nx.d)+". I'm already excited."]:["That was every event. All of them are in your memory box. 📦","I'll think of something new. I always do. 💛"])};
 requestAnimationFrame(loop);
 })();
 </script>
