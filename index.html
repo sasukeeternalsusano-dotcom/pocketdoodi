@@ -1358,6 +1358,9 @@ function xmasAvail(){var d=her().date;return d>="2026-12-25"&&d<="2026-12-30"&&!
    To move it, change NYE_START: hour*60 + minutes, so 20*60 = 8pm */
 var NYE_START=20*60;
 function nyeOpen(){var t=her();return t.date>"2026-12-31"||(t.date==="2026-12-31"&&t.h*60+t.m>=NYE_START)}
+/* one time only, the first time this version opens: the old version unlocked New Year a day early, so if she already played Two Skies or
+   the New Year event there, make them new again. Never runs after 31 December, so a countdown she played at midnight is safe */
+(function(){if(S.nyFix)return;S.nyFix=1;if(her().date<="2026-12-31"){S.nyeDone=0;if(S.ser&&S.ser.nye)delete S.ser.nye}store()})();
 var nyWait=!nyeOpen();setInterval(function(){if(nyWait&&nyeOpen()){nyWait=false;evBtn();if(!preStart&&!EV&&!FORT&&!talking&&!Q.length&&!S.sleep&&!badDay()){if(snudAvail())snudGreet();else if(nyeAvail())nyeGreet()}}},10000);
 /* the midnight countdown (the New Year's Eve event) appears at midnight her time */
 function midOpen(){var t=her();return t.date>"2026-12-31"}
@@ -2481,4 +2484,3 @@ requestAnimationFrame(loop);
 </script>
 </body>
 </html>
-    
