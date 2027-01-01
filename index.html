@@ -166,7 +166,7 @@ var L={
  playWin:["You found it. Lucky guess. ...Or you just know me.","Correct! How do you always know?","Right hand, right girl.","Got it! You're too good at reading me."],
  playLose:["Nope. Empty. Like my day without you.","Wrong hand! Again, but cuter.","Empty! Don't worry, I'm still yours.","Not that one. But I'll let you have my heart anyway."],
  playEnd:"Plot twist: both hands. Always both hands for you.",
- tired:"Battery at 3%. One more game would knock me out. Tuck me in first?",
+ tired:"Battery at 3%. But for you? Always one more game. 🥱",
  sleep:["Goodnight, my queen. Dream about me. It's only fair.","Lights off. Thinking about you. Same as lights on.","Tuck me in properly. ...Now a goodnight kiss. Those are the rules."],
  wake:["Morning already? Okay. Shower, then your messages. That's the rule.","I'm up. I'm up! ...Where's my squash?","You woke me up. Worth it. Always worth it."],
  need:{tummy:"My tummy is making noises. Pizza noises.",love:"I need a squash. Urgently. Medically.",fun:"I'm bored. Entertain me, baby girl.",energy:"Battery at 3%. Tuck me in?"},
@@ -208,12 +208,17 @@ function load(){try{var s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}ca
 function store(){var j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){memSave=j}}
 var S=load(),first=!S,away=0;
 if(!S)S={tummy:75,love:70,fun:70,energy:90,sleep:false,last:Date.now(),squash:0,pizza:0,games:0,notes:{},snd:true};
-else{away=(Date.now()-(S.last||Date.now()))/36e5;decay(Math.min(Math.max(away,0),72))}
+else{away=(Date.now()-(S.last||Date.now()))/36e5;var _e=S.energy;decay(Math.min(Math.max(away,0),72));
+ /* he sleeps while the page is closed, so time away always recharges him: full again after 4 hours */
+ S.energy=clamp(_e+25*Math.max(away,0))}
 if(!first&&typeof S.days!=="number"){var _t=her().date;S.days=Object.keys(S.notes||{}).filter(function(d){return d!==_t}).length}
 ["gifts","wishes","days"].forEach(function(k){if(typeof S[k]!=="number")S[k]=0});
 if(!S.coupons)S.coupons=[];
-function decay(h){
- if(S.sleep){S.tummy=clamp(S.tummy-3*h);S.love=clamp(S.love-3*h);S.fun=clamp(S.fun-2*h);S.energy=clamp(S.energy+15*h)}
+function rested(){S.energy=Math.max(S.energy,60)}
+/* same when the page stays open but her phone is locked or she's in another app */
+var hidAt=0;document.addEventListener("visibilitychange",function(){if(document.hidden){hidAt=Date.now();return}if(hidAt){S.energy=clamp(S.energy+25*Math.max(0,(Date.now()-hidAt)/36e5));hidAt=0;store()}});
+function decay(h,zz){
+ if(S.sleep||zz){S.tummy=clamp(S.tummy-3*h);S.love=clamp(S.love-3*h);S.fun=clamp(S.fun-2*h);S.energy=clamp(S.energy+25*h)}
  else{S.tummy=clamp(S.tummy-6*h);S.love=clamp(S.love-5*h);S.fun=clamp(S.fun-6*h);S.energy=clamp(S.energy-4*h)}}
 
 /* =============== time =============== */
@@ -545,7 +550,7 @@ function zz(x,y,a){var c="rgba(255,255,255,"+(1-a)+")";R(x,y,3,1,c);R(x+1,y+1,1,
 function drawPart(p){if(p.k==="h")heart(p.x,p.y,p.c);else if(p.k==="n"){R(p.x,p.y,1,3,p.c);R(p.x-1,p.y+2,1,1,p.c);R(p.x+1,p.y,1,1,p.c)}else R(p.x,p.y,1,1,p.c)}
 function burst(n,x,y){for(var i=0;i<n;i++)parts.push({k:i%2?"h":"s",x:x+(Math.random()*24-12),y:y+(Math.random()*6),vx:Math.random()*.4-.2,vy:-.25-Math.random()*.35,life:60+Math.random()*50,c:pick(["#ff5c93","#ff8fb1","#ffd34d","#fff"])})}
 function loop(t){t=performance.now();var dt=Math.min(.1,(t-tick0)/1000);tick0=t;
- decay(dt/3600);
+ decay(dt/3600,asleep());
  if(!asleep()&&!sky(him().h).day&&!star&&t>nextStar){star={t0:t};nextStar=t+14000+Math.random()*16000}
  if(has("vinyl")&&!asleep()&&!EV&&t>noteT){noteT=t+2600;parts.push(has("her")?{k:"n",x:70,y:30,vx:.06,vy:-.16,life:70,c:pick(["#ff5c93","#ffd34d","#c74b78"])}:{k:"n",x:60,y:38,vx:.08,vy:-.15,life:70,c:pick(["#ff5c93","#ffd34d","#c74b78"])})}
  if(season().val&&Math.random()<.02)parts.push({k:"h",x:Math.random()*76,y:60,vx:0,vy:-.3,life:150,c:"#ff8fb1"});
@@ -622,7 +627,7 @@ function hideMenu(){$("menu").className=""}
 
 /* =============== actions =============== */
 function busy(){return(!!A&&A.lock)||!!entering||!!HG}
-function wakeUp(){var auto=!S.sleep;S.sleep=false;woke=true;sfx("win");anim("groggy",1400,{lock:true});
+function wakeUp(){var auto=!S.sleep;S.sleep=false;woke=true;rested();sfx("win");anim("groggy",1400,{lock:true});
  say(auto?["...baby girl? It's "+him().hm+" in RAK.","...Okay. I'm up. For you, always."]:[pick(L.wake)]);clocks()}
 function feed(){menu("WHAT ARE WE EATING?",[["🍕 Pizza (my favourite)",function(){eat("pizza")}],["🥤 Coke Zero",function(){eat("coke")}],["🌯 Shawarma",function(){eat("shawarma")}],["🍫 Reese's (your favourite)",function(){eat("reese")}]])}
 function eat(food){if(S.tummy>92){anim("boop",1200);say(L.full);S.tummy=100;return}
@@ -634,8 +639,8 @@ function squash(extra){if(has("her")&&!entering){coupleHug();HG.pre=extra||null;
  anim("hug",2300,{lock:true});setTimeout(function(){burst(14,dx+9,36)},600);
  var line=soft()?pick(GENTLE):S.squash%10===0?"Squash number "+S.squash+". I'm keeping count, obviously.":pick(L.squash);say(extra?[].concat(extra,line):line)}
 var game=null;
-function play(){if(S.energy<12){anim("groggy",1200);say(L.tired);return}game={r:0,score:0};S.games++;round()}
-function round(){dx=tx=has("her")?22:31;anim("fists",99999);A.res=null;say(game.r===2?"Last one. Which hand? Think carefully...":L.playStart);
+function play(){game={r:0,score:0,zz:S.energy<12};S.games++;round()}
+function round(){dx=tx=has("her")?22:31;anim("fists",99999);A.res=null;say(game.r===2?"Last one. Which hand? Think carefully...":game.zz&&!game.r?[L.tired,L.playStart]:L.playStart);
  menu("ROUND "+(game.r+1)+" OF 3",[["👈 Left",function(){guess(0)}],["Right 👉",function(){guess(1)}]],true)}
 function guess(h){hideMenu();var last=game.r===2,ans=Math.random()<.5?0:1;
  A.hands=last?[0,1]:[ans];var win=last||h===ans;A.res=win?"win":"lose";if(win)game.score++;
@@ -712,7 +717,7 @@ if(sp&&(sp.k==="case"||sp.k==="herbday"||sp.k==="ny"||sp.k==="val"))setTimeout(f
 return greet;}
 $("say").style.visibility="visible";$("txt").textContent="Zzz...";
 $("go").onclick=function(){if(!preStart)return;unlock();sfx("alarm");$("start").className="gone";
- preStart=false;woke=true;S.sleep=false;store();wakeT=performance.now();clocks();$("txt").textContent="";
+ preStart=false;woke=true;S.sleep=false;rested();store();wakeT=performance.now();clocks();$("txt").textContent="";
  setTimeout(function(){sfx("win");dx=tx=31;anim("stretch",1300,{lock:true,cb:function(){if(badDay()){bdWake();return}if(snudAvail()){anim("cheer",900);snudGreet();return}if(nyeAvail()){anim("cheer",900);nyeGreet();return}if(mornAvail()){anim("cheer",900);mornGreet();return}if(cafeAvail()){anim("cheer",900);cafeGreet();return}if(parkAvail()){anim("cheer",900);parkGreet();return}if(handAvail()){anim("cheer",900);handGreet();return}if(fortAvail()){anim("cheer",900);fortGreet();return}if(libAvail()){anim("cheer",900);libGreet();return}if(xmasAvail()){anim("cheer",900);xmasGreet();return}if(snudAvail()){anim("cheer",900);snudGreet();return}if(nyeAvail()){anim("cheer",900);nyeGreet();return}if(remAvail()){anim("cheer",900);remGreet();return}if(saleAvail()){anim("cheer",900);saleGreet();return}if(deepNewAvail()){S.toughSaid=1;store();anim("hug",1600);evBtn();burst(18,40,30);say(["Hey you. Rough day at work? 🫂","Come here. You've been looking after everyone all day. Now someone's looking after you.","I turned Doodi's Deep into a festive winter night just for you. Fairy lights, snow, the lot. ❄️","There's a brand new Winter Grotto with a singing beluga, and a Calm Corner where we breathe together.","Tap 🐠 down below. Shoes off, phone face down, just float for a bit.","And after that, I'm taking you to Paris. 🗼 Croissants, the Eiffel Tower, a little bonus game. It's waiting in 🎉 Events.","Aquarium first, then Paris. Or Paris first. Your night, your rules. 💛"]);return}var g=buildGreet();evBtn();if(her().date==="2026-12-31"&&!nyeOpen()){g=[].concat(g);g.splice(1,0,"Something's happening tonight at 8. I can't tell you what. Just don't make plans. 🎆")}else if(S.nyeDone&&midWaiting()){g=[].concat(g).slice(0,1).concat(MIDL)}if(!homeAvail()&&!deepAvail()&&!evAvail()&&serAvail()){var se0=serCur(),nl=serLeft();g=[].concat(g);g.splice(1,0,se0.id==="nye"&&her().date<="2027-01-01"?(her().date==="2027-01-01"?"HAPPY NEW YEAR, my queen! 🎆 Your midnight surprise is ready. Press 🎉 Events down below.":"It's nearly midnight! 🎆 Press 🎉 Events down below. Quick, before we miss it!"):se0.d<her().date?(nl>1?"You have "+nl+" events waiting for you. No rush, they'll wait as long as you need. Start with "+se0.e+" "+se0.n+". Press 🎉 Events down below.":"An event is waiting for you: "+se0.e+" "+se0.n+". I saved it. Press 🎉 Event down below whenever you're ready."):"New event today: "+se0.e+" "+se0.n+". Press 🎉 Event down below when you're ready.");setTimeout(function(){if(!EV&&serAvail()&&!talking&&!Q.length&&!FORT)say("Psst. 🎉 Event, down below. It's a good one.")},45000)}if(!homeAvail()&&deepAvail()&&!S.deepDone){g=[].concat(g);g.splice(1,0,"Day 16. I've got something for you. Something I've been working on for a while. 🐠 Press Today up top.");setTimeout(function(){if(!EV&&!S.deepDone&&!talking&&!Q.length&&!FORT)say("Psst. 🐠 Today. Top right. Trust me on this one.")},45000)}if(homeAvail()&&!S.homeDone){g=[].concat(g);g.splice(1,0,"Day 15. Our first full day living together. I planned the whole day. 🏠 Press Today up top when you're ready.");setTimeout(function(){if(!EV&&!S.homeDone&&!talking&&!Q.length&&!FORT)say("Psst. 🏠 Today. Top right. Our first day home is waiting.")},45000)}if(evAvail()&&!S.evDone){g=[].concat(g);g.splice(1,0,"I've got a surprise for you today. 🎉 Press Tonight up top when you're ready.");
   setTimeout(function(){if(!EV&&!S.evDone&&!talking&&!Q.length&&!FORT)say(pick(["Psst. 🎉 Tonight. Top right. Go on, press it.","Still waiting for you to press 🎉 Tonight. No pressure. Okay, a little pressure."]))},45000)}if(!moodToday()){g=[].concat(g,["Before anything else... how are you feeling today, really? Tap 💗 Check in."]);pulsePill("ciB",true)}anim("cheer",900);say(g)}})},1500)};
 function bdWake(){if(badDay()===2){say(["Hey you. I heard today ended badly. I'm so sorry, baby girl.","Come here. Squash first. Talking later, only if you want to."]);
